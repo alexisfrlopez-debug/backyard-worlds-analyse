@@ -110,9 +110,9 @@ S['toc1'] = ParagraphStyle('TOC1', fontName='FreeSerif', fontSize=10,
                            leading=15.5, textColor=TEXT_PRIMARY, leftIndent=22)
 S['toctitle'] = ParagraphStyle('TOCTitle', fontName='FreeSerif', fontSize=19,
                                leading=24, textColor=HEADER_FILL, spaceAfter=14)
-S['ref'] = ParagraphStyle('Ref', fontName='FreeSerif', fontSize=9.5, leading=12.5,
+S['ref'] = ParagraphStyle('Ref', fontName='FreeSerif', fontSize=9.5, leading=12,
                          firstLineIndent=-18, leftIndent=18,
-                         textColor=TEXT_PRIMARY, spaceAfter=3, alignment=TA_LEFT)
+                         textColor=TEXT_PRIMARY, spaceAfter=2, alignment=TA_LEFT)
 
 
 # ---------------------------------------------------------------- gabarit
@@ -644,7 +644,12 @@ para(story,
      "parmi les 3 006 candidates L/T, ni parmi les 28 sources W2-only : le catalogue de "
      "Schneider et al. est intégralement nouveau, ce qui rejoint la revendication des "
      "auteurs d'avoir plus que doublé le recensement mondial des naines L, T et Y "
-     "(2 930 objets avant publication).")
+     "(2 930 objets avant publication). Une contre-vérification positionnelle dans "
+     "SIMBAD (cônes de 8 secondes d'arc autour de 48 cibles clés : les 28 candidates "
+     "Y, le top 10 du classement ci-dessous et les candidates Gaia à cinématique "
+     "rapide) ne retourne elle aussi <b>aucun objet connu</b> (0 sur 48) : le catalogue "
+     "est neuf en position, pas seulement en désignation — détails dans "
+     "<i>byw_simbad_verifications.csv</i>.")
 para(story,
      "Chaque candidate reçoit ensuite un score composite — la moyenne de trois rangs "
      "centiles (proximité, mouvement propre, brillance W2) — qui favorise les objets "
@@ -752,9 +757,9 @@ figure(story, '11_y_jwst_cycles.png',
 
 sous_titre(story, '10.4 Recoupement Gaia DR3 : parallaxes contre distances photométriques')
 para(story,
-     "VizieR et IRSA — les portes d'entrée habituelles de CatWISE et de NEOWISE — "
-     "restent injoignables depuis l'environnement d'analyse, mais l'archive Gaia de "
-     "l'ESA répond, elle, aux requêtes TAP. C'est l'occasion d'un test que la table de "
+     "IRSA et le service TAP VizieR — les portes d'entrée habituelles de CatWISE et de "
+     "NEOWISE — restent muets depuis l'environnement d'analyse ; c'est l'archive Gaia de "
+     "l'ESA qui a répondu, elle, aux requêtes TAP — l'occasion d'un test que la table de "
      "Schneider et al. ne permet pas seule : elle ne conserve de Gaia que la "
      "photométrie G, BP, RP de 177 objets, sans les paramètres astrométriques. En "
      "réinterrogeant l'archive par cônes de 2 secondes d'arc autour des désignations, "
@@ -782,8 +787,11 @@ para(story,
      "d'elles-mêmes dans la file de spectroscopie du § 10.1, et les distances du "
      "catalogue gagneraient à être réétalonnées au-delà d'une centaine de parsecs. La "
      "démonstration est faite, aussi, que d'autres jeux de données restent exploitables "
-     "depuis cet environnement : l'archive Gaia en tête, et plus largement tout "
-     "catalogue diffusé sur Zenodo — comme l'UltraCoolSheet recoupée au § 10.1.")
+     "depuis cet environnement : l'archive Gaia en tête ; l'interface classique VizieR, "
+     "restaurée fin novembre 2026 sur ses miroirs (CfA Harvard, IDIA, China-VO), "
+     "répond de nouveau — le catalogue de Schneider et al. n'y est d'ailleurs pas "
+     "encore référencé à la date de rédaction —, et tout catalogue diffusé sur Zenodo "
+     "reste exploitable, comme l'UltraCoolSheet recoupée au § 10.1.")
 figure(story, '12_gaia_parallaxes.png',
        "Distances photométriques du catalogue contre distances parallactiques Gaia DR3 "
        "(22 candidates appariées à au moins 3σ ; cercles gris : parallaxes non "
@@ -901,10 +909,9 @@ refs = [
     "Luhman, K. L., 2024, <i>Astronomical Journal</i>, 167 — cite le programme JWST 2302 "
     "(PI M. Cushing), spectroscopie des naines Y les plus froides.",
     "Fontanive, C., et al., 2026, « The Y Dwarf Population with HST — III. Near-Infrared "
-    "Photometry », arXiv:2602.09160 — photométrie HST uniforme de 21 naines Y, état de "
-    "l'art du suivi de ces objets.",
-    "Wikipedia, « Backyard Worlds » — éléments de contexte historique (lancement en "
-    "février 2017, Marc Kuchner, portail Zooniverse).",
+    "Photometry », arXiv:2602.09160 — photométrie HST uniforme de 21 naines Y.",
+    "Wikipedia, « Backyard Worlds » — contexte historique (lancement en 2017, Marc "
+    "Kuchner, portail Zooniverse).",
 ]
 for r in refs:
     story.append(Paragraph(r.replace(' — ', '\u00A0— '), S['ref']))
