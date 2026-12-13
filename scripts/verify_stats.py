@@ -119,3 +119,67 @@ if yrows:
               f"min={min(w):.2f} max={max(w):.2f}")
     else:
         print(f"[W2-only] {len(yrows)} lignes (W1/W2 absents)")
+
+# --- 8. Section 10.5 : croisement des 22 parallaxes avec le classement -------
+PLX = "/home/z/my-project/download/donnees/byw_gaia_dr3_parallaxes.csv"
+CROISE = "/home/z/my-project/download/donnees/byw_parallaxes_classement_spt.csv"
+
+plx_rows, _ = read_rows(PLX)
+ok_plx = [r for r in plx_rows
+          if (r.get("parallax_3sigma") or "").strip().lower() in ("1", "true", "vrai", "oui", "y")
+          and not ((r.get("appariement_suspect") or "").strip().lower()
+                   in ("1", "true", "vrai", "oui", "y"))]
+print(f"\n[10.5] table parallaxes : {len(plx_rows)} lignes, "
+      f"{len(ok_plx)} significatives (>= 3 sigma, appariement sain)")
+assert len(plx_rows) == 24 and len(ok_plx) == 22, "attendu : 24 lignes dont 22 >= 3 sigma"
+
+cr, _ = read_rows(CROISE)
+prog = sum(1 for r in cr if fl(r["delta_rang"]) < 0)
+recul = sum(1 for r in cr if fl(r["delta_rang"]) > 0)
+stable = sum(1 for r in cr if fl(r["delta_rang"]) == 0)
+ecarts = sorted(abs(fl(r["delta_rang"])) for r in cr)
+print(f"[10.5] 22 ancrages : {prog} progressent / {recul} reculent / {stable} stables ; "
+      f"écart médian {st.median(ecarts):.1f}, max {ecarts[-1]:.0f}")
+assert (prog, recul, stable) == (15, 5, 2) and st.median(ecarts) == 2.5 \
+    and ecarts[-1] == 16, "attendu : 15/5/2, médiane 2, max 16"
+top100 = sum(1 for r in cr if min(fl(r["rang"]), fl(r["rang_avec_gaia"])) <= 100)
+top500_av = sum(1 for r in cr if fl(r["rang"]) <= 500)
+top500_ap = sum(1 for r in cr if fl(r["rang_avec_gaia"]) <= 500)
+print(f"[10.5] top 100 avant/après : {top100} ; top 500 : {top500_av} -> {top500_ap}")
+assert top100 == 0 and top500_av == 2 and top500_ap == 2
+
+proches = [r for r in cr if fl(r["dist_gaia_pc"]) <= 120]
+loin = [r for r in cr if fl(r["dist_gaia_pc"]) > 120]
+
+
+def med(vals):
+    return st.median(vals) if vals else None
+
+
+mg_p = [fl(r["M_G"]) for r in proches]
+mg_l = [fl(r["M_G"]) for r in loin]
+vt_p = [fl(r["vtan_gaia_km_s"]) for r in proches]
+vt_l = [fl(r["vtan_gaia_km_s"]) for r in loin]
+rp_p = [fl(r["rapport_dist_phot_gaia"]) for r in proches]
+rp_l = [fl(r["rapport_dist_phot_gaia"]) for r in loin]
+rapides_l = sum(1 for r in loin if fl(r["vtan_gaia_km_s"]) > 100)
+print(f"[10.5] proches (<= 120 pc) : {len(proches)} ; M_G méd {med(mg_p):.1f} "
+      f"({min(mg_p):.1f}-{max(mg_p):.1f}) ; v_tan méd {med(vt_p):.0f} ; "
+      f"rapport méd {med(rp_p):.2f}")
+print(f"[10.5] lointaines (> 120 pc) : {len(loin)} ; M_G méd {med(mg_l):.1f} "
+      f"({min(mg_l):.1f}-{max(mg_l):.1f}) ; v_tan méd {med(vt_l):.0f} ; "
+      f"rapport méd {med(rp_l):.2f} ; rapides {rapides_l}/{len(loin)}")
+assert len(proches) == 13 and len(loin) == 9
+assert round(med(mg_p), 1) == 16.5 and round(med(mg_l), 1) == 14.2
+assert round(med(vt_p)) == 12 and round(med(vt_l)) == 156
+assert round(med(rp_p), 2) == 0.84 and round(med(rp_l), 2) == 0.44
+assert rapides_l == 7
+
+disc = sorted(r["nom"] for r in cr if fl(r["rapport_dist_phot_gaia"]) < 0.4)
+l6 = next(r for r in cr if (r.get("type_spectral") or "").strip() == "L6")
+print(f"[10.5] discordantes (rapport < 0,4) : {disc}")
+assert disc == ["J011705.60-482856.9", "J144531.27+304107.3", "J213116.50-125010.1"]
+print(f"[10.5] cas L6 {l6['nom']} : d_Gaia {fl(l6['dist_gaia_pc']):.0f} pc, "
+      f"M_G {fl(l6['M_G']):.1f}, RUWE {fl(l6['ruwe']):.2f}")
+assert fl(l6["M_G"]) < 14.1
+print("[10.5] tous les chiffres de la section sont recalculés à l'identique — OK")

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-synchronise le projet vers GitHub (dépôt privé alexisfrlopez-debug/backyard-worlds-analyse).
+# Re-synchronise le projet vers GitHub (dépôt public alexisfrlopez-debug/backyard-worlds-analyse).
 # Usage : bash scripts/sync_git.sh "message du commit"
 # Utilise le jeton local "upload/token_git (1).txt" — jamais commité, jamais affiché ;
 # après clonage, le jeton est retiré de .git/config (remote nettoyé).
@@ -23,7 +23,8 @@ git -C "$STAGE" remote set-url origin "https://github.com/${LOGIN}/${REPO}.git"
 printf 'upload/\n*.token\ntoken_git*\noauth_token*\n' > "$STAGE/.gitignore"
 mkdir -p "$STAGE/scripts" "$STAGE/download/donnees" "$STAGE/download/graphiques" "$STAGE/data/schneider2026"
 cp "$ROOT"/scripts/*.py "$ROOT"/scripts/sync_git.sh "$STAGE/scripts/"
-cp "$ROOT"/download/rapport_backyard_worlds_analyse.pdf "$ROOT"/download/couverture_backyard_worlds.html "$STAGE/download/"
+cp "$ROOT"/download/rapport_backyard_worlds_analyse.pdf "$ROOT"/download/couverture_backyard_worlds.html \
+   "$ROOT"/download/proposition_jwst_cycle7_brouillon.pdf "$ROOT"/download/couverture_proposition_jwst.html "$STAGE/download/"
 cp "$ROOT"/download/donnees/*.csv "$STAGE/download/donnees/"
 cp "$ROOT"/download/graphiques/*.png "$STAGE/download/graphiques/"
 cp "$ROOT"/download/REPRISE_PROJET.md "$STAGE/README.md"

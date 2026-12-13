@@ -344,8 +344,9 @@ para(story,
      "« ultracool » et 28 sources détectées uniquement en bande W2 — de potentielles "
      "naines Y. Une session d'approfondissement prolonge ce panorama : les cibles y sont "
      "hiérarchisées, les candidates Y dotées d'un plan JWST aligné sur les cycles "
-     "d'observation, et les distances photométriques testées contre les parallaxes Gaia "
-     "(chapitre 10).")
+     "d'observation, les distances photométriques testées contre les parallaxes Gaia et "
+     "les 22 ancrages parallactiques croisés avec le classement — qui résiste, mais "
+     "laisse paraître des candidates sous-naines (chapitre 10).")
 kpi_row(story, [
     ('3 006', 'découvertes à mouvement confirmé'),
     ('2 357', 'naines L (78,4 %)'),
@@ -631,9 +632,12 @@ para(story,
      "recalculables depuis les données du catalogue : un classement des 3 006 "
      "candidates pour la spectroscopie, l'extraction des sous-échantillons remarquables "
      "(compagnons co-mobiles, binaires candidates, sous-naines), un plan d'observation "
-     "des 28 candidates Y aligné sur le calendrier réel des cycles du JWST, et un "
+     "des 28 candidates Y aligné sur le calendrier réel des cycles du JWST, un "
      "recoupement astrométrique inédit avec l'archive Gaia qui met les distances "
-     "photométriques du catalogue à l'épreuve de parallaxes mesurées.")
+     "photométriques du catalogue à l'épreuve de parallaxes mesurées, et un dernier "
+     "croisement : ces 22 parallaxes injectées dans le classement spectroscopique, "
+     "qui en éprouve la hiérarchie et exhume une population de candidates "
+     "sous-naines cinématiquement chaudes.")
 
 sous_titre(story, '10.1 Priorisation spectroscopique')
 para(story,
@@ -754,6 +758,12 @@ figure(story, '11_y_jwst_cycles.png',
        "(quand une urgence le justifie) ; à droite, celles de la période GO du cycle 7 "
        "(1er juillet 2028 – 30 juin 2029), accessibles à la prochaine échéance de "
        "dépôt. En orange, les 7 candidates avec mouvement propre mesuré.", max_h=340)
+para(story,
+     "Ce plan est décliné en une ébauche de proposition GO Cycle 7 — argumentaire "
+     "scientifique, cibles classées, budget de temps indicatif, calendrier de dépôt et "
+     "exigences du double anonymat — livrée séparément dans "
+     "<i>proposition_jwst_cycle7_brouillon.pdf</i>, prête à être traduite et adaptée à "
+     "l'appel attendu à l'été 2027.")
 
 sous_titre(story, '10.4 Recoupement Gaia DR3 : parallaxes contre distances photométriques')
 para(story,
@@ -783,8 +793,7 @@ para(story,
      "astrométrique classique de compagnon non résolu.")
 para(story,
      "Ces 24 lignes sont livrées dans <i>byw_gaia_dr3_parallaxes.csv</i> et la figure "
-     "12 en résume le diagnostic ; les candidates à cinématique rapide montent "
-     "d'elles-mêmes dans la file de spectroscopie du § 10.1, et les distances du "
+     "12 en résume le diagnostic ; les distances du "
      "catalogue gagneraient à être réétalonnées au-delà d'une centaine de parsecs. La "
      "démonstration est faite, aussi, que d'autres jeux de données restent exploitables "
      "depuis cet environnement : l'archive Gaia en tête ; l'interface classique VizieR, "
@@ -799,6 +808,83 @@ figure(story, '12_gaia_parallaxes.png',
        "photométrique de ±30 % ; à droite, rapport en fonction de la distance — accord "
        "sous 120 pc, sous-estimation systématique au-delà.")
 
+sous_titre(story, '10.5 Les 22 parallaxes croisées avec le classement spectroscopique')
+para(story,
+     "Dernier test, le plus direct : que devient le classement du § 10.1 quand on y "
+     "substitue, pour les 22 candidates à parallaxe significative, la distance "
+     "parallactique Gaia à la distance photométrique ? Les trois critères du score — "
+     "proximité, mouvement propre, brillance W2 — sont recalculés sur la colonne "
+     "modifiée, les 2 984 autres candidates gardant leurs valeurs, puis les 3 006 "
+     "scores sont reclassés. Le verdict rassure : une hiérarchie remarquablement "
+     "stable. Quinze des 22 progressent, cinq reculent, deux restent en place, pour "
+     "un écart médian de 2,5 rangs et un basculement maximal de 16 places "
+     "(CWISE J071234.53−491616.8, 165<sup>e</sup> → 149<sup>e</sup>). Aucune des 22 "
+     "ne figure au top 100 — ce sont toutes des sources de magnitude G 19,2 à 21,0, à "
+     "la limite de l'astrométrie du satellite — et les deux membres du top 500 y "
+     "conservent leurs places.")
+kpi_row(story, [
+    ('2,5', 'écart de rang médian (places)'),
+    ('16', 'bascule maximale (places)'),
+    ('15 / 5 / 2', 'progressent / reculent / stables'),
+    ('7', 'candidates à v_tan > 100 km/s'),
+])
+para(story,
+     "Le croisement avec la classification spectrale est, lui, moins bénin — et bien "
+     "plus instructif. Les 22 ancrages se séparent en deux populations nettes. "
+     "Treize sont proches (120 pc et moins) : magnitudes absolues G de 15,6 à 17,2 "
+     "(médiane 16,5), conformes à la séquence des naines L de champ, vitesse "
+     "tangentielle médiane de 12 km/s, distance photométrique d'accord avec la "
+     "parallaxe (rapport médian 0,84). Les neuf autres sont lointaines (plus de "
+     "120 pc) et trop brillantes pour leur type : M_G médiane 14,2 (de 12,7 à 15,1), "
+     "soit environ 2,3 magnitudes de moins que leurs congénères proches de types "
+     "pourtant semblables ; sept d'entre elles dépassent 100 km/s (médiane : "
+     "156 km/s), et leur distance photométrique est à revoir d'un facteur 2 à 4 "
+     "(rapport médian 0,44).")
+para(story,
+     "Trois candidates concentrent l'anomalie, avec un rapport d phot./d Gaia "
+     "inférieur à 0,4 : CWISE J011705.60−482856.9 (L1,5 : 69 pc annoncés contre 188 "
+     "mesurés, à 201 km/s), CWISE J144531.27+304107.3 (L2 : 77 contre 197 pc, à "
+     "139 km/s) et CWISE J213116.50−125010.1, le cas limite : une « L6 » que Gaia "
+     "place à 181 pc — parallaxe à 7,7σ, mouvement propre de 136 mas/an d'origine "
+     "DR3, RUWE de 1,09 sans défaut — mais dont la magnitude absolue tombe à 14,0, "
+     "trois magnitudes de trop pour une naine L6 de champ.")
+disc_rows = [
+    ['CWISE J011705.60−482856.9', 'L1,5', '69 → 188', '201', '0,37'],
+    ['CWISE J144531.27+304107.3', 'L2', '77 → 197', '139', '0,39'],
+    ['CWISE J213116.50−125010.1', 'L6', '40 → 181', '117', '0,22'],
+]
+data_table(story,
+           ['Désignation', 'Type phot.', 'd phot. → d Gaia (pc)',
+            'v_tan (km/s)', 'Rapport d phot./d Gaia'],
+           disc_rows, [0.30, 0.12, 0.22, 0.16, 0.20],
+           caption="Les trois candidates dont la distance photométrique dérape d'un "
+                   "facteur supérieur à 2,5 — toutes trois cinématiquement chaudes, "
+                   "toutes trois prioritaires pour une spectroscopie « métallicité ».",
+           aligns=['l', 'c', 'c', 'c', 'c'])
+para(story,
+     "Deux lectures, toutes deux instructives. Ou bien ces objets sont des sous-naines "
+     "de faible métallicité — disque épais ou halo, comme le suggèrent leurs vitesses — "
+     "dont les couleurs décalées piègent les relations magnitude-type calibrées sur le "
+     "disque mince : type photométrique surestimé, distance photométrique fausse. Ou "
+     "bien l'astrométrie Gaia dérive pour ces sources très rouges de magnitude G 19 à "
+     "21, au bord de ses capacités. Dans les deux cas la réponse est spectroscopique : "
+     "les sept candidates à v_tan > 100 km/s forment une file « métallicité » dédiée "
+     "qui complète le classement du § 10.1 — leur fort mouvement propre les y "
+     "maintient d'ailleurs en bonne place (J011705.60−482856.9 : 454<sup>e</sup> → "
+     "444<sup>e</sup>) — et qui rejoint les 18 candidates sous-naines repérées au "
+     "§ 10.2 par extrapolation cinématique. Le détail des 22 ancrages — rangs "
+     "avant/après, magnitudes absolues, drapeaux — est livré dans "
+     "<i>byw_parallaxes_classement_spt.csv</i>.")
+figure(story, '13_parallaxes_classement.png',
+       "Les 22 parallaxes croisées avec le classement. À gauche, rang initial contre "
+       "rang recalculé : la hiérarchie bouge à peine (diagonale = immobilité ; en "
+       "orange, les candidates à v_tan > 100 km/s). Au centre, magnitude absolue G par "
+       "type spectral, barres d'erreur issues de l'incertitude de parallaxe : les "
+       "ancrages lointaines sont trop brillantes pour leur type, à commencer par la "
+       "« L6 » J213116.50−125010.1. À droite, vitesse tangentielle contre rapport des "
+       "distances : les candidates cinématiquement chaudes s'alignent hors de la bande "
+       "d'accord photométrie-parallaxe.")
+
 # ================================================================ 11. Conclusion
 chapter(story, '11. Conclusion et perspectives')
 para(story,
@@ -809,8 +895,8 @@ para(story,
      "Le communiqué de la NASA parle d'une décennie d'efforts d'environ 200 000 volontaires, "
      "ayant pour effet de doubler la population connue de naines brunes.")
 para(story,
-     "Le catalogue ouvre un programme de suivi considérable — désormais hiérarchisé et "
-     "planifié au chapitre 10 : confirmation spectroscopique "
+     "Le catalogue ouvre un programme de suivi considérable — désormais hiérarchisé, "
+     "planifié et éprouvé au chapitre 10 : confirmation spectroscopique "
      "des types, distances parallactiques, caractérisation des 28 compagnons comobiles et "
      "des 9 candidates binaires ultracools, suivi des outliers de couleur — jeunes, "
      "sous-naines, fusions —, et étude des membres d'amas et de groupes mobiles. Les auteurs "
@@ -864,6 +950,16 @@ para(story,
      "Le fichier <b>byw_w2_only_candidates_Y_2026.csv</b> documente les 28 sources détectées "
      "seulement en W2 : limites W1, magnitudes W2 et erreurs, limites de couleur W1−W2, et "
      "indicateur de faible mouvement.")
+para(story,
+     "Le fichier <b>byw_parallaxes_classement_spt.csv</b> (22 lignes) documente le "
+     "croisement des parallaxes Gaia avec le classement spectroscopique : rang et score "
+     "avant/après substitution de la distance, magnitude absolue G et son erreur, M_W2, "
+     "vitesse tangentielle astrométrique, RUWE, et drapeaux « cinématique rapide » "
+     "(v_tan > 100 km/s) et « discordante » (rapport de distances < 0,4 ou > 2,5). Le "
+     "fichier <b>byw_y_jwst_cycle7_plan.csv</b> détaille, pour les 28 candidates Y, les "
+     "fenêtres d'observabilité du temps discrétionnaire 2027 et de la période GO du "
+     "cycle 7, ainsi que la stratégie recommandée par cible ; l'ébauche de proposition "
+     "<b>proposition_jwst_cycle7_brouillon.pdf</b> la met en forme pour le dépôt.")
 
 # ================================================================ References
 chapter(story, 'Références')
