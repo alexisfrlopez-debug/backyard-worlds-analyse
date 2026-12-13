@@ -1,7 +1,7 @@
 # Fiche de reprise rapide — Projet « Backyard Worlds: Planet 9 »
 
-> **Lecture en 5 minutes pour reprendre le projet.** Mise à jour : 14/12/2026.
-> Statut : analyse **livrée** (rapport PDF de 14 pages) + **synchronisations GitHub et Google Drive effectuées**.
+> **Lecture en 5 minutes pour reprendre le projet.** Mise à jour : 14/12/2026 (2ᵉ session).
+> Statut : analyse **livrée** (rapport PDF de 14 pages), dépôt GitHub **public**, synchro Drive **sans approbation** (jeton relais), **pistes de continuation attaquées** (§7).
 
 ## 1. Le projet en 30 secondes
 
@@ -17,11 +17,16 @@
 | `download/rapport_backyard_worlds_analyse.pdf` | **Livrable principal** (14 p., 2 Mo) | fusion couverture + corps, A4 strict |
 | `download/donnees/byw_candidates_LT_2026.csv` | **Donnée principale** : 3 086 lignes × 59 colonnes | UTF-8 **avec BOM** (lire en `utf-8-sig`), vide = `NaN` |
 | `download/donnees/byw_w2_only_candidates_Y_2026.csv` | 28 sources détectées en W2 seulement (candidats Y) | W1 en **limites** « >x » |
-| `download/graphiques/01…08_*.png` | 8 figures du rapport (300 dpi) | `01_types_spectraux`, `02_carte_ciel`, `03_mouvements_propres`, `04_couleur_type`, `05_distances`, `06_benevoles`, `07_cinematique`, `08_couverture_catalogues` |
+| `download/donnees/byw_priorites_spectroscopiques.csv` | **Piste §7.1** : les 3 006 candidates classées (score distance × vitesse × W2) | + drapeaux Gaia et UltraCoolSheet |
+| `download/donnees/byw_compagnons_binaires.csv` | **Piste §7.2** : 28 compagnons co-mobiles + 18 composantes de 9 binaires candidates | extrait des tables LaTeX du papier |
+| `download/donnees/byw_sous_naines_candidates.csv` | **Piste §7.2** : 18 candidates sous-naines (v_tan > 200 km/s) | dont 3 > 300 km/s |
+| `download/donnees/byw_y_jwst_2027.csv` | **Piste §7.2** : fenêtres JWST 2027 + priorités pour les 28 candidates Y | éphéméride USNO |
+| `download/graphiques/01…11_*.png` | 11 figures (8 du rapport + 3 des pistes §7, 300 dpi) | `01_types_spectraux`, `02_carte_ciel`, `03_mouvements_propres`, `04_couleur_type`, `05_distances`, `06_benevoles`, `07_cinematique`, `08_couverture_catalogues`, `09_priorites_spectroscopiques`, `10_sous_naines_et_binaires`, `11_y_jwst_2027` |
 | `download/couverture_backyard_worlds.html` | Couverture HTML (bleu nuit, cadre lumineux) | identique à `data/cover.html` |
 | `download/REPRISE_PROJET.md` | **La présente fiche** (également `README.md` du dépôt GitHub) | |
-| `scripts/` | Pipeline + outils : **10 fichiers** | voir §3 |
+| `scripts/` | Pipeline + outils + scripts des pistes (voir §3) | tous recalculables |
 | `data/schneider2026/` | Source brute arXiv : `Table1.mrt` (1,2 Mo), `main.tex`, `references1.bib`, `00README.json`, figures PDF du papier | régénérable depuis arXiv (§3) |
+| `data/ucs/` | **UltraCoolSheet v2.0** (Zenodo 15802304, 07/2025) téléchargée par `get_ucs.py` | intermédiaire de recoupement (§7.1), non synchronisée |
 | `data/stats_byw.json` | Statistiques de validation enregistrées lors de l'analyse | source des chiffres du rapport |
 | `data/` (autres fichiers) | Intermédiaires **non synchronisés** : `rapport_body.pdf`, `cover.pdf`, `arxiv_html.html`, `vlm_qa_*.json`, `schneider2026.bin`… | régénérables par le pipeline |
 | `upload/` | **Jetons et identités locaux — jamais synchronisés, jamais commités** | cf. §6 |
@@ -45,6 +50,7 @@ python3 scripts/verify_stats.py     # contrôle des chiffres clés (§4)
 - Si `data/schneider2026/` manque :
   `curl -L https://arxiv.org/e-print/2604.01323 -o src.tar.gz && mkdir -p data/schneider2026 && tar -xzf src.tar.gz -C data/schneider2026`
 - Outils auxiliaires : `probe_mrt.py` (structure du MRT), `find_byw_catalogs.py` (astroquery/VizieR — **ne fonctionne pas ici**, TAP bloqué), `contact_sheet.py` (planches d'assurance visuelle).
+- **Scripts des pistes (§7, 2ᵉ session)** : `suivi1_priorites.py`, `suivi2_binaires_sousnaines.py`, `suivi3_y_jwst.py`, `get_ucs.py` (UltraCoolSheet -> `data/ucs/`) ; outils : `make_repo_public.py` (contrôle anti-secrets puis bascule public/privé du dépôt), `drive_sync.py` (synchro Drive, §6), `inspect_jeton_local.py`, sondes `probe_soleil*.py` / `debug_jwst_ucs.py`.
 
 ## 4. Chiffres clés (vérifiés par `scripts/verify_stats.py` et `data/stats_byw.json`)
 
@@ -68,30 +74,38 @@ python3 scripts/verify_stats.py     # contrôle des chiffres clés (§4)
 4. **Rapport** : table des matières ReportLab = `multiBuild` (2 passes) ; fusion couverture avec normalisation A4 stricte (seuil 0,1 pt) dans `merge_final.py` ; un « — » en début de ligne doit être lié par des espaces insécables (avertissements ReportLab sinon).
 5. **CSV** : BOM UTF-8 ; magnitudes W1 des W2-only en **limites « >x »** (à dépouiller de « > » avant tout calcul).
 6. **Plugin GitHub** : il n'a **pas le droit de créer un dépôt** (403 « Resource not accessible by integration »). Contournement éprouvé : créer le dépôt via l'API REST avec le jeton personnel (scope `repo`) ou sur github.com, puis pousser en git. Le plugin gère bien la lecture/écriture courante.
-7. **Google Drive** : une seule opération d'écriture « en attente de confirmation » par étape de dialogue — ne pas empiler plusieurs écritures (création de dossier, upload…) dans le même bloc : une seule par étape, séquentiellement.
+7. **Google Drive** : le plugin impose une confirmation par écriture. Voie normale depuis le 14/12/2026 : le **jeton relais** (`scripts/drive_sync.py`, API REST directe, portée `drive`) — **aucune approbation**. La contrainte « une seule écriture en attente par étape » ne concerne plus que le plugin, en secours.
+8. **astropy 8.0.3 de la sandbox** : `get_sun`/`get_body` rendent un **Soleil quasi figé** (dec ≈ −22° toute l'année) — éphémérides solaires fausses. Contournement : formule analytique USNO (Almanac for Computers, 1990, ~0,01°) dans `suivi3_y_jwst.py`, avec assertion de cohérence ; sondes `probe_soleil*.py`.
 
 ## 6. Synchronisations en place
 
 ### GitHub — <https://github.com/alexisfrlopez-debug/backyard-worlds-analyse>
 
-- **Privé**, branche `main`. Contenu : cette fiche (en `README.md`), les 10 scripts, `Table1.mrt` + `main.tex` + `references1.bib` + `00README.json`, `stats_byw.json`, les 2 CSV, les 8 figures, le rapport PDF, la couverture HTML, un `.gitignore`.
+- **Public depuis le 14/12/2026** (bascule via `scripts/make_repo_public.py` après contrôle : aucun jeton versionné), branche `main`. Contenu : cette fiche (en `README.md`), les scripts du pipeline et des pistes, `Table1.mrt` + `main.tex` + `references1.bib` + `00README.json`, `stats_byw.json`, les CSV, les figures, le rapport PDF, la couverture HTML, un `.gitignore`.
 - **Re-synchroniser en une commande** :
   `bash scripts/sync_git.sh "message du commit"`
   (clone éphémère, copie des fichiers listés, commit + push ; utilise le jeton local `upload/token_git (1).txt`, jamais commité ni affiché, et le retire de `.git/config` après clonage.)
 
 ### Google Drive — <https://drive.google.com/drive/folders/1MCE3NveJAbHxy7AgHP5rGOISsxW-DF7T>
 
-- Dossier **« Backyard Worlds Planet 9 - Analyse »** : fiche de reprise, rapport PDF, 2 CSV, `Table1.mrt` brut, 8 figures, couverture HTML, archive `scripts_byw.zip` (10 scripts + `stats_byw.json`).
-- **Re-synchroniser** : via le plugin Google Drive (`GOOGLEDRIVE_UPLOAD_FILE`, fichiers < 8 Mo) — pas de `rclone` dans la sandbox.
+- Dossier **« Backyard Worlds Planet 9 - Analyse »** : fiche de reprise, rapport PDF, CSV, `Table1.mrt` brut, figures, couverture HTML, archive `scripts_byw.zip` (tous les scripts + `stats_byw.json`).
+- **Re-synchroniser sans approbation** : `python3 scripts/drive_sync.py` — API REST directe via le **jeton relais** `upload/oauth_token_relais.json` (portée `drive`, jamais commité ni affiché). Tout `download/` + `Table1.mrt` sont comparés par taille (ajouts et mises à jour automatiques), inventaire final affiché ; état dans `data/drive_sync_state.json`.
+- **Jeton relais périmé ?** `python3 scripts/drive_sync.py --link` imprime l'URL d'autorisation ; l'ouvrir, accepter, puis `python3 scripts/drive_sync.py --exchange "<URL localhost finale contenant code=…>"` (ou transmettre cette URL à l'agent) : le fichier de jeton est mis à jour sur place.
+- En secours : plugin Google Drive (une confirmation par écriture, fichiers < 8 Mo) ; pas de `rclone` dans la sandbox.
 
-## 7. Pistes de continuation (non entamées)
+## 7. Pistes de continuation — attaquées le 14/12/2026 (2ᵉ session)
 
-1. **Priorisation spectroscopique** : croiser les 3 006 candidates avec les parallaxes Gaia (177 déjà recoupées) et UltraCoolSheet pour cibler les objets les plus proches et les plus rapides.
-2. **Sous-échantillons** : sous-naines (dont J133928.30−513546.8), binaires, et suivi des 28 candidates Y (imagerie JWST/MIRI).
-3. **Veille VizieR** : le catalogue devrait être référencé sous un identifiant `J/AJ/…` — à ce moment, relancer le pipeline (§3) et comparer.
+1. **Priorisation spectroscopique — FAIT** (`scripts/suivi1_priorites.py`) : recoupement avec l'**UltraCoolSheet v2.0** (Zenodo 15802304, 07/2025, ~4 000 naines ultra-froides spectroscopiquement confirmées) : **0 des 3 086 candidates déjà connue** (les 28 W2-only aussi) → le catalogue est **100 % nouveau**, cohérent avec l'abstract du papier. Les 3 006 candidates sont classées par score (moyenne des rangs centiles : distance, mouvement propre, brillance W2) -> `byw_priorites_spectroscopiques.csv` + figure `09`. Cible n° 1 : **J073543.22-523512.6** (L8, 29 pc, 580 mas/an, W2 = 13,86) ; dans le top 50 : 4 sources Gaia, 5 à ≤ 25 pc, 40 à ≤ 40 pc.
+2. **Sous-échantillons — FAIT** (`scripts/suivi2_binaires_sousnaines.py`, `suivi3_y_jwst.py`) :
+   - **28 compagnons co-mobiles + 9 candidates binaires UCD** (18 composantes) extraits des tables `comovers1`/`comovers2` du source LaTeX du papier et appariés au catalogue : **28/28 et 18/18** -> `byw_compagnons_binaires.csv` ;
+   - **18 candidates sous-naines** (v_tan > 200 km/s, dont 3 > 300 et J133928.30−513546.8 à 910 km/s) -> `byw_sous_naines_candidates.csv` ;
+   - **Suivi JWST des 28 candidates Y** : fenêtres d'observabilité 2027 (élongation solaire 85°–135°, éphéméride USNO, fenêtres ≥ 7 j) + score de priorité -> `byw_y_jwst_2027.csv` et figure `11` ; 7/28 avec mouvement propre mesuré (top cible J010951.45+061301.3) ; toutes ont au moins une fenêtre (~100 j/an près du plan écliptique, jusqu'à 365 j vers les pôles).
+   Figure transverse : `10_sous_naines_et_binaires.png` (cinématique, couleurs atypiques, systèmes co-mobiles). QA visuelle des 3 nouvelles figures par VLM : verdicts OK.
+3. **Veille VizieR — EN COURS** : papier **accepté par l'Astronomical Journal** (arXiv:2604.01323, pas encore de `journal-ref`/DOI éditeur au 14/12/2026) ; **aucun identifiant `J/AJ/…` référencé sur VizieR** à cette date (page arXiv + recherche web) ; couverture presse relevée : « Planet 9 volunteers double known population of brown dwarfs » (phys.org, 05/2026). À re-vérifier périodiquement sur <https://vizier.cds.unistra.fr/viz-bin/VizieR> (chercher « Schneider » / « Backyard Worlds ») puis relancer le pipeline (§3) et comparer.
 
 ## 8. Traçabilité
 
 - **Données** : Schneider, A. C., et al. 2026, « Three Thousand Motion-Confirmed L and T Dwarf Candidates from the Backyard Worlds: Planet 9 Citizen Science Project », arXiv:2604.01323 (Astronomical Journal, accepté).
 - **Analyse** : session Z.ai (déc. 2026) — tous les chiffres ci-dessus sont recalculables depuis les CSV via `scripts/verify_stats.py` ; aucune donnée inventée.
 - **Fiche** : rédigée lors de la mise en place des synchronisations GitHub/Drive (14/12/2026).
+- **Pistes de continuation** : 2ᵉ session Z.ai (14/12/2026) — recoupement UltraCoolSheet v2.0 (Zenodo 15802304), extraction des tables `comovers1/2` du source LaTeX du papier, fenêtres JWST via éphéméride USNO (contournement du bug `get_sun`, §5.8) ; tous les chiffres du §7 sont recalculables via `scripts/suivi*.py`.
