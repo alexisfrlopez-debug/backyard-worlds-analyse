@@ -43,7 +43,7 @@ plt.rcParams.update({
     "xtick.labelsize": 10, "ytick.labelsize": 10,
     "axes.labelsize": 11, "axes.titlesize": 14.5,
     "axes.titleweight": "bold", "axes.titlepad": 12,
-    "legend.frameon": False, "legend.fontsize": 9,
+    "legend.frameon": False, "legend.fontsize": 10,
     "figure.dpi": 200, "savefig.dpi": 200,
     "savefig.facecolor": "#FFFFFF", "savefig.pad_inches": 0.3,
 })
@@ -185,7 +185,7 @@ print(f"CSV : {OUT2}")
 
 # ── C. Figure 10 ────────────────────────────────────────────────────────────
 fig, (ax1, ax2, ax3) = plt.subplots(
-    1, 3, figsize=(14.6, 5.9), constrained_layout=True,
+    1, 3, figsize=(10.9, 5.6), constrained_layout=True,
     gridspec_kw={"width_ratios": [1, 1.1, 1.15]})
 
 bins = np.arange(0, 975, 25)
@@ -195,7 +195,7 @@ ax1.set_yscale("log")
 ax1.axvline(200, color=G700, ls="--", lw=1)
 ymax = ax1.get_ylim()[1]
 ax1.text(212, ymax * 0.45, f"v_tan > 200 km/s\n{len(sel)} candidates",
-         fontsize=8.5, color=G700)
+         fontsize=10, color=G700)
 ax1.set_xlabel("Vitesse tangentielle (km/s)")
 ax1.set_ylabel("Nombre de sources (échelle log)")
 ax1.set_title("Cinématique du catalogue", loc="left")
@@ -218,7 +218,7 @@ rec = mv[mv["nom"] == "J133928.30-513546.8"]
 if len(rec):
     ax2.annotate("J133928.30−513546.8\nW1−W2 = 1,30 (T3.5)",
                  xy=(rec["spt_num"].iloc[0], rec["couleur_W1_W2"].iloc[0]),
-                 xytext=(28.3, 0.35), ha="right", fontsize=8.5, color=G700,
+                 xytext=(28.3, 0.35), ha="right", fontsize=10, color=G700,
                  arrowprops=dict(arrowstyle="-", color=G500, lw=0.7))
 ax2.legend(loc="upper center", ncol=2)
 
@@ -257,7 +257,7 @@ ax3.legend(handles=[
     loc="lower right")
 
 fig.suptitle("Sous-échantillons BYW 2026 — sous-naines candidates et systèmes multiples",
-             x=0.02, ha="left", fontsize=16, fontweight="bold", color=G900)
+             x=0.02, ha="left", fontsize=14.5, fontweight="bold", color=G900)
 fig.savefig(OUTPNG, dpi=200, facecolor="white")
 plt.close(fig)
 print(f"Figure : {OUTPNG} ({os.path.getsize(OUTPNG) / 1024:.0f} Ko)")

@@ -103,7 +103,7 @@ print(f"Top 50 : {int(top['G_gaia'].notna().sum())} avec Gaia | "
 
 # ── 3. Figure 09 ───────────────────────────────────────────────────────────
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(13.5, 6.2), constrained_layout=True,
+    1, 2, figsize=(10.6, 5.6), constrained_layout=True,
     gridspec_kw={"width_ratios": [1.5, 1]})
 
 ax1.scatter(conf["dist_est_pc"], conf["pm_total_mas_an"], s=7, color=G300,
@@ -116,7 +116,6 @@ ax1.set_yscale("log")
 ax1.set_xlabel("Distance estimée (pc)")
 ax1.set_ylabel("Mouvement propre total (mas/an)")
 ax1.set_title("Espace distance × vitesse", loc="left")
-ax1.legend(loc="upper right")
 
 close = conf.loc[conf["dist_est_pc"].idxmin()]
 fast = conf.loc[conf["pm_total_mas_an"].idxmax()]
@@ -124,11 +123,11 @@ print(f"Plus proche : {close['nom']} d_est={close['dist_est_pc']} pc ; "
       f"plus rapide : {fast['nom']} mu={fast['pm_total_mas_an']} mas/an")
 ax1.annotate(f"{close['nom']}\n{close['dist_est_pc']:.0f} pc ({close['type_spectral']})",
              xy=(close["dist_est_pc"], close["pm_total_mas_an"]),
-             xytext=(17, 900), fontsize=8.5, color=G700,
+             xytext=(17, 900), fontsize=10, color=G700,
              arrowprops=dict(arrowstyle="-", color=G500, lw=0.7))
 ax1.annotate(f"{fast['nom']}\n{fast['pm_total_mas_an']:.0f} mas/an ({fast['type_spectral']})",
              xy=(fast["dist_est_pc"], fast["pm_total_mas_an"]),
-             xytext=(16, 1500), fontsize=8.5, color=G700,
+             xytext=(16, 1500), fontsize=10, color=G700,
              arrowprops=dict(arrowstyle="-", color=G500, lw=0.7))
 
 t15 = conf.head(15)
@@ -136,19 +135,20 @@ labels = [f"{r.nom} ({r.type_spectral})" for r in t15.itertuples()]
 colors = [C_BLUE if pd.notna(g) else G300 for g in t15["G_gaia"]]
 ax2.barh(range(15), t15["score"], color=colors, edgecolor="white", linewidth=0.4)
 ax2.set_yticks(range(15))
-ax2.set_yticklabels(labels, fontsize=8)
+ax2.set_yticklabels(labels, fontsize=9.5)
 ax2.invert_yaxis()
 ax2.set_xlim(t15["score"].min() * 0.93, 1.012)
 ax2.xaxis.grid(True, alpha=0.12, color=G400)
 ax2.set_axisbelow(True)
-ax2.set_xlabel("Score de priorité\n(moyenne des rangs centiles : proximité, vitesse, W2)")
+ax2.set_xlabel("Score de priorité\n(moyenne des rangs centiles)")
 ax2.set_title("Top 15 des cibles", loc="left")
-ax2.legend(handles=[Patch(color=C_BLUE, label="Parallaxe Gaia"),
-                    Patch(color=G300, label="Sans Gaia")],
-           loc="lower right", bbox_to_anchor=(1, 1.02), ncol=2, fontsize=8.5)
+h1, l1 = ax1.get_legend_handles_labels()
+handles = h1 + [Patch(color=C_BLUE), Patch(color=G300)]
+labels = l1 + ["Parallaxe Gaia", "Sans Gaia"]
+fig.legend(handles, labels, loc="outside lower center", ncol=4, fontsize=9.5)
 
 fig.suptitle("Priorisation spectroscopique — candidates BYW 2026", x=0.02,
-             ha="left", fontsize=16, fontweight="bold", color=G900)
+             ha="left", fontsize=15, fontweight="bold", color=G900)
 fig.savefig(OUTPNG, dpi=200, facecolor="white")
 plt.close(fig)
 print(f"Figure : {OUTPNG} ({os.path.getsize(OUTPNG) / 1024:.0f} Ko)")

@@ -106,11 +106,13 @@ S['statlab'] = ParagraphStyle('StatLab', fontName='FreeSerif', fontSize=8.5,
                               leading=11, alignment=TA_CENTER, textColor=TEXT_MUTED)
 S['toc0'] = ParagraphStyle('TOC0', fontName='FreeSerif', fontSize=11.5,
                            leading=20, textColor=TEXT_PRIMARY, leftIndent=4)
+S['toc1'] = ParagraphStyle('TOC1', fontName='FreeSerif', fontSize=10,
+                           leading=15.5, textColor=TEXT_PRIMARY, leftIndent=22)
 S['toctitle'] = ParagraphStyle('TOCTitle', fontName='FreeSerif', fontSize=19,
                                leading=24, textColor=HEADER_FILL, spaceAfter=14)
-S['ref'] = ParagraphStyle('Ref', fontName='FreeSerif', fontSize=9.5, leading=14,
+S['ref'] = ParagraphStyle('Ref', fontName='FreeSerif', fontSize=9.5, leading=12.5,
                          firstLineIndent=-18, leftIndent=18,
-                         textColor=TEXT_PRIMARY, spaceAfter=5, alignment=TA_LEFT)
+                         textColor=TEXT_PRIMARY, spaceAfter=3, alignment=TA_LEFT)
 
 
 # ---------------------------------------------------------------- gabarit
@@ -171,6 +173,12 @@ def chapter(story, text):
                             spaceBefore=0, spaceAfter=12))
 
 
+def sous_titre(story, text):
+    story.append(CondPageBreak(5.0 * cm))
+    story.append(heading(text, 1))
+    story.append(Spacer(1, 2))
+
+
 def para(story, text, style='body'):
     # espace insecable avant les tirets cadratins (pas de — en debut de ligne)
     text = text.replace(' — ', '\u00A0— ')
@@ -227,8 +235,8 @@ def data_table(story, header, rows, ratios, caption=None, aligns=None):
         ('GRID', (0, 0), (-1, -1), 0.5, BORDER),
         ('LEFTPADDING', (0, 0), (-1, -1), 6),
         ('RIGHTPADDING', (0, 0), (-1, -1), 6),
-        ('TOPPADDING', (0, 0), (-1, -1), 5),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 5),
+        ('TOPPADDING', (0, 0), (-1, -1), 4),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
     ]
     for r in range(1, len(data)):
         style.append(('BACKGROUND', (0, r), (-1, r),
@@ -293,13 +301,17 @@ conf = df[df['mouvement_confirme']]
 fast5 = conf.nlargest(5, 'pm_total_mas_an')
 near3 = df.nsmallest(3, 'dist_est_pc')
 
+# produits de la 2e/3e session (chapitre 10)
+jw = pd.read_csv('/home/z/my-project/download/donnees/byw_y_jwst_cycle7_plan.csv',
+                 encoding='utf-8-sig')
+
 # ---------------------------------------------------------------- story
 story = []
 
 # ---- Sommaire (page i)
 story.append(Paragraph('<b>Sommaire</b>', S['toctitle']))
 toc = TableOfContents()
-toc.levelStyles = [S['toc0']]
+toc.levelStyles = [S['toc0'], S['toc1']]
 toc.dotsMinLevel = 0
 story.append(toc)
 story.append(PageBreak())
@@ -330,7 +342,10 @@ para(story,
      "révèle dominé par les naines L précoces, avec une médiane de mouvement propre de "
      "141 mas/an, et contient 28 nouveaux systèmes comobiles, 9 candidates binaires larges "
      "« ultracool » et 28 sources détectées uniquement en bande W2 — de potentielles "
-     "naines Y.")
+     "naines Y. Une session d'approfondissement prolonge ce panorama : les cibles y sont "
+     "hiérarchisées, les candidates Y dotées d'un plan JWST aligné sur les cycles "
+     "d'observation, et les distances photométriques testées contre les parallaxes Gaia "
+     "(chapitre 10).")
 kpi_row(story, [
     ('3 006', 'découvertes à mouvement confirmé'),
     ('2 357', 'naines L (78,4 %)'),
@@ -424,8 +439,10 @@ para(story,
      "Les données nettoyées sont livrées en deux fichiers CSV : "
      "<b>byw_candidates_LT_2026.csv</b> (3 086 lignes, 59 colonnes, dictionnaire complet en "
      "annexe A) et <b>byw_w2_only_candidates_Y_2026.csv</b> (28 candidates naines Y "
-     "potentielles). Huit figures accompagnent le rapport dans le dossier "
-     "<i>graphiques</i>.")
+     "potentielles). Les produits de la session d'approfondissement (chapitre 10) les "
+     "complètent : classement des priorités spectroscopiques, compagnons et sous-naines "
+     "candidates, plan JWST des candidates Y et recoupement Gaia DR3. Douze figures "
+     "accompagnent le rapport dans le dossier <i>graphiques</i>.")
 
 # ================================================================ 4. Panorama
 chapter(story, '4. Panorama de l\u2019échantillon')
@@ -607,8 +624,175 @@ para(story,
      "les 13 objets issus du catalogue de rejets de CatWISE2020 (note 1) et les 80 objets "
      "sans mouvement significatif (note 2) complètent le tableau des réserves.")
 
-# ================================================================ 10. Conclusion
-chapter(story, '10. Conclusion et perspectives')
+# ================================================================ 10. Pistes
+chapter(story, '10. Pistes de suivi : priorités, sous-naines et candidats Y')
+para(story,
+     "Une session d'approfondissement prolonge l'analyse en produits concrets, tous "
+     "recalculables depuis les données du catalogue : un classement des 3 006 "
+     "candidates pour la spectroscopie, l'extraction des sous-échantillons remarquables "
+     "(compagnons co-mobiles, binaires candidates, sous-naines), un plan d'observation "
+     "des 28 candidates Y aligné sur le calendrier réel des cycles du JWST, et un "
+     "recoupement astrométrique inédit avec l'archive Gaia qui met les distances "
+     "photométriques du catalogue à l'épreuve de parallaxes mesurées.")
+
+sous_titre(story, '10.1 Priorisation spectroscopique')
+para(story,
+     "Les 3 006 candidates à mouvement confirmé ont d'abord été confrontées à "
+     "l'UltraCoolSheet v2.0 (juillet 2025), la compilation de référence d'environ "
+     "4 000 naines ultra-froides spectroscopiquement confirmées, distribuée sur Zenodo. "
+     "Le recoupement par désignation normalisée aboutit à <b>zéro objet connu</b> — ni "
+     "parmi les 3 006 candidates L/T, ni parmi les 28 sources W2-only : le catalogue de "
+     "Schneider et al. est intégralement nouveau, ce qui rejoint la revendication des "
+     "auteurs d'avoir plus que doublé le recensement mondial des naines L, T et Y "
+     "(2 930 objets avant publication).")
+para(story,
+     "Chaque candidate reçoit ensuite un score composite — la moyenne de trois rangs "
+     "centiles (proximité, mouvement propre, brillance W2) — qui favorise les objets "
+     "à la fois proches, rapides et lumineux, c'est-à-dire ceux que les spectrographes "
+     "au sol atteignent en un temps raisonnable. La cible n° 1 est <b>CWISE "
+     "J073543.22−523512.6</b> (L8 estimé, 29 pc, 580 mas/an, W2 = 13,86) ; le top 50 "
+     "compte 4 sources détectées par Gaia, 5 objets à moins de 25 pc et 40 à moins de "
+     "40 pc. Le classement complet des 3 006 candidates — avec drapeaux Gaia et "
+     "UltraCoolSheet — est livré dans <i>byw_priorites_spectroscopiques.csv</i>.")
+figure(story, '09_priorites_spectroscopiques.png',
+       "Priorisation spectroscopique : à gauche, l'espace distance × vitesse des "
+       "candidates ; à droite, les quinze premières cibles du score composite (en bleu, "
+       "celles dotées d'une parallaxe Gaia).")
+
+sous_titre(story, '10.2 Sous-naines candidates et systèmes co-mobiles')
+para(story,
+     "L'extraction des tables LaTeX du papier (environnements « comovers ») livre deux "
+     "sous-échantillons précieux, appariés au catalogue sans une seule perte. D'une "
+     "part, 28 compagnons co-mobiles d'étoiles primaires plus massives (28/28) et les "
+     "18 composantes de 9 candidates binaires larges de naines ultra-froides (18/18) : "
+     "des systèmes où la parallaxe de la primaire suffit à contraindre l'âge et la "
+     "masse du compagnon. D'autre part, 18 candidates sous-naines de faible "
+     "métallicité, repérées par une vitesse tangentielle estimée supérieure à "
+     "200 km/s — dont 3 au-delà de 300 km/s, jusqu'à ≈ 910 km/s pour le record de "
+     "mouvement propre CWISE J133928.30−513546.8, dont la couleur bleutée (W1−W2 = "
+     "1,30 pour un type T3,5) accrédite l'origine halo.")
+para(story,
+     "La figure 10 croise ces diagnostics : la queue cinématique de l'échantillon, les "
+     "couleurs atypiques des sous-naines candidates — plus bleues que la séquence des "
+     "naines de champ, un indice classique de métallicité faible — et la géométrie des "
+     "systèmes co-mobiles primaires-compagnons. Les listes correspondantes sont livrées "
+     "dans <i>byw_compagnons_binaires.csv</i> et <i>byw_sous_naines_candidates.csv</i>.")
+figure(story, '10_sous_naines_et_binaires.png',
+       "Sous-échantillons remarquables : cinématique du catalogue (gauche), couleurs "
+       "atypiques des candidates sous-naines (centre, record de mouvement cerclé) et "
+       "systèmes co-mobiles (droite).")
+
+sous_titre(story, '10.3 Candidats Y : un plan JWST aligné sur les cycles')
+para(story,
+     "Un plan d'observation ne vaut que s'il respecte le calendrier du télescope. Au "
+     "14 décembre 2026, le cycle 5 du JWST court jusqu'au 30 juin 2027 ; le cycle 6, "
+     "dont l'appel a été publié le 20 juillet 2026, a clôturé ses dépôts le 30 "
+     "septembre 2026 — échéance déjà passée —, ses programmes retenus seront annoncés "
+     "mi-fin mars 2027 et ses observations se dérouleront du 1<sup>er</sup> juillet 2027 "
+     "au 30 juin 2028. La prochaine échéance ouverte aux nouvelles propositions est "
+     "donc le <b>cycle 7</b> : appel attendu vers juillet 2027, dépôt vers fin "
+     "septembre-octobre 2027, observations du 1<sup>er</sup> juillet 2028 au 30 juin "
+     "2029. En parallèle, le temps discrétionnaire du directeur (DDT) se demande à tout "
+     "moment pour des programmes courts et urgents — typiquement une quinzaine "
+     "d'heures au plus : c'est la seule voie d'accès aux fenêtres de 2027.")
+para(story,
+     "Le champ de regard du télescope impose une élongation solaire comprise entre "
+     "85° et 135°, ce qui donne à chaque cible deux fenêtres annuelles — environ "
+     "100 jours cumulés près du plan écliptique, une visibilité quasi continue près des "
+     "pôles écliptiques. Le calcul des fenêtres pour la période GO du cycle 7 "
+     "(1<sup>er</sup> juillet 2028 – 30 juin 2029, éphéméride solaire analytique précise "
+     "à 0,01°) confirme que les 28 candidates possèdent toutes au moins une fenêtre "
+     "d'au moins 7 jours : de ≈ 100 jours pour les plus proches du plan écliptique à "
+     "239 jours pour CWISE J165935.77+753821.4, à 80° de latitude écliptique. Le "
+     "tableau 3 détaille les six premières cibles dans les deux voies d'accès ; le plan "
+     "complet des 28 candidates est livré dans <i>byw_y_jwst_cycle7_plan.csv</i>.")
+y_rows = []
+for _, r in jw.head(6).iterrows():
+    premiere = str(r['fenetres_go_cycle7']).split(' ; ')[0]
+    y_rows.append([
+        str(int(r['rang'])),
+        'CWISE ' + str(r['nom_catwise']),
+        f"{r['W2_mag']:.2f}",
+        'oui' if str(r['faible_mouvement']).strip().lower() == 'oui' else 'non',
+        f"{int(r['jours_ddt_2027'])} j",
+        premiere,
+        f"{int(r['jours_go_cycle7'])} j",
+    ])
+data_table(story,
+           ['N°', 'Désignation CatWISE', 'W2', 'Mvt mesuré', 'Fenêtres DDT 2027',
+            'Première fenêtre GO Cycle 7', 'Total Cycle 7'],
+           y_rows, [0.05, 0.25, 0.07, 0.10, 0.11, 0.32, 0.10],
+           caption="Six premières candidates Y du classement et leurs fenêtres "
+                   "d'observabilité dans les deux voies d'accès (élongation solaire "
+                   "85°–135°, fenêtres d'au moins 7 jours).",
+           aligns=['c', 'l', 'c', 'c', 'c', 'c', 'c'])
+para(story,
+     "La stratégie recommandée tient en deux temps, parce qu'une seule candidate sur "
+     "quatre dispose d'une mesure de mouvement propre (7 sur 28, toutes de faible "
+     "significativité) — 21 n'en ont aucune, et des quasars ou des galaxies rouges "
+     "peuvent imiter une source W2-only. Premier temps, l'imagerie : deux époques "
+     "NIRCam en bande F444W mesurent d'un coup mouvement propre et parallaxe, écartent "
+     "les contaminants et positionnent chaque cible pour la suite. Second temps, la "
+     "spectroscopie NIRSpec (G395H/F290LP) des candidates confirmées — le réglage déjà "
+     "éprouvé sur les naines Y connues par les programmes du cycle 1 GO-2124 (12 naines "
+     "T tardives et Y) et 2302 (PI Cushing). Pour les trois premières cibles du "
+     "classement, toutes trois porteuses d'un indice de mouvement, une demande DDT "
+     "2027 d'une dizaine d'heures peut devancer le cycle 7 ; le reste relève du dépôt "
+     "GO de l'automne 2027. Les 28 candidates étant inédites (§ 10.1), le risque de "
+     "duplication avec les programmes existants est faible — l'écran officiel MAST "
+     "reste néanmoins à exécuter lors de la préparation, et d'ici là les mouvements "
+     "propres pourront être consolidés depuis le sol avec les empilements "
+     "multi-époques UNWISE/NEOWISE.")
+figure(story, '11_y_jwst_cycles.png',
+       "Fenêtres d'observabilité des 28 candidates Y dans les deux voies d'accès : à "
+       "gauche, les fenêtres 2027 réservées au temps discrétionnaire du directeur "
+       "(quand une urgence le justifie) ; à droite, celles de la période GO du cycle 7 "
+       "(1er juillet 2028 – 30 juin 2029), accessibles à la prochaine échéance de "
+       "dépôt. En orange, les 7 candidates avec mouvement propre mesuré.", max_h=340)
+
+sous_titre(story, '10.4 Recoupement Gaia DR3 : parallaxes contre distances photométriques')
+para(story,
+     "VizieR et IRSA — les portes d'entrée habituelles de CatWISE et de NEOWISE — "
+     "restent injoignables depuis l'environnement d'analyse, mais l'archive Gaia de "
+     "l'ESA répond, elle, aux requêtes TAP. C'est l'occasion d'un test que la table de "
+     "Schneider et al. ne permet pas seule : elle ne conserve de Gaia que la "
+     "photométrie G, BP, RP de 177 objets, sans les paramètres astrométriques. En "
+     "réinterrogeant l'archive par cônes de 2 secondes d'arc autour des désignations, "
+     "173 de ces candidates retrouvent leur source Gaia DR3 sans aucune discordance "
+     "photométrique (|ΔG| inférieur à 0,3), et 24 présentent une parallaxe positive — "
+     "dont 22 significatives à au moins 3σ, pour des sources de magnitude G 19,2 à "
+     "21,0, à la limite des capacités astrométriques du satellite.")
+para(story,
+     "Le recoupement est instructif, et valide empiriquement la mise en garde du "
+     "chapitre 9. À moins de 120 pc, les distances photométriques du catalogue sont "
+     "cohérentes avec les parallaxes (rapport médian 0,84) ; au-delà de 120 pc, elles "
+     "sont en revanche systématiquement sous-estimées — rapport médian 0,44 — signe "
+     "que les relations magnitude-type de Kirkpatrick et al. (2021), calibrées sur des "
+     "échantillons proches, dérivent pour les naines L précoces de la queue lointaine. "
+     "Mieux : les parallaxes révèlent 7 candidates à cinématique rapide (vitesse "
+     "tangentielle astrométrique supérieure à 100 km/s), jusqu'à 201 km/s pour CWISE "
+     "J011705.60−482856.9 — une L1,5 que Gaia place à 188 pc alors que la photométrie "
+     "n'en voyait que 69 : une candidate disque épais ou halo détectée cette fois par "
+     "mesure, et non plus par extrapolation. Trois sources affichent de surcroît un "
+     "RUWE supérieur à 1,4 — dont CWISE J000540.77+423946.6 à 1,88 —, une signature "
+     "astrométrique classique de compagnon non résolu.")
+para(story,
+     "Ces 24 lignes sont livrées dans <i>byw_gaia_dr3_parallaxes.csv</i> et la figure "
+     "12 en résume le diagnostic ; les candidates à cinématique rapide montent "
+     "d'elles-mêmes dans la file de spectroscopie du § 10.1, et les distances du "
+     "catalogue gagneraient à être réétalonnées au-delà d'une centaine de parsecs. La "
+     "démonstration est faite, aussi, que d'autres jeux de données restent exploitables "
+     "depuis cet environnement : l'archive Gaia en tête, et plus largement tout "
+     "catalogue diffusé sur Zenodo — comme l'UltraCoolSheet recoupée au § 10.1.")
+figure(story, '12_gaia_parallaxes.png',
+       "Distances photométriques du catalogue contre distances parallactiques Gaia DR3 "
+       "(22 candidates appariées à au moins 3σ ; cercles gris : parallaxes non "
+       "significatives exclues). À gauche, contre l'identité et la bande d'incertitude "
+       "photométrique de ±30 % ; à droite, rapport en fonction de la distance — accord "
+       "sous 120 pc, sous-estimation systématique au-delà.")
+
+# ================================================================ 11. Conclusion
+chapter(story, '11. Conclusion et perspectives')
 para(story,
      "Avec 3 006 candidates naines L et T à mouvement confirmé sur une seule publication, "
      "le projet Backyard Worlds : Planet 9 signe le plus grand échantillon de découvertes "
@@ -617,7 +801,8 @@ para(story,
      "Le communiqué de la NASA parle d'une décennie d'efforts d'environ 200 000 volontaires, "
      "ayant pour effet de doubler la population connue de naines brunes.")
 para(story,
-     "Le catalogue ouvre un programme de suivi considérable : confirmation spectroscopique "
+     "Le catalogue ouvre un programme de suivi considérable — désormais hiérarchisé et "
+     "planifié au chapitre 10 : confirmation spectroscopique "
      "des types, distances parallactiques, caractérisation des 28 compagnons comobiles et "
      "des 9 candidates binaires ultracools, suivi des outliers de couleur — jeunes, "
      "sous-naines, fusions —, et étude des membres d'amas et de groupes mobiles. Les auteurs "
@@ -679,11 +864,11 @@ refs = [
     "et al. (dont The Backyard Worlds : Planet 9 Collaboration), 2026, « Three Thousand "
     "Motion-Confirmed L and T Dwarf Candidates from the Backyard Worlds : Planet 9 Citizen "
     "Science Project », <i>Astronomical Journal</i> (accepté), arXiv:2604.01323 — source "
-    "principale des données analysées (table machine-readable Table1.mrt).",
+    "principale (table machine-readable Table1.mrt).",
     "NASA, 2026, « NASA Volunteers Double Known Population of Brown Dwarfs », communiqué "
     "de la NASA, science.nasa.gov/get-involved/citizen-science/nasa-volunteers-double-known-"
-    "population-of-brown-dwarfs (chiffres : 200 000 volontaires, 16 ans de données, "
-    "61 auteurs bénévoles sur 76).",
+    "population-of-brown-dwarfs (200 000 volontaires, 16 ans de données, 61 auteurs "
+    "bénévoles sur 76).",
     "Projet Zooniverse : zooniverse.org/projects/marckuchner/backyard-worlds-planet-9 — "
     "interface de classification et description du projet.",
     "Blog du projet : blog.backyardworlds.org — billets « Results and Discoveries » "
@@ -703,6 +888,21 @@ refs = [
     "The UltracoolSheet, bit.ly/UltraCoolSheet — compilation de référence des naines "
     "ultrafroides spectroscopiquement confirmées (2 930 objets de type L0 et plus tardifs, "
     "version citée par Schneider et al. 2026).",
+    "STScI, 2026, « STScI Announces the Timeline for the JWST Cycle 6 Call for "
+    "Proposals » et « Calls for Proposals and Policy » (stsci.edu), JDox « JWST Cycle 5 "
+    "Director's Discretionary (DD) Time Proposals » (jwst-docs.stsci.edu) — calendrier du "
+    "cycle 6 (dépôt le 30/09/2026, comité d'allocation du 01 au 11/02/2027, observations "
+    "à partir du 01/07/2027 ; dates du cycle 7 attendues par analogie) ; demandes DD "
+    "courtes — une quinzaine d'heures au plus ; élongation solaire observable 85°–135°, "
+    "deux fenêtres par cible et par an.",
+    "Faherty, J. K., et al., 2024, « Methane emission from a cool brown dwarf », "
+    "<i>Nature</i> — y décrit le programme JWST GO-2124 (cycle 1) : spectroscopie NIRSpec "
+    "G395H de 12 naines T tardives et Y, précédent direct du plan du chapitre 10.3.",
+    "Luhman, K. L., 2024, <i>Astronomical Journal</i>, 167 — cite le programme JWST 2302 "
+    "(PI M. Cushing), spectroscopie des naines Y les plus froides.",
+    "Fontanive, C., et al., 2026, « The Y Dwarf Population with HST — III. Near-Infrared "
+    "Photometry », arXiv:2602.09160 — photométrie HST uniforme de 21 naines Y, état de "
+    "l'art du suivi de ces objets.",
     "Wikipedia, « Backyard Worlds » — éléments de contexte historique (lancement en "
     "février 2017, Marc Kuchner, portail Zooniverse).",
 ]
