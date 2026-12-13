@@ -68,7 +68,7 @@ python3 scripts/verify_stats.py     # contrôle des chiffres clés (§4)
 4. **Rapport** : table des matières ReportLab = `multiBuild` (2 passes) ; fusion couverture avec normalisation A4 stricte (seuil 0,1 pt) dans `merge_final.py` ; un « — » en début de ligne doit être lié par des espaces insécables (avertissements ReportLab sinon).
 5. **CSV** : BOM UTF-8 ; magnitudes W1 des W2-only en **limites « >x »** (à dépouiller de « > » avant tout calcul).
 6. **Plugin GitHub** : il n'a **pas le droit de créer un dépôt** (403 « Resource not accessible by integration »). Contournement éprouvé : créer le dépôt via l'API REST avec le jeton personnel (scope `repo`) ou sur github.com, puis pousser en git. Le plugin gère bien la lecture/écriture courante.
-7. **Google Drive** : une seule opération d'écriture « en attente de confirmation » par étape de dialogue — ne pas empiler plusieurs créations de dossiers dans le même bloc.
+7. **Google Drive** : une seule opération d'écriture « en attente de confirmation » par étape de dialogue — ne pas empiler plusieurs écritures (création de dossier, upload…) dans le même bloc : une seule par étape, séquentiellement.
 
 ## 6. Synchronisations en place
 
@@ -81,7 +81,7 @@ python3 scripts/verify_stats.py     # contrôle des chiffres clés (§4)
 
 ### Google Drive — <https://drive.google.com/drive/folders/1MCE3NveJAbHxy7AgHP5rGOISsxW-DF7T>
 
-- Dossier **« Backyard Worlds Planet 9 - Analyse »** : fiche de reprise, rapport PDF, 2 CSV, `Table1.mrt` brut, `stats_byw.json`, 8 figures, couverture HTML, scripts.
+- Dossier **« Backyard Worlds Planet 9 - Analyse »** : fiche de reprise, rapport PDF, 2 CSV, `Table1.mrt` brut, 8 figures, couverture HTML, archive `scripts_byw.zip` (10 scripts + `stats_byw.json`).
 - **Re-synchroniser** : via le plugin Google Drive (`GOOGLEDRIVE_UPLOAD_FILE`, fichiers < 8 Mo) — pas de `rclone` dans la sandbox.
 
 ## 7. Pistes de continuation (non entamées)
