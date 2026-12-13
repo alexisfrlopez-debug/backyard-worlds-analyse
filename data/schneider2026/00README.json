@@ -1,0 +1,37 @@
+{
+   "sources" : [
+      {
+         "usage" : "toplevel",
+         "filename" : "main.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "BYW_colors1.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "Table1.mrt"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "companion_fig1.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "cutouts1.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dist_hist1.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "spt_hist1.pdf"
+      }
+   ],
+   "spec_version" : 1,
+   "texlive_version" : "2025",
+   "process" : {
+      "compiler" : "pdflatex"
+   }
+}
