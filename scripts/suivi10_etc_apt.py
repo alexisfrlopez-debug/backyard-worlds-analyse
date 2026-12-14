@@ -5,8 +5,8 @@ Produit :
   1. byw_y_jwst_etc_apt.csv — paramètres ETC par cible et estimations
      photoniques pré-ETC (imagerie F444W et spectroscopie G395H), avec le
      mouvement propre réel de la Table 1 et la voie (A : spectroscopie
-     directe, 21 cibles à PM confirmé ≥ 3σ ; B : imagerie d'abord, 7 cibles
-     à PM faible < 3σ) ;
+     directe, 21 cibles à mouvement confirmé — sans note 2 dans la Table 1 ;
+     B : imagerie d'abord, 7 cibles à significativité < 3σ, note 2) ;
   2. cibles_apt_import.csv — 28 cibles au format « Target Importer » d'APT
      (CSV, colonnes de la doc officielle), MOUVEMENTS PROPRES REMPLIS
      (mas/an) à l'époque du catalogue CatWISE2020 (MJD 57170 = 2015,40) ;
@@ -16,7 +16,8 @@ Produit :
 
 Correction du tour 6 : l'ancienne version écrivait « PM non mesuré » pour
 les 28 cibles — faux : toutes ont un PM mesuré dans la Table 1
-(150-1202 mas/an ; 21 confirmés ≥ 3σ, 7 faibles < 3σ). Les positions
+(150-1202 mas/an ; 21 confirmées — note vide, dont 12 ≥ 3σ en f2 recalculée
+sur valeurs arrondies —, 7 faibles — note 2, < 3σ). Les positions
 CatWISE2020 réfèrent à l'époque MJD 57170 (28 mai 2015) — un PM de
 250-1200 mas/an déplace les cibles de 2-14" d'ici 2026-2029, d'où la
 nécessité de fournir µα, µδ à APT.

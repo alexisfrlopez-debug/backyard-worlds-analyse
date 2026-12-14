@@ -629,10 +629,13 @@ para(story,
      "W1−W2 comprises entre > 2,47 et > 3,63 : leur couleur est compatible avec des "
      "naines Y — les objets les plus froids connus, dont l'atmosphère est dominée par le "
      "méthane et la vapeur d'eau. Toutes figurent dans la Table 1 avec un mouvement propre "
-     "mesuré, de 150 à 1 202 mas/an : 21 atteignent la confirmation (≥ 3σ) et sept restent "
-     "de faible significativité. L'une d'elles, CWISE J205435.40+582143.6, cumule les "
-     "deux profils : deuxième objet le plus rapide du catalogue (1 202 mas/an), elle porte "
-     "un mouvement confirmé à 12,6σ. Le blog du projet recensait par ailleurs de "
+     "mesuré, de 150 à 1 202 mas/an : 21 comptent parmi les sources à mouvement "
+     "confirmé du catalogue (celles que la Table 1 liste sans la note « significativité "
+     "inférieure à 3σ ») et sept restent de faible significativité. L'une d'elles, "
+     "CWISE J205435.40+582143.6, cumule les "
+     "deux profils : deuxième objet le plus rapide du catalogue (1 202 mas/an), elle "
+     "porte le mouvement confirmé le plus solide de la file — 9,0σ d'après le recalcul "
+     "quadratique sur les valeurs publiées. Le blog du projet recensait par ailleurs de "
      "l'ordre d'une centaine de candidates Y et trois confirmations spectroscopiques avant "
      "cette publication ; la plupart des meilleures candidates Y de Backyard Worlds ont été "
      "publiées séparément.")
@@ -771,25 +774,32 @@ for _, r in jw.head(6).iterrows():
         f"{int(r['jours_go_cycle7'])} j",
     ])
 data_table(story,
-           ['N°', 'Désignation CatWISE', 'W2', 'µ (mas/an)', 'σ PM', 'Mvt ≥ 3σ',
+           ['N°', 'Désignation CatWISE', 'W2', 'µ (mas/an)', 'σ PM', 'Mvt conf.',
             'DDT 2027', 'Première fenêtre GO Cycle 7', 'Total C7'],
            y_rows, [0.05, 0.24, 0.07, 0.09, 0.06, 0.08, 0.09, 0.25, 0.07],
            caption="Six premières candidates Y du classement et leurs fenêtres "
                    "d'observabilité dans les deux voies d'accès (élongation solaire "
-                   "85°–135°, fenêtres d'au moins 7 jours). Mouvements propres et "
-                   "significativités (formule quadratique par composante) tirés de la "
-                   "Table 1 de Schneider et al. 2026 ; les six premières sont toutes "
-                   "sur la voie A.",
+                   "85°–135°, fenêtres d'au moins 7 jours). Mouvements propres tirés de "
+                   "la Table 1 de Schneider et al. 2026, significativités recalculées "
+                   "(formule quadratique par composante) à partir des valeurs publiées ; "
+                   "« Mvt conf. » suit la note de la Table 1 (sans note « < 3σ ») ; les "
+                   "six premières sont toutes sur la voie A.",
            aligns=['c', 'l', 'c', 'c', 'c', 'c', 'c', 'c', 'c'])
 para(story,
      "La lecture de la Table 1 corrige une interprétation erronée des versions "
      "précédentes de ce rapport — l'erreur repérée par l'évaluation externe qui a "
      "motivé ce tour de révision. Les 28 candidates W2-only ne sont pas dépourvues de "
      "mouvement propre : toutes 28 en ont une mesure dans la Table 1, entre 150 et "
-     "1 202 mas/an, et 21 d'entre elles — à 3σ ou plus — comptent parmi les 3 006 "
-     "candidates à mouvement confirmé (CWISE J205435.40+582143.6 : 1 202 mas/an à "
-     "12,6σ, deuxième objet le plus rapide du catalogue). Sept seulement restent de "
-     "faible significativité (< 3σ ; note « a » de la table W2-only). Cette inversion "
+     "1 202 mas/an, et 21 d'entre elles — celles que la Table 1 liste sans la note "
+     "« significativité inférieure à 3σ » — comptent parmi les 3 006 candidates à "
+     "mouvement confirmé (CWISE J205435.40+582143.6 : 1 202 mas/an à 9,0σ, deuxième "
+     "objet le plus rapide du catalogue). Précision d'honnêteté : la significativité "
+     "quadratique recalculée à partir des valeurs arrondies publiées atteint 3σ pour "
+     "12 de ces 21 cibles ; les 9 autres s'étagent de 2,1 à 2,9σ en recalcul, mais la "
+     "note de la Table 1 — établie par les auteurs sur les valeurs exactes — les classe "
+     "parmi les sources confirmées : nous suivons la note. Sept seulement restent de "
+     "faible significativité (< 3σ ; note 2 de la Table 1, colonne « faible_mouvement » "
+     "du fichier W2-only). Cette inversion "
      "renverse la stratégie : un mouvement propre significatif exclut de fait les "
      "quasars et les galaxies rouges — une source extragalactique est immobile — donc "
      "le préalable d'imagerie ne s'impose pas pour elles. D'où un plan à deux voies. "
@@ -817,9 +827,10 @@ figure(story, '11_y_jwst_cycles.png',
        "gauche, les fenêtres 2027 réservées au temps discrétionnaire du directeur "
        "(quand une urgence le justifie) ; à droite, celles de la période GO du cycle 7 "
        "(1er juillet 2028 – 30 juin 2029), accessibles à la prochaine échéance de "
-       "dépôt. En bleu, les 21 candidates à mouvement confirmé (≥ 3σ — voie A, "
-       "spectroscopie directe) ; en orange, les 7 à mouvement faible (< 3σ — voie B, "
-       "imagerie à deux époques d'abord). La ligne pointillée sépare les deux voies.",
+       "dépôt. En bleu, les 21 candidates à mouvement confirmé d'après la Table 1 "
+       "(voie A, spectroscopie directe) ; en orange, les 7 à significativité "
+       "inférieure à 3σ (voie B, imagerie à deux époques d'abord). La ligne "
+       "pointillée sépare les deux voies.",
        max_h=340)
 para(story,
      "Ce plan est décliné en une ébauche de proposition GO Cycle 7 — argumentaire "
@@ -1134,7 +1145,7 @@ data_table(story, ['Colonne', 'Unité', 'Description'], dico,
 para(story,
      "Le fichier <b>byw_w2_only_candidates_Y_2026.csv</b> documente les 28 sources détectées "
      "seulement en W2 : limites W1, magnitudes W2 et erreurs, limites de couleur W1−W2, et "
-     "indicateur de faible mouvement (les 7 sources à PM < 3σ — note « a » du papier ; "
+     "indicateur de faible mouvement (les 7 sources à PM < 3σ — note 2 de la Table 1 ; "
      "les 21 autres ont un mouvement confirmé, cf. § 10.3).")
 para(story,
      "Le fichier <b>byw_parallaxes_classement_spt.csv</b> (22 lignes) documente le "

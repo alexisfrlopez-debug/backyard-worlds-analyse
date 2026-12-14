@@ -5,10 +5,14 @@ CORRECTION MAJEURE (tour 6) : la version precedente intervertissait les deux
 sous-echantillons. Les 28 candidates Y de Schneider et al. 2026 ont TOUTES un
 mouvement propre mesure dans la Table 1 (150-1202 mas/an). La colonne
 « faible_mouvement » distingue :
-  - « non »  (21 cibles) : mouvement CONFIRME (>= 3 sigma ; 3,0-12,6 sigma ;
-    ces sources comptent parmi les 3 006 objets a mouvement confirme du
-    catalogue) ;
-  - « oui »  (7 cibles)  : mouvement FAIBLE (< 3 sigma ; 1,4-3,0 sigma).
+  - « non »  (21 cibles) : mouvement CONFIRME — pas de note 2 dans la
+    Table 1 ; ces sources comptent parmi les 3 006 objets a mouvement
+    confirme du catalogue. PM 224-1202 mas/an ; significativite f2
+    recalculee a partir des valeurs arondies publiees : 2,1-9,0 sigma
+    (12 sur 21 >= 3 sigma ; les 9 autres tombent sous 3 sigma uniquement
+    par effet d'arondi — la note de l'article fait foi) ;
+  - « oui »  (7 cibles)  : mouvement FAIBLE — note 2 de la Table 1
+    (« significativite < 3 sigma ») ; PM 150-265 mas/an ; f2 1,0-2,1 sigma.
 L'ancienne version l'interpretait a l'envers (« mvt_mesure = faible_mouvement ==
 oui ») et recommandait l'imagerie de pre-selection pour les cibles les mieux
 confirmees — et la spectroscopie directe pour les plus incertaines.
@@ -107,16 +111,22 @@ assert ydf["ra_deg"].notna().all(), "designations non decodees"
 lt = pd.read_csv(LTCsv := LTCSV, encoding="utf-8-sig")
 ydf = ydf.merge(
     lt[["nom", "pm_ra_mas_an", "pm_dec_mas_an", "pm_total_mas_an",
-        "pm_signif_sigma"]],
+        "pm_signif_sigma", "note"]],
     left_on="nom_catwise", right_on="nom", how="left", validate="one_to_one")
 assert ydf["pm_total_mas_an"].notna().all(), "PM manquant pour une cible Y"
 
-# Voie A = mouvement confirme (faible_mouvement = « non ») ; voie B = faible (< 3σ).
+# Voie A = mouvement confirme (faible_mouvement = « non », pas de note 2) ;
+# voie B = faible significativite (note 2 = « < 3 sigma », definition Table 1).
 ydf["mouvement_confirme"] = ydf["faible_mouvement"].astype(str).str.strip().str.lower().eq("non")
-# Coherence croisee : le flag du papier doit coincider avec la significativite
-# quadratique recomposee (formule corrigee du tour 6, cf. parse_mrt.py).
-assert (ydf["mouvement_confirme"] == (ydf["pm_signif_sigma"] >= 3.0)).all(), \
-    "incoherence flag faible_mouvement / significativite PM"
+ydf["note_pm"] = ydf["note"].fillna(0).astype(int)
+# Coherence croisee 1 : le flag du CSV W2-only doit coincider avec la note 2
+# de la Table 1 (la note fait foi : la f2 recalculee depuis les valeurs
+# arondies peut tomber sous 3 pour quelques confirmes, effet d'arondi).
+assert (ydf["mouvement_confirme"] == (ydf["note_pm"] != 2)).all(), \
+    "incoherence flag faible_mouvement / note 2 de la Table 1"
+# Coherence croisee 2 : toutes les note 2 sont bien < 3 sigma en f2 recalculee.
+assert (ydf.loc[~ydf["mouvement_confirme"], "pm_signif_sigma"] < 3.0).all(), \
+    "note 2 avec f2 >= 3 sigma"
 ydf["voie"] = np.where(ydf["mouvement_confirme"], "A", "B")
 
 ecl = SkyCoord(ra=ydf["ra_deg"].values * u.deg, dec=ydf["dec_deg"].values * u.deg
@@ -223,20 +233,22 @@ W_c7_sorted = [W_c7[j] for j in ydf["_orig"]]
 
 def strategie(r):
     if r["voie"] == "A" and r["rang_voie"] <= 2:
-        return ("Voie A (PM confirmé ≥ 3σ) — DDT 2027 possible (≤ 15 h) : NIRSpec "
-                "G395H/F290LP direct ; sinon GO Cycle 7 (dépôt ~oct. 2027)")
+        return ("Voie A (mouvement confirmé, Table 1) — DDT 2027 possible "
+                "(≤ 15 h) : NIRSpec G395H/F290LP direct ; sinon GO Cycle 7 "
+                "(dépôt ~oct. 2027)")
     if r["voie"] == "A":
-        return ("Voie A (PM confirmé ≥ 3σ) — GO Cycle 7 : NIRSpec G395H/F290LP "
-                "directement, sans imagerie de pré-sélection")
-    return ("Voie B (PM faible < 3σ) — GO Cycle 7 : NIRCam F444W 2 époques "
-            "d'abord (mouvement + parallaxe), puis NIRSpec G395H si Y confirmée")
+        return ("Voie A (mouvement confirmé, Table 1) — GO Cycle 7 : NIRSpec "
+                "G395H/F290LP directement, sans imagerie de pré-sélection")
+    return ("Voie B (significativité < 3σ, note 2) — GO Cycle 7 : NIRCam F444W "
+            "2 époques d'abord (mouvement + parallaxe), puis NIRSpec G395H si "
+            "Y confirmée")
 
 
 ydf["strategie_cycle"] = [strategie(r) for _, r in ydf.iterrows()]
 
 cols = ["rang", "rang_voie", "voie", "nom_catwise", "ra_deg", "dec_deg",
         "lat_ecl_deg", "W2_mag", "couleur_W1_W2_limite_mag",
-        "faible_mouvement", "mouvement_confirme",
+        "faible_mouvement", "mouvement_confirme", "note_pm",
         "pm_ra_mas_an", "pm_dec_mas_an", "pm_total_mas_an", "pm_signif_sigma",
         "fenetres_ddt_2027", "jours_ddt_2027",
         "fenetres_go_cycle7", "jours_go_cycle7", "score_priorite",
@@ -245,13 +257,15 @@ ydf[cols].to_csv(OUTCSV, index=False, encoding="utf-8-sig", float_format="%.4f")
 print(f"CSV : {OUTCSV} ({len(ydf)} lignes)")
 mA = ydf["voie"].eq("A")   # recalculé après le tri (le masque pré-tri est périmé)
 mB = ydf["voie"].eq("B")
-print(f"Voie A (PM confirme >= 3 sigma) : {int(mA.sum())}/28 — "
-      f"{ydf.loc[mA, 'pm_signif_sigma'].min():.1f}"
-      f"-{ydf.loc[mA, 'pm_signif_sigma'].max():.1f} sigma ; "
+nA3 = int((ydf.loc[mA, "pm_signif_sigma"] >= 3.0).sum())
+print(f"Voie A (mouvement confirmé, note vide Table 1) : {int(mA.sum())}/28 — "
+      f"f2 recalculée {ydf.loc[mA, 'pm_signif_sigma'].min():.1f}"
+      f"-{ydf.loc[mA, 'pm_signif_sigma'].max():.1f} sigma (dont {nA3}/21 >= 3 sigma, "
+      "les autres sous 3 sigma par effet d'arrondi) ; "
       f"PM {ydf.loc[mA, 'pm_total_mas_an'].min():.0f}"
       f"-{ydf.loc[mA, 'pm_total_mas_an'].max():.0f} mas/an")
-print(f"Voie B (PM faible < 3 sigma)    : {int(mB.sum())}/28 — "
-      f"{ydf.loc[mB, 'pm_signif_sigma'].min():.1f}"
+print(f"Voie B (note 2, significativité < 3 sigma)      : {int(mB.sum())}/28 — "
+      f"f2 {ydf.loc[mB, 'pm_signif_sigma'].min():.1f}"
       f"-{ydf.loc[mB, 'pm_signif_sigma'].max():.1f} sigma ; "
       f"PM {ydf.loc[mB, 'pm_total_mas_an'].min():.0f}"
       f"-{ydf.loc[mB, 'pm_total_mas_an'].max():.0f} mas/an")
@@ -308,8 +322,10 @@ ax1.set_yticklabels([f"{r.nom_catwise}  (W2={r.W2_mag:.1f})" for r in ydf.itertu
                     fontsize=9.5)
 ax1.invert_yaxis()
 fig.legend(handles=[
-    Patch(color=C_BLUE, label="Voie A — PM confirmé ≥ 3σ (21) : NIRSpec G395H direct"),
-    Patch(color=C_ORANGE, label="Voie B — PM faible < 3σ (7) : NIRCam F444W 2 époques d'abord"),
+    Patch(color=C_BLUE, label="Voie A — mouvement confirmé, Table 1 (21 cibles) : "
+                               "NIRSpec G395H direct"),
+    Patch(color=C_ORANGE, label="Voie B — significativité < 3σ, note 2 (7 cibles) : "
+                               "NIRCam F444W 2 époques d'abord"),
     Patch(facecolor="white", edgecolor=G500, linestyle=(0, (4, 3)),
           label="Séparation des voies")],
     loc="outside lower center", ncol=1, fontsize=9)

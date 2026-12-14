@@ -17,10 +17,7 @@
       "2": 80,
       "1": 13
     },
-    "note1_refus_catwise": 13,
-    "confirmees_sig_sup3": 3004,
-    "confirmees_sig_sous3_arrondi": 2,
-    "note2_sig_sup3": 0
+    "note1_refus_catwise": 13
   },
   "distrib_spt": {
     "L0": 133,
@@ -176,7 +173,7 @@
       "couleur_z_J": NaN,
       "dist_est_pc": 102.0,
       "v_tan_km_s": 910.0005551204476,
-      "pm_signif_sigma": 11.030507937161454
+      "pm_signif_sigma": 7.416021034787544
     },
     "plus_proche": {
       "nom": "J170226.68-224844.2",
@@ -237,7 +234,7 @@
       "couleur_z_J": NaN,
       "dist_est_pc": 13.0,
       "v_tan_km_s": 6.914417514568237,
-      "pm_signif_sigma": 3.506095645354302
+      "pm_signif_sigma": 2.5253578871997147
     },
     "plus_rouge_W1W2": {
       "nom": "J123056.33-385422.1",
@@ -298,7 +295,7 @@
       "couleur_z_J": 3.529,
       "dist_est_pc": 37.0,
       "v_tan_km_s": 37.01081915942835,
-      "pm_signif_sigma": 2.9804396155045003
+      "pm_signif_sigma": 2.0648217193123566
     }
   },
   "couleurs_medianes": {

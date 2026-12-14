@@ -353,12 +353,15 @@ chapter(story, '4. Targets and selection')
 para(story,
      f"The 28 candidates come exclusively from the Backyard Worlds 2026 "
      f"catalog (W2-only table); they are ranked by the corrected composite "
-     f"score of the observing plan — confirmed motion (0.35) + W1−W2 color "
-     f"(0.35) + W2 brightness (0.30). All of them appear in Table 1 with a "
+     f"score of the observing plan — per track: W1−W2 redness and W2 brightness "
+     f"weight both queues, proper-motion significance separates track A "
+     f"(0.45/0.30/0.25), proper-motion amplitude separates track B (0.40/0.30/0.30). "
+     f"All of them appear in Table 1 with a "
      f"measured proper motion (150 to 1,202 mas/yr): {n_conf} — including the "
      f"2nd fastest source of the catalog, CWISE J205435.40+582143.6 (1,202 "
-     f"mas/yr at 12.6-sigma) — are motion-confirmed (>= 3-sigma, track A) and "
-     f"{n_faible} are of low significance (< 3-sigma, track B): for those "
+     f"mas/yr at 9.0-sigma) — are motion-confirmed (no '< 3-sigma' note in Table 1, "
+     f"track A) and "
+     f"{n_faible} are of low significance (note 2, < 3-sigma — track B): for those "
      f"latter only, two-epoch imaging precedes any spectroscopy. None is known "
      f"to the UltraCoolSheet or SIMBAD (8-arcsecond cones), and the MAST "
      f"screen — re-run in December 2026 accounting for the measured proper "
@@ -654,7 +657,7 @@ for p in PdfReader(OUT_BODY).pages:
 writer.add_metadata({
     '/Title': "JWST GO Cycle 7 Proposal Draft (English) — Backyard Worlds "
               "Y dwarf candidates",
-    '/Author': 'Z.ai',
+    '/Author': 'Alexis Lopez (analyse assistée Z.ai)',
     '/Creator': 'Z.ai',
     '/Subject': "NIRCam/NIRSpec astrometry and spectroscopy of the 28 Y "
                 "dwarf candidates of the Backyard Worlds 2026 catalog",

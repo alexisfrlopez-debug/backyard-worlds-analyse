@@ -353,11 +353,14 @@ chapter(story, '4. Cibles et sélection')
 para(story,
      f"Les 28 candidates proviennent exclusivement du catalogue Backyard Worlds 2026 "
      f"(table W2-only) ; elles sont classées par le score composite corrigé du plan "
-     f"d'observation — mouvement confirmé (0,35) + couleur W1−W2 (0,35) + "
-     f"brillance W2 (0,30). Toutes figurent dans la Table 1 avec un mouvement propre "
+     f"d'observation — par voie : la rougeur W1−W2 et la brillance W2 pondèrent les "
+     f"deux files, la significativité du mouvement propre départage la voie A "
+     f"(0,45 / 0,30 / 0,25), l'amplitude du mouvement la voie B (0,40 / 0,30 / 0,30). "
+     f"Toutes figurent dans la Table 1 avec un mouvement propre "
      f"mesuré (150 à 1 202 mas/an) : {n_conf} — dont la 2ᵉ source la plus rapide du "
-     f"catalogue, CWISE J205435.40+582143.6 (1 202 mas/an à 12,6σ) — sont à mouvement "
-     f"confirmé (≥ 3σ, voie A) et {n_faible} de faible significativité (< 3σ, voie "
+     f"catalogue, CWISE J205435.40+582143.6 (1 202 mas/an à 9,0σ) — sont à mouvement "
+     f"confirmé (sans la note « < 3σ » dans la Table 1 — voie A) et {n_faible} de "
+     f"faible significativité (note 2, < 3σ — voie "
      f"B) : pour ces dernières seules, l'imagerie à deux époques précède toute "
      f"spectroscopie. Aucune n'est connue de l'UltraCoolSheet ni de SIMBAD "
      f"(cônes de 8 secondes d'arc) : le risque de duplication avec des programmes "
@@ -621,7 +624,7 @@ for p in PdfReader(OUT_BODY).pages:
 writer.add_metadata({
     '/Title': "Ébauche de proposition JWST GO Cycle 7 — candidates naines Y de "
               "Backyard Worlds",
-    '/Author': 'Z.ai',
+    '/Author': 'Alexis Lopez (analyse assistée Z.ai)',
     '/Creator': 'Z.ai',
     '/Subject': "Astrométrie et spectroscopie NIRCam/NIRSpec des 28 candidates Y "
                 "du catalogue Backyard Worlds 2026",

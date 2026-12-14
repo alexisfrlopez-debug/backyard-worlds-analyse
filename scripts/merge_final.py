@@ -3,7 +3,7 @@ from pypdf import PdfReader, PdfWriter
 
 A4_W, A4_H = 595.28, 841.89
 
-COVER = '/home/z/my-project/data/cover.pdf'
+COVER = '/home/z/my-project/data/cover_rapport.pdf'
 BODY = '/home/z/my-project/data/rapport_body.pdf'
 OUT = '/home/z/my-project/download/rapport_backyard_worlds_analyse.pdf'
 
@@ -22,7 +22,7 @@ for p in PdfReader(BODY).pages:
     writer.add_page(normalize(p))
 writer.add_metadata({
     '/Title': "Backyard Worlds : Planet 9 — Analyse des données publiques",
-    '/Author': 'Z.ai',
+    '/Author': 'Alexis Lopez (analyse assistée Z.ai)',
     '/Creator': 'Z.ai',
     '/Subject': "Analyse des 3 006 candidates naines L et T (Schneider et al. 2026)",
 })

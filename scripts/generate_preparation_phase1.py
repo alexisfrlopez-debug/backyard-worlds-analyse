@@ -30,7 +30,7 @@ from pdf import install_font_fallback  # noqa: E402
 
 DATA = '/home/z/my-project/data'
 OUT_BODY = os.path.join(DATA, 'prep1_body.pdf')
-COVER = os.path.join(DATA, 'cover_prep1.pdf')
+COVER = os.path.join(DATA, 'cover_preparation.pdf')
 OUT = '/home/z/my-project/download/preparation_phase1_etc_apt_mast.pdf'
 CSV_MAST = '/home/z/my-project/download/donnees/byw_mast_ecran.csv'
 CSV_ETC = '/home/z/my-project/download/donnees/byw_y_jwst_etc_apt.csv'
