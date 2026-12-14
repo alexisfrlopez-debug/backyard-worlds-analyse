@@ -1,0 +1,10 @@
+# Name, RA, DEC, RA Uncertainty, Dec Uncertainty, RA PM, RA PM units, DEC PM, DEC PM units, Epoch, Annual Parallax, "Comments"
+#
+# Positions Gaia DR3 (epoch J2016.0) avec PM et parallaxe ; previsions a d'autres epoques dans byw_metallicite_7_candidates.csv
+J011705.60-482856.9,19.27330,-48.48250,,,225.40,MAS/YR,5.86,MAS/YR,2016.0,5.308,"File metallicite BYW2026 ; L1.5 phot. ; v_tan = 201 km/s ; J = 16.28 ; d_Gaia = 188 pc"
+J001137.13+373036.2,2.90470,+37.51010,,,238.28,MAS/YR,91.75,MAS/YR,2016.0,6.106,"File metallicite BYW2026 ; L0.5 phot. ; v_tan = 198 km/s ; J = 16.59 ; d_Gaia = 164 pc"
+J060710.36+234210.9,91.79320,+23.70300,,,138.92,MAS/YR,-224.85,MAS/YR,2016.0,6.848,"File metallicite BYW2026 ; L0 phot. ; v_tan = 183 km/s ; J = 16.23 ; d_Gaia = 146 pc"
+J182341.71+631525.0,275.92380,+63.25690,,,-53.15,MAS/YR,178.52,MAS/YR,2016.0,5.102,"File metallicite BYW2026 ; L1 phot. ; v_tan = 173 km/s ; J = 17.14 ; d_Gaia = 196 pc"
+J192528.53-883931.7,291.36890,-88.65880,,,-55.85,MAS/YR,-161.67,MAS/YR,2016.0,5.198,"File metallicite BYW2026 ; L0.5 phot. ; v_tan = 156 km/s ; J = 16.38 ; d_Gaia = 192 pc"
+J144531.27+304107.3,221.38030,+30.68540,,,-139.66,MAS/YR,50.16,MAS/YR,2016.0,5.075,"File metallicite BYW2026 ; L2 phot. ; v_tan = 139 km/s ; J = 16.57 ; d_Gaia = 197 pc"
+J213116.50-125010.1,322.81880,-12.83610,,,-113.14,MAS/YR,-76.45,MAS/YR,2016.0,5.517,"File metallicite BYW2026 ; L6 phot. ; v_tan = 117 km/s ; J = 16.68 ; d_Gaia = 181 pc"

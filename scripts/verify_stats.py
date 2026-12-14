@@ -183,3 +183,88 @@ print(f"[10.5] cas L6 {l6['nom']} : d_Gaia {fl(l6['dist_gaia_pc']):.0f} pc, "
       f"M_G {fl(l6['M_G']):.1f}, RUWE {fl(l6['ruwe']):.2f}")
 assert fl(l6["M_G"]) < 14.1
 print("[10.5] tous les chiffres de la section sont recalculés à l'identique — OK")
+
+# --- 9. Cinquième tour : file métallicité, écran MAST, ETC, fichiers APT -------
+print("\n[5e tour] contrôles des livrables de préparation Phase I")
+import math  # noqa: E402
+import os  # noqa: E402
+
+MET = "/home/z/my-project/download/donnees/byw_metallicite_7_candidates.csv"
+met, _ = read_rows(MET)
+assert len(met) == 7, "file métallicité : 7 lignes attendues"
+vts = sorted(fl(r["vtan_gaia_km_s"]) for r in met)
+js = sorted(fl(r["J"]) for r in met)
+pms = [fl(r["pm_total_mas_an"]) for r in met]
+nord = sum(1 for r in met if fl(r["dec_deg"]) >= -20)
+sud = sum(1 for r in met if fl(r["dec_deg"]) < -40)
+print(f"[5e] métallicité : v_tan {vts[0]:.0f}-{vts[-1]:.0f} km/s ; J médian "
+      f"{st.median(js):.1f} ; PM max {max(pms):.0f} mas/an ; {nord} nord / {sud} sud profond")
+assert vts[0] > 100 and 195 < vts[-1] < 210
+assert round(st.median(js), 1) == 16.6
+assert 255 < max(pms) < 270  # 264 mas/an = 0,26"/an (cf. fiche §5.11)
+assert (nord, sud) == (5, 2)
+for r in met:
+    dra = (fl(r["ra_deg_ep2028_5"]) - fl(r["ra_deg_ep2026_5"])) * math.cos(
+        math.radians(fl(r["dec_deg"])))
+    dde = fl(r["dec_deg_ep2028_5"]) - fl(r["dec_deg_ep2026_5"])
+    mes = math.hypot(dra, dde) * 3600.0
+    exp = fl(r["pm_total_mas_an"]) * 2.0 / 1000.0
+    assert abs(mes - exp) < 0.06 * exp + 0.05, (r["nom"], mes, exp)
+print("[5e] éphémérides 2026,5->2028,5 cohérentes avec les PM Gaia pour les 7/7")
+
+MAST = "/home/z/my-project/download/donnees/byw_mast_ecran.csv"
+mast, _ = read_rows(MAST)
+jwst = [r for r in mast if r["obs_collection"] == "JWST"]
+jw_prog = [r for r in jwst if r["groupe"] != "validation"]
+y_ecr = len({r["cible"] for r in mast if r["groupe"] == "jwst_y"})
+m_ecr = len({r["cible"] for r in mast if r["groupe"] == "metallicite"})
+hst_y = len({r["cible"] for r in mast
+             if r["groupe"] == "jwst_y" and r["obs_collection"] == "HST"})
+print(f"[5e] MAST : {len(mast)} appariements ; JWST {len(jwst)} dont "
+      f"programme {len(jw_prog)} ; criblées Y {y_ecr}/28, métallicité "
+      f"{m_ecr}/7 ; HST fortuits sur {hst_y} champs")
+assert len(mast) == 1107 and len(jwst) == 20 and len(jw_prog) == 0
+assert jwst and all(r["groupe"] == "validation" for r in jwst)
+assert (y_ecr, m_ecr, hst_y) == (27, 7, 5)
+print("[5e] écran MAST : 0 doublon JWST sur les 34 candidates criblées — OK")
+
+ETC = "/home/z/my-project/download/donnees/byw_y_jwst_etc_apt.csv"
+etc, _ = read_rows(ETC)
+m444 = sorted(fl(r["F444W_AB_estime"]) for r in etc)
+t300 = [fl(r["t_img_SNR300_s"]) for r in etc]
+snr2h = [fl(r["SNR_spec_2h_par_element"]) for r in etc]
+t25 = [fl(r["t_spec_SNR25_min"]) for r in etc]
+flux = sorted(fl(r["flux_444W_nJy"]) for r in etc)
+print(f"[5e] ETC : {len(etc)} cibles ; F444W médian {st.median(m444):.1f} AB "
+      f"({m444[0]:.1f}-{m444[-1]:.1f}) ; flux médian {st.median(flux):,.0f} nJy ; "
+      f"t(S/N 300) max {max(t300):.0f} s ; S/N spectro 2 h min {min(snr2h):.0f} ; "
+      f"t(S/N 25) max {max(t25):.0f} min")
+assert len(etc) == 28
+assert round(st.median(m444), 1) == 19.4
+assert 18.0 < m444[0] < 19.0 and 19.5 < m444[-1] < 20.2
+assert max(t300) <= 100 and min(snr2h) >= 90 and max(t25) <= 10
+assert 55000 < st.median(flux) < 75000
+for r in etc:
+    assert abs(fl(r["F444W_AB_estime"]) - (fl(r["W2_vega"]) + 3.0)) < 0.01
+print("[5e] ETC : hypothèse F444W = W2 + 3,0 vérifiée sur les 28/28 — OK")
+
+APT1 = "/home/z/my-project/download/donnees/cibles_apt_import.csv"
+APT2 = "/home/z/my-project/download/donnees/byw_metallicite_7_apt.csv"
+for path, n_att in ((APT1, 28), (APT2, 7)):
+    lines = [l for l in open(path, encoding="utf-8").read().splitlines() if l]
+    hdr = next(l for l in lines if l.startswith("# Name"))
+    data = [l for l in lines if not l.startswith("#")]
+    assert len(data) == n_att, (path, len(data))
+    assert all(l.count(",") == hdr.count(",") for l in data), path
+    print(f"[5e] APT {os.path.basename(path)} : {len(data)} cibles, "
+          f"{hdr.count(',')} champs alignés — OK")
+assert "MAS/YR" in open(APT2, encoding="utf-8").read()
+assert "2016.0" in open(APT2, encoding="utf-8").read()
+
+for pdf in ("proposition_jwst_cycle7_en_draft.pdf",
+            "plan_suivi_sol_metallicite_gnirs.pdf",
+            "preparation_phase1_etc_apt_mast.pdf"):
+    p = f"/home/z/my-project/download/{pdf}"
+    assert os.path.getsize(p) > 100_000, p
+    print(f"[5e] livrable {pdf} : {os.path.getsize(p) // 1024} Ko — OK")
+print("[5e tour] tous les chiffres des livrables du tour sont vérifiés — OK")

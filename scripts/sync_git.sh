@@ -24,7 +24,10 @@ printf 'upload/\n*.token\ntoken_git*\noauth_token*\n' > "$STAGE/.gitignore"
 mkdir -p "$STAGE/scripts" "$STAGE/download/donnees" "$STAGE/download/graphiques" "$STAGE/data/schneider2026"
 cp "$ROOT"/scripts/*.py "$ROOT"/scripts/sync_git.sh "$STAGE/scripts/"
 cp "$ROOT"/download/rapport_backyard_worlds_analyse.pdf "$ROOT"/download/couverture_backyard_worlds.html \
-   "$ROOT"/download/proposition_jwst_cycle7_brouillon.pdf "$ROOT"/download/couverture_proposition_jwst.html "$STAGE/download/"
+   "$ROOT"/download/proposition_jwst_cycle7_brouillon.pdf "$ROOT"/download/couverture_proposition_jwst.html \
+   "$ROOT"/download/proposition_jwst_cycle7_en_draft.pdf "$ROOT"/download/couverture_proposition_jwst_en.html \
+   "$ROOT"/download/preparation_phase1_etc_apt_mast.pdf "$ROOT"/download/couverture_preparation_phase1.html \
+   "$ROOT"/download/plan_suivi_sol_metallicite_gnirs.pdf "$ROOT"/download/couverture_plan_sol.html "$STAGE/download/"
 cp "$ROOT"/download/donnees/*.csv "$STAGE/download/donnees/"
 cp "$ROOT"/download/graphiques/*.png "$STAGE/download/graphiques/"
 cp "$ROOT"/download/REPRISE_PROJET.md "$STAGE/README.md"
