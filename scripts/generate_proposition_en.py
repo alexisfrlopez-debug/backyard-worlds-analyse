@@ -251,7 +251,7 @@ data_table(story, ['Field', 'Detail'], [
     ['Type', "General Observer (GO) program — JWST Cycle 7"],
     ['Science category', "Brown dwarfs and cool stars"],
     ['Instruments',
-     "NIRSpec — G395H/F290LP, R = 2,700, fixed slit S1600A1 (2.87–5.14 µm) "
+     "NIRSpec — G395H/F290LP, R = 2,700, fixed slit S200A1 (2.87–5.14 µm, as in GO-2124) "
      "· NIRCam — F444W imaging, two epochs · MIRI F770W option"],
     ['Targets', "28 new Y dwarf candidates, detected only in the W2 band "
                 "(CatWISE2020): 21 motion-confirmed (>= 3-sigma, track A) and "
@@ -290,8 +290,9 @@ para(story,
      "We request ~71 hours in Cycle 7 to (i) observe the 21 motion-confirmed "
      "candidates directly with NIRSpec G395H/F290LP — spectral type, effective "
      "temperature, place in the Y dwarf sequence —, (ii) acquire two epochs of "
-     "NIRCam F444W imaging on the 7 low-significance candidates, measuring "
-     "proper motion and parallax while weeding out any residual contamination, "
+     "NIRCam F444W imaging on the 7 low-significance candidates, measuring the "
+     "proper motion — anchored on the CatWISE 2015.40 discovery position, a "
+     "12.6-year baseline — while weeding out any residual contamination, "
      "and (iii) spectroscopically follow up those of them that imaging "
      "confirms. If even a fraction of the candidates are confirmed, the census "
      "of confirmed Y dwarfs — a few dozen objects today — would grow "
@@ -324,27 +325,42 @@ para(story,
      "the >= 3-sigma significance of 21 candidates rules out extragalactic "
      "contamination at once and opens the way to direct spectroscopy, while "
      "the other 7 keep the astrometric prerequisite — two NIRCam epochs that "
-     "measure proper motion and parallax, a precision out of reach from the "
+     "measure proper motion anchored on the CatWISE 2015.40 epoch (12.6-year "
+     "baseline), a precision out of reach from the "
      "ground for W2 ≈ 16–17 sources. The Gaia cross-match in the analysis "
      "report also recalls that photometric distances drift beyond 120 pc "
-     "(median ratio 0.44): for track-B candidates, two-epoch imaging provides "
-     "the parallax that will fix absolute magnitude and temperature.")
+     "(median ratio 0.44): for track-B candidates, two-epoch imaging provides a "
+     "parallax factor — indicative with two epochs (anchor precision ~150-250 "
+     "mas), firm if the optional third NIRCam epoch is added (+0.6 h per "
+     "target) — that will fix absolute magnitude and temperature.")
+para(story,
+     "A transparent yield model further quantifies the expectation: of the 28 "
+     "W2-only candidates, <b>13 are probable Y dwarfs</b> (P >= 0.70), "
+     "<b>8 are Y/late-T to be decided by spectroscopy</b> (0.50 <= P < 0.70) "
+     "and <b>7 are probably late T dwarfs</b> (P < 0.50) — an expected yield "
+     "of <b>17.8 ± 2.4 Y dwarfs</b> (a sigmoid on the W1−W2 color limits, "
+     "calibrated on the Cushing et al. 2011 and Kirkpatrick et al. 2019 "
+     "benchmarks; file <i>byw_y_rendement_modele.csv</i>). The scientific case "
+     "of this program rests on that number, not on stacked adverbs.")
 # ---------------------------------------------------------------- 3
 chapter(story, '3. Objectives')
 bullets(story, [
     "<b>O1 — Reject contaminants.</b> Separate genuine Y dwarf candidates from "
     "imitators: the 21 motion-confirmed candidates (>= 3-sigma) are already "
-    "immune to the extragalactic risk; for the 7 low-significance ones "
-    "(< 3-sigma), two NIRCam F444W epochs measure proper motion and parallax "
-    "before any spectroscopy.",
+    "shielded from the extragalactic risk — our recalculation with the paper's "
+    "quadratic formula (3.0 to 12.6-sigma) confirms the catalog flag for each "
+    "of them; for the 7 low-significance ones (< 3-sigma), two NIRCam F444W "
+    "epochs measure the proper motion before any spectroscopy.",
     "<b>O2 — Type and characterize.</b> Establish with NIRSpec G395H/F290LP "
     "(R = 2,700; 2.87–5.14 µm) the spectral type of each candidate — "
     "H<sub>2</sub>O, CH<sub>4</sub>, CO bands — and constrain its effective "
     "temperature, targeting a signal-to-noise ratio of about 100 per "
     "resolution element.",
     "<b>O3 — Anchor the sequence.</b> Place each confirmed dwarf in an "
-    "absolute-magnitude/color diagram, using the NIRCam parallaxes measured "
-    "for the confirmed track-B candidates, and extend the existing HST and "
+    "absolute-magnitude/color diagram, using the NIRCam parallax factors "
+    "(three epochs: CatWISE 2015.40 anchor + two F444W epochs, optional third "
+    "NIRCam epoch) for the confirmed track-B candidates, and extend the "
+    "existing HST and "
     "JWST sequences with entirely new objects.",
 ])
 
@@ -359,7 +375,7 @@ para(story,
      f"All of them appear in Table 1 with a "
      f"measured proper motion (150 to 1,202 mas/yr): {n_conf} — including the "
      f"2nd fastest source of the catalog, CWISE J205435.40+582143.6 (1,202 "
-     f"mas/yr at 9.0-sigma) — are motion-confirmed (no '< 3-sigma' note in Table 1, "
+     f"mas/yr, unified 12.6-sigma) — are motion-confirmed (no '< 3-sigma' note in Table 1, "
      f"track A) and "
      f"{n_faible} are of low significance (note 2, < 3-sigma — track B): for those "
      f"latter only, two-epoch imaging precedes any spectroscopy. None is known "
@@ -404,14 +420,19 @@ para(story,
      "the proper motions already measured. <b>Track A — direct "
      "spectroscopy</b>: the 21 motion-confirmed candidates (>= 3-sigma, 224 "
      "to 1,202 mas/yr) each receive one NIRSpec G395H/F290LP spectrum in the "
-     "S1600A1 fixed slit, the setting proven on the coldest Y dwarfs; two "
+     "S200A1 fixed slit — the slit of the GO-2124 precedent, the wide "
+     "S1600A1 slit being reserved for bright sources and BOTS time series — "
+     "the setting proven on the coldest Y dwarfs; two "
      "hours on source (a ~2.5 h visit including acquisitions) deliver a "
      "signal-to-noise ratio of about 100 per resolution element according to "
      "the calibrated photon model of the preparation dossier. <b>Track B — "
      "astrometry first</b>: the 7 low-significance candidates (< 3-sigma, 150 "
      "to 382 mas/yr) receive two NIRCam epochs in F444W, separated by at "
-     "least 90 days — ideally 6 to 12 months — so that proper motion and "
-     "parallax separate cleanly along the ecliptic; the exposure itself is "
+     "least 90 days — ideally 6 to 12 months — so that the proper motion is "
+     "cleanly measured, anchored on the CatWISE 2015.40 position; the "
+     "parallax factor remains indicative with two epochs (anchor precision "
+     "~150-250 mas) and an optional third NIRCam epoch would establish it; "
+     "the exposure itself is "
      "short (W2 ≈ 16–17 sources yield a very high signal-to-noise ratio in "
      "minutes at 4.4 µm), the bulk of each visit being guide-star acquisition "
      "and pointing. <b>Track C — follow-up</b>: track-B candidates confirmed "
@@ -422,7 +443,7 @@ data_table(story,
            ['Component', 'Configuration', 'Targets', 'Unit time', 'Total'],
            [
                ['A — Direct spectroscopy',
-                'NIRSpec G395H/F290LP, S1600A1 slit', '21 (PM >= 3-sigma)',
+                'NIRSpec G395H/F290LP, S200A1 slit', '21 (PM >= 3-sigma)',
                 '~2.5 h (2 h on source)', '~52.5 h'],
                ['B — Astrometric imaging',
                 'NIRCam F444W, 2 epochs >= 90 d apart', '7 (PM < 3-sigma)',
@@ -452,12 +473,15 @@ para(story,
      "contaminants; a failed track-B target costs only two imaging visits "
      "(~1.2 h). Second, the components are schedulable across the year: "
      "visibility windows span the whole GO period, which smooths the load "
-     "and leaves replanning margin if an epoch is missed. Third, for the "
-     "three highest-ranked candidates — all motion-confirmed, including the "
-     "second-fastest source of the catalog — a Director's Discretionary Time "
-     "request (DDT, at most about fifteen hours) on the 2027 windows could "
-     "get ahead of Cycle 7; the corresponding plan is included in the same "
-     "spreadsheet.")
+     "and leaves replanning margin if an epoch is missed. Third, a Director's "
+     "Discretionary Time request (DDT, at most about fifteen hours) on the "
+     "2027 windows could get ahead of Cycle 7 for the top-rated trio of the "
+     "yield model — J194046.45+804155.2, J181011.19+654319.0 and "
+     "J195303.00+770413.4 (P(Y) >= 0.75, all three motion-confirmed, 2027 "
+     "windows of 217 to 365 days; ~11 h for three NIRSpec spectra all "
+     "charges included) — all the more since Euclid DR1 (mid-2027) and LSST "
+     "DR1 (2028) may characterize part of the targets in the meantime; the "
+     "corresponding plan is included in the same spreadsheet.")
 
 # ---------------------------------------------------------------- 6
 chapter(story, '6. Cycle timeline and constraints')
@@ -495,8 +519,10 @@ bullets(story, [
     "low-significance proper motion (< 3-sigma): quasars or red galaxies can "
     "still mimic a W2-only source. Mitigation: two-epoch imaging precedes "
     "any spectroscopy for them alone; a non-confirmed candidate consumes "
-    "only ~1.2 h. The 21 motion-confirmed candidates (>= 3-sigma) are immune "
-    "to that risk — an extragalactic source is motionless.",
+    "only ~1.2 h. The 21 motion-confirmed candidates (>= 3-sigma) are "
+    "shielded from that risk — an extragalactic source is motionless, and "
+    "our recalculation with the paper's quadratic formula confirms the "
+    "catalog flag for all 21.",
     "<b>Duplication — MAST screen re-run (December 2026, proper-motion "
     "aware).</b> The archive screen was run through the MAST CAOM cone-"
     "search API over the same 36 fields as before, but with cone radii "

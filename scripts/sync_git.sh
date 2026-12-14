@@ -30,11 +30,11 @@ cp "$ROOT"/download/rapport_backyard_worlds_analyse.pdf "$ROOT"/download/couvert
    "$ROOT"/download/plan_suivi_sol_metallicite_gnirs.pdf "$ROOT"/download/couverture_plan_sol.html "$STAGE/download/"
 cp "$ROOT"/download/donnees/*.csv "$STAGE/download/donnees/"
 cp "$ROOT"/download/graphiques/*.png "$STAGE/download/graphiques/"
-cp "$ROOT"/download/REPRISE_PROJET.md "$STAGE/README.md"
+cp "$ROOT"/work/REPRISE_PROJET.md "$STAGE/README.md"
 cp "$ROOT"/data/schneider2026/Table1.mrt "$ROOT"/data/schneider2026/main.tex \
    "$ROOT"/data/schneider2026/references1.bib "$ROOT"/data/schneider2026/00README.json "$STAGE/data/schneider2026/"
 cp "$ROOT"/data/stats_byw.json "$STAGE/data/"
-cp "$ROOT"/data/mc_summary.json "$STAGE/data/" 2>/dev/null || true
+cp "$ROOT"/data/mc_summary.json "$ROOT"/data/mc_biais_2026.json "$STAGE/data/" 2>/dev/null || true
 
 # Garde-fou : aucun fichier ressemblant à un secret ne doit être versionné
 if git -C "$STAGE" ls-files | grep -qiE 'token|oauth|physichong'; then

@@ -251,7 +251,7 @@ data_table(story, ['Rubrique', 'Détail'], [
     ['Type', "Programme General Observer (GO) — cycle 7 du JWST"],
     ['Catégorie scientifique', "Naines brunes et étoiles froides"],
     ['Instruments',
-     "NIRSpec — G395H/F290LP, R ≈ 2 700, fente fixe S1600A1 (2,87–5,14 µm) "
+     "NIRSpec — G395H/F290LP, R ≈ 2 700, fente fixe S200A1 (2,87–5,14 µm — comme GO-2124) "
      "· NIRCam — imagerie F444W, deux époques · option MIRI F770W"],
     ['Cibles', "28 candidates Y inédites, détectées uniquement en bande W2 "
                "(CatWISE2020) : 21 à mouvement confirmé (≥ 3σ, voie A) et 7 à "
@@ -290,12 +290,14 @@ para(story,
      "spectroscopier directement les 21 candidates confirmées avec NIRSpec "
      "G395H/F290LP — type spectral, température effective, place dans la séquence "
      "des naines Y —, (ii) acquérir deux époques d'imagerie NIRCam F444W sur les 7 "
-     "candidates à mouvement faible, mesurant mouvement propre et parallaxe et "
-     "écartant les résiduels de contamination, puis (iii) spectroscopier celles "
-     "d'entre elles que l'imagerie confirmera. Si une fraction des candidates se "
-     "confirme, l'échantillon de naines Y confirmées — quelques dizaines d'objets "
-     "aujourd'hui — en serait significativement augmenté, avec des spectres homogènes "
-     "directement comparables aux séquences JWST existantes.")
+     "candidates à mouvement faible, mesurant le mouvement propre — la position "
+     "CatWISE 2015,40 de la découverte servant d'époque d'ancre (base de 12,6 "
+     "ans) — et écartant les résiduels de contamination, puis (iii) spectroscopier "
+     "celles d'entre elles que l'imagerie confirmera. Si une fraction des "
+     "candidates se confirme, l'échantillon de naines Y confirmées — quelques "
+     "dizaines d'objets aujourd'hui — en serait significativement augmenté, avec "
+     "des spectres homogènes directement comparables aux séquences JWST "
+     "existantes.")
 
 # ---------------------------------------------------------------- 2
 chapter(story, '2. Contexte et justification')
@@ -323,28 +325,42 @@ para(story,
      "mouvements propres déjà mesurés dans la Table 1 source : la significativité "
      "≥ 3σ de 21 candidates écarte d'emblée les contaminants extragalactiques et ouvre "
      "la spectroscopie directe, tandis que les 7 autres conservent le préalable "
-     "astrométrique — deux époques NIRCam qui mesurent mouvement propre et parallaxe, "
+     "astrométrique — deux époques NIRCam qui mesurent le mouvement propre en "
+     "s’appuyant sur l’époque d’ancrage CatWISE (2015,40 ; base de 12,6 ans), "
      "une précision hors de portée du sol pour des sources de W2 ≈ 16 à 17. Le "
      "croisement Gaia du rapport d'analyse rappelle au passage que les distances "
      "photométriques dérivent au-delà de 120 pc (rapport médian de 0,44) : pour les "
-     "candidates de la voie B, l'imagerie à deux époques fournit la parallaxe qui "
-     "fixera magnitude absolue et température.")
+     "candidates de la voie B, l'imagerie fournit un facteur de parallaxe — "
+     "indicatif à deux époques (précision de l'ancre CatWISE ≈ 150-250 mas), ferme "
+     "si la troisième époque NIRCam en option est ajoutée (+ 0,6 h par cible) — "
+     "qui fixera magnitude absolue et température.")
+para(story,
+     "Un modèle de rendement transparent chiffre en outre l'attente : sur les 28 "
+     "candidates W2-only, <b>13 sont des naines Y probables</b> (P ≥ 0,70), "
+     "<b>8 des Y/T tardives à trancher par spectroscopie</b> (0,50 ≤ P < 0,70) et "
+     "<b>7 des T tardives probables</b> (P < 0,50) — un rendement attendu de "
+     "<b>17,8 ± 2,4 naines Y</b> (sigmoïde sur les limites de couleur W1−W2, "
+     "calée sur les repères Cushing et al. 2011 et Kirkpatrick et al. 2019 ; "
+     "fichier <i>byw_y_rendement_modele.csv</i>). L'argument scientifique du "
+     "programme tient dans ce chiffre.")
 
 # ---------------------------------------------------------------- 3
 chapter(story, '3. Objectifs')
 bullets(story, [
     "<b>O1 — Écarter les contaminants.</b> Distinguer naines Y et imitateurs : les "
     "21 candidates à mouvement confirmé (≥ 3σ) sont d'ores et déjà affranchies du "
-    "risque extragalactique ; pour les 7 à mouvement faible (< 3σ), deux époques "
-    "NIRCam F444W mesurent mouvement propre et parallaxe avant toute "
-    "spectroscopie.",
+    "risque extragalactique — notre recalcul avec la formule quadratique de "
+    "l'article (3,0 à 12,6σ) confirme le drapeau du catalogue pour chacune ; pour "
+    "les 7 à mouvement faible (< 3σ), deux époques NIRCam F444W mesurent le "
+    "mouvement propre avant toute spectroscopie.",
     "<b>O2 — Typer et caractériser.</b> Établir par NIRSpec G395H/F290LP (R ≈ 2 700 ; "
     "2,87–5,14 µm) le type spectral des candidates — bandes H<sub>2</sub>O, "
     "CH<sub>4</sub>, CO — et contraindre leur température effective, en visant un "
     "rapport signal-bruit d'environ 100 par élément de résolution.",
     "<b>O3 — Ancrer la séquence.</b> Placer chaque naine confirmée dans un diagramme "
-    "magnitude absolue-couleur, avec les parallaxes NIRCam mesurées pour les "
-    "candidates confirmées de la voie B, complétant les séquences HST et JWST "
+    "magnitude absolue-couleur, avec les facteurs de parallaxe NIRCam (trois "
+    "époques : ancre CatWISE 2015,40 + deux époques F444W, troisième époque en "
+    "option) pour les candidates confirmées de la voie B, complétant les séquences HST et JWST "
     "existantes avec des objets inédits.",
 ])
 
@@ -358,7 +374,7 @@ para(story,
      f"(0,45 / 0,30 / 0,25), l'amplitude du mouvement la voie B (0,40 / 0,30 / 0,30). "
      f"Toutes figurent dans la Table 1 avec un mouvement propre "
      f"mesuré (150 à 1 202 mas/an) : {n_conf} — dont la 2ᵉ source la plus rapide du "
-     f"catalogue, CWISE J205435.40+582143.6 (1 202 mas/an à 9,0σ) — sont à mouvement "
+     f"catalogue, CWISE J205435.40+582143.6 (1 202 mas/an, 12,6σ unifiés) — sont à mouvement "
      f"confirmé (sans la note « < 3σ » dans la Table 1 — voie A) et {n_faible} de "
      f"faible significativité (note 2, < 3σ — voie "
      f"B) : pour ces dernières seules, l'imagerie à deux époques précède toute "
@@ -406,14 +422,19 @@ para(story,
      "Le programme suit deux voies parallèles, ordonnées par la significativité des "
      "mouvements propres déjà mesurés. <b>Voie A — spectroscopie directe</b> : les 21 "
      "candidates à mouvement confirmé (≥ 3σ, 224 à 1 202 mas/an) reçoivent chacune "
-     "un spectre NIRSpec G395H/F290LP en fente fixe S1600A1, le réglage éprouvé sur "
+     "un spectre NIRSpec G395H/F290LP en fente fixe S200A1 — la fente du précédent "
+     "GO-2124, la fente large S1600A1 étant réservée aux sources brillantes et aux "
+     "séries temporelles — le réglage éprouvé sur "
      "les naines Y les plus froides ; deux heures sur source (visite de ≈ 2,5 h avec "
      "acquisitions) délivrent un rapport signal-bruit d'environ 100 par élément de "
      "résolution d'après le modèle photonique calibré du dossier de préparation. "
      "<b>Voie B — astrométrie d'abord</b> : les 7 candidates à mouvement faible "
      "(< 3σ, 150 à 382 mas/an) reçoivent deux époques NIRCam en bande F444W, "
-     "espacées d'au moins 90 jours — idéalement 6 à 12 mois — de sorte que mouvement "
-     "propre et parallaxe se séparent proprement le long de l'écliptique ; la pose "
+     "espacées d'au moins 90 jours — idéalement 6 à 12 mois — de sorte que le "
+     "mouvement propre se mesure proprement, la position CatWISE 2015,40 servant "
+     "d'ancre ; le facteur de parallaxe reste indicatif à deux époques (précision "
+     "d'ancre ≈ 150-250 mas) et une troisième époque NIRCam, en option, "
+     "l'établirait ; la pose "
      "est courte (les sources à W2 ≈ 16–17 donnent un S/N très élevé en quelques "
      "minutes à 4,4 µm), l'essentiel du coût d'une visite étant l'acquisition de "
      "guide et le pointage. <b>Voie C — suivi</b> : les candidates de la voie B que "
@@ -424,7 +445,7 @@ data_table(story,
            ['Composante', 'Configuration', 'Cibles', 'Temps unitaire', 'Total'],
            [
                ['A — Spectroscopie directe',
-                'NIRSpec G395H/F290LP, fente S1600A1', '21 (PM ≥ 3σ)',
+                'NIRSpec G395H/F290LP, fente S200A1', '21 (PM ≥ 3σ)',
                 '≈ 2,5 h (2 h sur source)', '≈ 52,5 h'],
                ['B — Imagerie astrométrique',
                 'NIRCam F444W, 2 époques espacées ≥ 90 j', '7 (PM < 3σ)',
@@ -452,12 +473,15 @@ para(story,
      "contaminants ; l'échec d'une cible de la voie B ne coûte que deux visites "
      "d'imagerie (≈ 1,2 h). Ensuite, les composantes sont échelonnables : les "
      "fenêtres de visibilité s'étalent sur toute l'année GO, ce qui lisse la charge "
-     "et laisse une marge de replanification si une époque est manquée. Enfin, pour "
-     "les trois premières candidates du classement — toutes à mouvement confirmé, "
-     "dont la deuxième source la plus rapide du catalogue — une demande de temps "
-     "discrétionnaire du directeur (DDT, une quinzaine d'heures au plus) sur les "
-     "fenêtres 2027 pourrait devancer le cycle 7 ; le plan correspondant figure "
-     "dans la même feuille de calcul.")
+     "et laisse une marge de replanification si une époque est manquée. Enfin, une "
+     "demande de temps discrétionnaire du directeur (DDT, une quinzaine d'heures "
+     "au plus) sur les fenêtres 2027 pourrait devancer le cycle 7 pour le trio le "
+     "mieux noté par le modèle de rendement — J194046.45+804155.2, "
+     "J181011.19+654319.0 et J195303.00+770413.4 (P(Y) ≥ 0,75, toutes trois à "
+     "mouvement confirmé, fenêtres 2027 de 217 à 365 jours ; ≈ 11 h pour trois "
+     "spectres NIRSpec charges comprises) — d'autant qu'Euclid DR1 (mi-2027) et "
+     "LSST DR1 (2028) risquent de caractériser une partie des cibles "
+     "entre-temps ; le plan correspondant figure dans la même feuille de calcul.")
 
 # ---------------------------------------------------------------- 6
 chapter(story, '6. Calendrier et contraintes de cycle')

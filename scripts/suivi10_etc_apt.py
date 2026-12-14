@@ -1,26 +1,24 @@
 #!/usr/bin/env python3
-"""Suivi 10 (corrigé tour 6) — Préparation ETC & APT du programme Cycle 7.
+"""Suivi 10 — Préparation ETC & APT du programme Cycle 7 (tours 6+7).
 
 Produit :
   1. byw_y_jwst_etc_apt.csv — paramètres ETC par cible et estimations
-     photoniques pré-ETC (imagerie F444W et spectroscopie G395H), avec le
-     mouvement propre réel de la Table 1 et la voie (A : spectroscopie
-     directe, 21 cibles à mouvement confirmé — sans note 2 dans la Table 1 ;
-     B : imagerie d'abord, 7 cibles à significativité < 3σ, note 2) ;
-  2. cibles_apt_import.csv — 28 cibles au format « Target Importer » d'APT
-     (CSV, colonnes de la doc officielle), MOUVEMENTS PROPRES REMPLIS
-     (mas/an) à l'époque du catalogue CatWISE2020 (MJD 57170 = 2015,40) ;
+     photoniques pré-ETC (imagerie F444W et spectroscopie G395H),
+     avec les PM réels de la Table 1 et la voie A/B par cible ;
+  2. cibles_apt_import.csv — 28 cibles au format « Target Importer » d'APT,
+     PM de la Table 1 renseignés (époque CatWISE 2015,396) ;
   3. byw_metallicite_7_apt.csv — les 7 candidates métallicité au même
      format, avec mouvements propres et parallaxes Gaia (pour OT Gemini /
      P2 ESO / APT).
 
-Correction du tour 6 : l'ancienne version écrivait « PM non mesuré » pour
-les 28 cibles — faux : toutes ont un PM mesuré dans la Table 1
-(150-1202 mas/an ; 21 confirmées — note vide, dont 12 ≥ 3σ en f2 recalculée
-sur valeurs arrondies —, 7 faibles — note 2, < 3σ). Les positions
-CatWISE2020 réfèrent à l'époque MJD 57170 (28 mai 2015) — un PM de
-250-1200 mas/an déplace les cibles de 2-14" d'ici 2026-2029, d'où la
-nécessité de fournir µα, µδ à APT.
+Tour 7 (réponse à l'évaluation externe) :
+  * CORRECTION D'UNITÉ : le flux est désormais exprimé en µJy
+    (flux_444W_uJy, ~69 µJy médians) comme la fiche de reprise —
+    l'ancienne colonne « nJy » (69 124 nJy) s'affichait « 69,124 » et se
+    lisait faussement en décimal français : quiconque saisissait « 69 nJy »
+    dans l'ETC officiel se trompait d'un facteur 10^6 sur le temps de pose ;
+  * significativité PM unifiée (formule quadratique de l'article) ;
+  * fente NIRSpec : S200A1 (comme GO-2124), voir generate_preparation_phase1.
 
 Modèle photonique (transparent, à confirmer dans l'ETC officiel v6+) :
   * F444W(AB) = W2(Vega) + 3,0 ± 0,6  (Fν comparable à 4,44 et 4,6 µm ;
@@ -50,6 +48,7 @@ OUT_ETC = f"{ROOT}/download/donnees/byw_y_jwst_etc_apt.csv"
 OUT_APT = f"{ROOT}/download/donnees/cibles_apt_import.csv"
 OUT_APT_M = f"{ROOT}/download/donnees/byw_metallicite_7_apt.csv"
 
+
 # --- conversions -------------------------------------------------------------
 def ab_444(w2_vega):
     return w2_vega + 3.0
@@ -75,7 +74,6 @@ def t_img_snr(f_njy, snr_cible, t_max_s=1e6):
     t = 1.0
     while t < t_max_s:
         if snr_img(f_njy, t) >= snr_cible:
-            # affinage
             lo, hi = t / 2, t
             for _ in range(30):
                 mid = (lo + hi) / 2
@@ -125,27 +123,26 @@ print("Contrôle spectroscopie : m_AB 24,9 -> S/N/élément en 10 ks =",
       round(snr_spec(24.9, 10_000), 1), "(attendu ~10) ; prisme R=100 ->",
       "S/N 10 vers m_AB", round(20 + 2.5 * math.log10(N_S_REF * 27 / 100 / (1 - 0)), 1))
 
-# --- table ETC des 28 cibles (avec PM réels, voie A/B) ------------------------
+# --- table ETC des 28 cibles (voie A/B + PM réels de la Table 1) ---------------
 y7 = pd.read_csv(Y7, encoding="utf-8-sig")
 rows = []
 for _, r in y7.iterrows():
     m444 = ab_444(r["W2_mag"])
     f444 = flux_njy(m444)
-    voie = "A" if bool(r["mouvement_confirme"]) else "B"
     rows.append({
         "rang": int(r["rang"]),
         "nom_catwise": r["nom_catwise"],
-        "voie": voie,
+        "voie": r["voie"],
         "ra_deg": r["ra_deg"], "dec_deg": r["dec_deg"],
         "W2_vega": r["W2_mag"],
         "couleur_W1_W2_limite": r["couleur_W1_W2_limite_mag"],
         "faible_mouvement": r["faible_mouvement"],
-        "pm_ra_mas_an": round(r["pm_ra_mas_an"], 2),
-        "pm_dec_mas_an": round(r["pm_dec_mas_an"], 2),
-        "pm_total_mas_an": round(r["pm_total_mas_an"], 1),
-        "pm_signif_sigma": round(r["pm_signif_sigma"], 2),
+        "pm_ra_mas_an": r["pm_ra_mas_an"],
+        "pm_dec_mas_an": r["pm_dec_mas_an"],
+        "pm_total_mas_an": r["pm_total_mas_an"],
+        "pm_signif_sigma": r["pm_signif_sigma"],
         "F444W_AB_estime": round(m444, 2),
-        "flux_444W_nJy": round(f444, 0),
+        "flux_444W_uJy": round(f444 / 1000.0, 1),   # µJy — correction d'unité tour 7
         "t_img_SNR300_s": round(t_img_snr(f444, 300.0)),
         "SNR_img_2expositions_30s": round(snr_img(f444, 60.0)),
         "SNR_spec_2h_par_element": round(snr_spec(m444, 7_200), 1),
@@ -154,35 +151,26 @@ for _, r in y7.iterrows():
     })
 etc = pd.DataFrame(rows)
 etc.to_csv(OUT_ETC, index=False, encoding="utf-8-sig", float_format="%.2f")
-print(f"\nETC : {OUT_ETC} ({len(etc)} cibles ; "
-      f"voie A : {(etc.voie == 'A').sum()}, voie B : {(etc.voie == 'B').sum()})")
+print(f"\nETC : {OUT_ETC} ({len(etc)} cibles ; voies A/B et PM réels inclus)")
 
-# --- fichier d'import APT : 28 cibles Y, PM remplis (époque CatWISE 2015,40) --
+# --- fichier d'import APT : 28 cibles Y avec PM réels (tour 6) -----------------
 ENT = '# Name, RA, DEC, RA Uncertainty, Dec Uncertainty, RA PM, RA PM units, ' \
       'DEC PM, DEC PM units, Epoch, Annual Parallax, "Comments"'
-EPOCH_CATWISE = "2015.396"   # MJD 57170 (28 mai 2015), cf. Marocco et al. 2021
 with open(OUT_APT, "w", encoding="utf-8") as f:
     f.write(ENT + "\n#\n")
-    f.write("# Positions CatWISE2020 (epoque MJD 57170 = 2015,40) ; PM de la "
-            "Table 1 Schneider+2026 (mas/an)\n")
+    f.write("# Positions CatWISE2020 (epoque MJD 57170 = 2015,396) ; "
+            "PM de la Table 1 Schneider+2026 (mas/an) ; "
+            "voie A = mouvement confirme, voie B = faible\n#\n")
     for _, r in etc.iterrows():
-        if r.voie == "A":
-            com = (f"Candidate naine Y BYW2026 n°{int(r.rang)} (voie A : "
-                   f"mouvement confirme >= 3 sigma) ; W2={r.W2_vega:.2f} "
-                   f"(CatWISE2020) ; PM Table 1 = {r.pm_total_mas_an:.0f} "
-                   f"mas/an ({r.pm_signif_sigma:.1f} sigma) ; fenetre GO "
-                   f"Cycle 7 = {int(r.jours_go_cycle7)} j")
-        else:
-            com = (f"Candidate naine Y BYW2026 n°{int(r.rang)} (voie B : "
-                   f"mouvement faible < 3 sigma - imagerie 2 epoques "
-                   f"d'abord) ; W2={r.W2_vega:.2f} (CatWISE2020) ; PM "
-                   f"Table 1 = {r.pm_total_mas_an:.0f} mas/an "
-                   f"({r.pm_signif_sigma:.1f} sigma) ; fenetre GO Cycle 7 = "
-                   f"{int(r.jours_go_cycle7)} j")
+        com = (f"Candidate naine Y BYW2026 n°{int(r.rang)} ; voie {r.voie} ; "
+               f"W2={r.W2_vega:.2f} (CatWISE2020) ; PM Table 1 : "
+               f"{r.pm_ra_mas_an:.1f}/{r.pm_dec_mas_an:.1f} mas/an "
+               f"({r.pm_signif_sigma:.1f} sigma) ; fenetre GO Cycle 7 = "
+               f"{int(r.jours_go_cycle7)} j")
         f.write(f"{r.nom_catwise},{r.ra_deg:.4f},{r.dec_deg:+.4f},,,"
                 f"{r.pm_ra_mas_an:.2f},MAS/YR,{r.pm_dec_mas_an:.2f},MAS/YR,"
-                f"{EPOCH_CATWISE},,\"{com}\"\n")
-print(f"APT : {OUT_APT} (28 cibles, PM remplis, epoque {EPOCH_CATWISE})")
+                f"2015.396,,\"{com}\"\n")
+print(f"APT : {OUT_APT} (28 cibles, PM renseignés)")
 
 # --- fichier d'import APT : 7 candidates métallicité ---------------------------
 met = pd.read_csv(MET, encoding="utf-8-sig")
@@ -202,13 +190,14 @@ print(f"APT : {OUT_APT_M} (7 candidates)")
 
 # --- chiffres pour les PDF ------------------------------------------------------
 med = etc["F444W_AB_estime"].median()
-print("\n== Chiffres pour le dossier de préparation ==")
+print("\n== Chiffres pour le dossier de préparation (tour 7, µJy) ==")
 print(f"W2 médian {etc['W2_vega'].median():.2f} -> F444W_AB médian {med:.1f} "
       f"(plage {etc['F444W_AB_estime'].min():.1f}"
       f"-{etc['F444W_AB_estime'].max():.1f})")
-print(f"Flux 4,44 µm médian : {etc['flux_444W_nJy'].median():,.0f} nJy "
-      f"(plage {etc['flux_444W_nJy'].min():,.0f}"
-      f"-{etc['flux_444W_nJy'].max():,.0f})")
+print(f"Flux 4,44 µm médian : {etc['flux_444W_uJy'].median():.1f} µJy "
+      f"(plage {etc['flux_444W_uJy'].min():.1f}"
+      f"-{etc['flux_444W_uJy'].max():.1f} µJy ; "
+      f"soit {etc['flux_444W_uJy'].median() * 1000:,.0f} nJy)")
 print(f"t(SNR 300) imagerie : médiane {etc['t_img_SNR300_s'].median():.1f} s ; "
       f"max {etc['t_img_SNR300_s'].max():.1f} s")
 print(f"SNR imagerie en 2×30 s : médiane "
@@ -220,32 +209,13 @@ print(f"SNR spectro/élément à 2 h sur source : médiane "
 print(f"t(SNR 25/élément) spectro : médiane "
       f"{etc['t_spec_SNR25_min'].median():.0f} min ; max "
       f"{etc['t_spec_SNR25_min'].max():.0f} min")
-print(f"Contrôle haut S/N : S/N ~ 100/élément en 2 h sur la médiane "
-      f"(2 h sur source = temps retenu pour la composante spectroscopique)")
-
-# --- budget deux voies (chiffres du dossier de préparation) --------------------
-nA = int((etc["voie"] == "A").sum())
-nB = int((etc["voie"] == "B").sum())
-H_SPEC = 2.5    # h / visite NIRSpec (2 h sur source + acquisitions)
-H_IMG = 0.6     # h / époque NIRCam (pose courte + acquisition de guide)
-H_MIRI = 1.2    # h / cible MIRI F770W (optionnelle)
-bA = nA * H_SPEC
-bB = nB * 2 * H_IMG
-bC = 4 * H_SPEC       # suivi NIRSpec des cibles B confirmées (hypothèse 4/7)
-bD = 3 * H_MIRI        # option MIRI des 3 plus rouges (W1-W2 > 3,5)
-print(f"\n== Budget deux voies (Cycle 7) ==")
-print(f"  A — NIRSpec G395H des {nA} cibles à PM confirmé : "
-      f"{nA} x {H_SPEC} h = {bA:.1f} h")
-print(f"  B — NIRCam F444W 2 époques des {nB} cibles à PM faible : "
-      f"{nB} x 2 x {H_IMG} h = {bB:.1f} h")
-print(f"  C — NIRSpec de suivi des cibles B confirmées (<= 4) : {bC:.1f} h")
-print(f"  D — option MIRI F770W des 3 plus rouges (W1-W2 > 3,5) : {bD:.1f} h")
-print(f"  Total ferme A+B+C = {bA + bB + bC:.1f} h ; "
-      f"avec option D = {bA + bB + bC + bD:.1f} h")
+print(f"Voies : A = {int((etc['voie'] == 'A').sum())} cibles "
+      f"(NIRSpec direct) ; B = {int((etc['voie'] == 'B').sum())} cibles "
+      f"(NIRCam 2 époques d'abord)")
 
 # --- budget spectro au sol (GNIRS R~1800, J band, 8 m) -------------------------
 def snr_gnirs(j_vega, t_s):
-    """Photon budget GNIRS R~1800, bande J, fente 0,3\", 8,1 m."""
+    """Photon budget GNIRS R~1800, bande J, fente 0,3", 8,1 m."""
     m_ab = j_vega + 0.91          # Vega -> AB en bande J
     f_njy = flux_njy(m_ab)
     f_nu = f_njy * 1e-9 * 1e-26   # W/m²/Hz

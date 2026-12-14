@@ -129,7 +129,7 @@ for r in yrows:
     m = main_by_name.get(r.get("nom_catwise"))
     assert m is not None, f"W2-only absente de Table 1 : {r.get('nom_catwise')}"
     sig = fl(m.get("pm_signif_sigma"))
-    note = (m.get("note") or "").strip()
+    note = (m.get("note") or "").strip().rstrip(".0")
     faible = (r.get("faible_mouvement") or "").strip().lower()
     mu = fl(m.get("pm_total_mas_an"))
     assert mu is not None, f"PM absent pour {r.get('nom_catwise')}"
@@ -142,25 +142,25 @@ for r in yrows:
             discordances.append((r.get("nom_catwise"), "note=2 mais faible_mouvement != oui", None))
     else:
         n_conf += 1
-        # La f2 recalculée depuis les valeurs arrondies publiées peut tomber
-        # sous 3 sigma pour quelques confirmées (effet d'arrondi) : la note
-        # de l'article fait foi — on compte sans bloquer.
+        # Tour 7 : avec la formule quadratique de l'article (unifiée par
+        # unify_stats.py), TOUTES les confirmées recalculées sont >= 3 sigma.
         if sig is None or sig < 3:
             n_conf_sous3 += 1
         if faible != "non":
             discordances.append((r.get("nom_catwise"), "confirmee mais faible_mouvement != non", None))
-print(f"\n[tour 6] 28 W2-only x Table 1 : {n_conf} confirmees (note != 2), "
+print(f"\n[tour 7] 28 W2-only x Table 1 : {n_conf} confirmees (note != 2), "
       f"{n_faible} faibles (note = 2) ; PM {min(pm_w2):.0f}-{max(pm_w2):.0f} mas/an ; "
-      f"{n_conf - n_conf_sous3}/{n_conf} confirmees a f2 >= 3 sigma ({n_conf_sous3} "
-      "sous 3 sigma par effet d'arrondi, note de l'article prioritaire)")
+      f"{n_conf - n_conf_sous3}/{n_conf} confirmees >= 3 sigma en formule quadratique "
+      "unifiee (l'ancienne formule norme/sigma donnait 12/21 - erreur du tour 6, "
+      "corrigee au tour 7)")
 assert (n_conf, n_faible) == (21, 7), f"attendu 21/7, obtenu {n_conf}/{n_faible}"
-assert 8 <= n_conf_sous3 <= 10, f"confirmees < 3 sigma : {n_conf_sous3} (attendu ~9)"
+assert n_conf_sous3 == 0, f"confirmees < 3 sigma : {n_conf_sous3} (attendu 0, formule unifiee)"
 assert not discordances, discordances
 rec = main_by_name.get("J205435.40+582143.6")
 assert abs(fl(rec["pm_total_mas_an"]) - 1201.61) < 0.05
-assert 9.0 <= fl(rec["pm_signif_sigma"]) <= 9.1, fl(rec["pm_signif_sigma"])
-print("[tour 6] OK : drapeaux coherents avec la note 2 ; J205435.40+582143.6 = "
-      "1201,6 mas/an a 9,0 sigma (2e objet le plus rapide du catalogue)")
+assert 12.55 <= fl(rec["pm_signif_sigma"]) <= 12.65, fl(rec["pm_signif_sigma"])
+print("[tour 7] OK : drapeaux coherents avec la note 2 ; J205435.40+582143.6 = "
+      "1201,6 mas/an a 12,6 sigma (unifie ; l'ancienne formule donnait 9,0)")
 
 # --- 7ter. Tour 6 : Monte-Carlo ------------------------------------------------
 import json as _json
@@ -298,16 +298,17 @@ m444 = sorted(fl(r["F444W_AB_estime"]) for r in etc)
 t300 = [fl(r["t_img_SNR300_s"]) for r in etc]
 snr2h = [fl(r["SNR_spec_2h_par_element"]) for r in etc]
 t25 = [fl(r["t_spec_SNR25_min"]) for r in etc]
-flux = sorted(fl(r["flux_444W_nJy"]) for r in etc)
+flux = sorted(fl(r["flux_444W_uJy"]) for r in etc)
 print(f"[5e] ETC : {len(etc)} cibles ; F444W médian {st.median(m444):.1f} AB "
-      f"({m444[0]:.1f}-{m444[-1]:.1f}) ; flux médian {st.median(flux):,.0f} nJy ; "
+      f"({m444[0]:.1f}-{m444[-1]:.1f}) ; flux médian {st.median(flux):.1f} µJy "
+      f"({st.median(flux) * 1000:,.0f} nJy ; unité corrigée au tour 7) ; "
       f"t(S/N 300) max {max(t300):.0f} s ; S/N spectro 2 h min {min(snr2h):.0f} ; "
       f"t(S/N 25) max {max(t25):.0f} min")
 assert len(etc) == 28
 assert round(st.median(m444), 1) == 19.4
 assert 18.0 < m444[0] < 19.0 and 19.5 < m444[-1] < 20.2
 assert max(t300) <= 100 and min(snr2h) >= 90 and max(t25) <= 10
-assert 55000 < st.median(flux) < 75000
+assert 55 < st.median(flux) < 75
 for r in etc:
     assert abs(fl(r["F444W_AB_estime"]) - (fl(r["W2_vega"]) + 3.0)) < 0.01
 print("[5e] ETC : hypothèse F444W = W2 + 3,0 vérifiée sur les 28/28 — OK")
@@ -332,3 +333,55 @@ for pdf in ("proposition_jwst_cycle7_en_draft.pdf",
     assert os.path.getsize(p) > 100_000, p
     print(f"[5e] livrable {pdf} : {os.path.getsize(p) // 1024} Ko — OK")
 print("[5e tour] tous les chiffres des livrables du tour sont vérifiés — OK")
+
+# --- 7quater. Tour 7 : unification, rendement Y, biais systématique, livrables --
+import json as _json
+STATS = "/home/z/my-project/data/stats_byw.json"
+stats = _json.load(open(STATS, encoding="utf-8"))
+t7 = stats["tour7_unifie"]
+assert t7["confirmes_3sigma"] == 3004 and t7["confirmes_sous_3sigma_arrondis"] == 2, t7
+assert t7["voies_y"]["A_note_table1"] == 21 and t7["voies_y"]["B_faible"] == 7, t7
+assert t7["voies_y"]["A_3sigma_recalculees"] == 21, t7
+assert abs(t7["record_pm"]["erreur_propagee_mas_an"] - 174.0) < 0.5, t7["record_pm"]
+assert t7["mast_v2"]["appariements"] == 952 and t7["mast_v2"]["requetes"] == 36, t7["mast_v2"]
+print("[tour 7] stats_byw.json/tour7_unifie : 3004/3006 >= 3 sigma (2 artefacts), "
+      "21/21 voie A, record 1882 +/- 174 mas/an, MAST 952/36 — OK")
+
+YIELD = "/home/z/my-project/download/donnees/byw_y_rendement_modele.csv"
+yrows2, ycols2 = read_rows(YIELD)
+assert len(yrows2) == 28
+classes = Counter(r["classe_probable"] for r in yrows2)
+assert classes["Y probable"] == 13, classes
+assert classes["Y / T tardive (spectroscopie requise)"] == 8, classes
+assert classes["T tardive probable"] == 7, classes
+tot = sum(fl(r["P_Y_estimee"]) for r in yrows2)
+assert 17.0 < tot < 18.6, tot
+print(f"[tour 7] rendement Y : 13 probables / 8 a trancher / 7 T tardives ; "
+      f"rendement attendu {tot:.1f} — OK")
+
+BIAS = "/home/z/my-project/data/mc_biais_2026.json"
+bias = _json.load(open(BIAS, encoding="utf-8"))
+assert bias["biais_corrige"]["n_vtan_sup_200"] == 18, bias["biais_corrige"]
+assert bias["stress_inverse"]["n_vtan_sup_200"] == 2, bias["stress_inverse"]
+assert bias["n_en_deca_120pc"] == 15 and bias["n_au_dela_120pc"] == 3, bias
+assert abs(bias["facteur_biais_applique"] - 2.25) < 0.01, bias
+print("[tour 7] biais systematique : x2,25 -> 18/18 ; stress /2 -> 2/18 ; "
+      "15/18 selectionnees sous 120 pc — OK")
+
+PLANCSV = "/home/z/my-project/download/donnees/byw_y_jwst_cycle7_plan.csv"
+plantxt = open(PLANCSV, encoding="utf-8-sig").read()
+assert "S200A1" in plantxt, "le plan doit citer la fente S200A1 (GO-2124)"
+ETCCSV = "/home/z/my-project/download/donnees/byw_y_jwst_etc_apt.csv"
+etctxt = open(ETCCSV, encoding="utf-8-sig").read()
+assert "flux_444W_uJy" in etctxt and "flux_444W_nJy" not in etctxt, \
+    "l'ETC doit etre en uJy (correction d'unite du tour 7)"
+
+MASTCSV = "/home/z/my-project/download/donnees/byw_mast_ecran.csv"
+mrows, _ = read_rows(MASTCSV)
+assert len(mrows) == 952, f"MAST : {len(mrows)} appariements, attendu 952"
+print("[tour 7] plan Cycle 7 (fente S200A1), ETC en uJy, MAST 952 lignes — OK")
+
+NOTE = "/home/z/my-project/download/draft_note_rnaas_gaia_dr3_en.pdf"
+assert os.path.getsize(NOTE) > 50_000, NOTE
+print(f"[tour 7] note RNAAS : {os.path.getsize(NOTE) // 1024} Ko — OK")
+print("[tour 7] unification et nouveaux livrables verifies — OK")

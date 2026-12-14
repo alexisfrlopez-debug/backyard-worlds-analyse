@@ -1,0 +1,29 @@
+﻿nom_catwise,W2_mag,couleur_W1_W2_limite_mag,P_Y_estimee,classe_probable,voie_jwst,pm_signif_sigma
+J194046.45+804155.2,16.311,>3.631,0.861,Y probable,A,3.04
+J181011.19+654319.0,16.924,>3.619,0.858,Y probable,A,7.23
+J011840.00-385342.5,16.312,>3.562,0.84,Y probable,B,1.39
+J010951.45+061301.3,16.07,>3.53,0.828,Y probable,B,2.73
+J195303.00+770413.4,16.649,>3.372,0.765,Y probable,A,4.08
+J024615.03-462648.5,16.59,>3.343,0.752,Y probable,A,3.76
+J031957.40+121222.7,16.173,>3.335,0.748,Y probable,A,4.54
+J130529.87+754856.7,16.758,>3.309,0.735,Y probable,A,6.27
+J002032.37+872303.7,16.723,>3.305,0.734,Y probable,A,3.82
+J095307.80+171807.1,16.301,>3.279,0.721,Y probable,A,7.34
+J102420.32-045647.7,16.321,>3.272,0.717,Y probable,A,4.84
+J002622.96-163129.7,16.349,>3.26,0.711,Y probable,A,3.21
+J112404.78+264109.3,16.4,>3.25,0.706,Y probable,A,3.94
+J165935.77+753821.4,16.68,>3.237,0.699,Y / T tardive (spectroscopie requise),B,2.28
+J141727.53-021328.8,16.14,>3.227,0.694,Y / T tardive (spectroscopie requise),A,5.0
+J232218.67-790754.9,16.744,>3.219,0.689,Y / T tardive (spectroscopie requise),A,5.73
+J194325.28-212243.1,16.23,>3.114,0.631,Y / T tardive (spectroscopie requise),A,3.81
+J205435.40+582143.6,16.837,>3.096,0.62,Y / T tardive (spectroscopie requise),A,12.59
+J040434.09+252747.0,16.126,>3.075,0.608,Y / T tardive (spectroscopie requise),B,2.99
+J031917.56+522109.2,16.333,>3.023,0.576,Y / T tardive (spectroscopie requise),A,10.7
+J180008.29-472225.2,15.888,>2.927,0.517,Y / T tardive (spectroscopie requise),A,6.42
+J133303.32+195354.2,16.407,>2.839,0.462,T tardive probable,A,3.13
+J014622.57+040639.2,16.279,>2.809,0.443,T tardive probable,B,2.49
+J162509.38-102829.6,15.638,>2.8,0.438,T tardive probable,A,7.63
+J065229.89-595729.9,16.758,>2.791,0.432,T tardive probable,B,2.25
+J045533.14+024658.8,16.606,>2.708,0.382,T tardive probable,A,4.97
+J232053.14-820932.7,16.663,>2.68,0.366,T tardive probable,A,3.06
+J135606.62+262609.1,16.705,>2.474,0.256,T tardive probable,B,2.67

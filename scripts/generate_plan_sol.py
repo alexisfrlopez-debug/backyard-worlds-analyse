@@ -424,9 +424,12 @@ bullets(story, [
     "effets.",
     "<b>Calibration.</b> Comparaison aux standards de sous-naines établis "
     "(LSR 1610-0040, 2MASS J1626+3925) et aux spectres de champ de la SpeX "
-    "Prism Library ; ajustement de modèles d'atmosphères (Saumon & Marley "
-    "2008) pour des [Fe/H] quantitatifs sur les 2-3 cibles en haute "
-    "résolution.",
+    "Prism Library ; ajustement de modèles d'atmosphères — Sonora (Marley "
+    "et al. 2021) et, pour les basses métallicités, les grilles de "
+    "Burgasser et al. (2025) calibrées sur les sous-naines — pour des "
+    "[Fe/H] quantitatifs sur les 2-3 cibles en haute résolution. Les "
+    "métaux affaiblis se lisent en outre directement dans les indices "
+    "spectraux ci-dessus.",
     "<b>Retombée catalogue.</b> Chaque sous-naine confirmée corrige son type "
     "photométrique et sa distance — le retour au classement du rapport "
     "d'analyse (§ 10.1) réajustera aussi les 18 candidates sous-naines "
@@ -468,9 +471,21 @@ refs = [
     "Gaia Collaboration, 2021, « Gaia Early Data Release 3 », <i>Astronomy "
     "and Astrophysics</i>, 649, A1 — astrométrie DR3 (parallaxes, mouvements "
     "propres, RUWE) ; Gaia DR4 annoncé pour décembre 2026.",
-    "Saumon, D., & Marley, M. S., 2008, « Cool Subdwarfs as Metal-poor "
-    "Atmospheres », <i>Astrophysical Journal</i>, 685 — modèles d'atmosphères "
-    "pour l'estimation des métallicités.",
+    "Marley, M. S., Saumon, D., et al., 2021, « The Sonora Brown Dwarf "
+    "Atmosphere and Evolution Models. I. Cloudless, Solar-metallicity, "
+    "CEG-free Models for L, T and Y Dwarfs », <i>Astrophysical Journal</i>, "
+    "920, 85 — modèles d'atmosphères (correction du 7ᵉ tour : la référence "
+    "« Saumon & Marley 2008, Cool Subdwarfs as Metal-poor Atmospheres, ApJ "
+    "685 » des versions précédentes n'existe pas ; le vrai Saumon & Marley "
+    "2008 — « The Evolution of L and T Dwarfs in Color-Magnitude Diagrams », "
+    "<i>ApJ</i>, 689, 1327 — porte sur les diagrammes couleur-magnitude).",
+    "Burgasser, A. J., et al., 2025, « New Cold Subdwarf Discoveries from "
+    "Backyard Worlds and a Metallicity Estimate from the Near-infrared "
+    "Spectra of 27 Late-M and L Subdwarfs », <i>Astronomical Journal</i>, "
+    "982, 79, arXiv:2411.01378 — sous-naines froides confirmées et "
+    "métallicités dérivées à partir de Backyard Worlds : ce plan sol "
+    "s'y positionne explicitement (nos 7 candidates restent à confirmer ; "
+    "leurs cibles sont déjà spectroscopées).",
     "McLean, I. S., et al., 1998, « Design and development of NIRSPEC: a "
     "near-infrared echelle spectrograph for the Keck II telescope », "
     "<i>SPIE</i>, 3354 — NIRSPEC/Keck II (prisme R ≈ 2 500 ; échelle "

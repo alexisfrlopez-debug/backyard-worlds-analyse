@@ -215,7 +215,7 @@ n_met_ecran = mast[mast['groupe'] == 'metallicite']['cible'].nunique()
 etc = pd.read_csv(CSV_ETC, encoding='utf-8-sig')
 etc['SNR_spec_2h'] = pd.to_numeric(etc['SNR_spec_2h_par_element'])
 med_m = etc['F444W_AB_estime'].median()
-med_flux = etc['flux_444W_nJy'].median()
+med_flux = etc['flux_444W_uJy'].median()
 med_t300 = etc['t_img_SNR300_s'].median()
 max_t300 = etc['t_img_SNR300_s'].max()
 med_snr2h = etc['SNR_spec_2h'].median()
@@ -225,7 +225,7 @@ max_t25 = etc['t_spec_SNR25_min'].max()
 print(f"MAST : {len(mast)} appariements ; JWST {len(jwst_all)} dont "
       f"validation {len(val)} ; candidates criblées Y {n_y_ecran}/28, "
       f"métallicité {n_met_ecran}/7")
-print(f"ETC : F444W médian {med_m:.1f} AB ; flux médian {med_flux:,.0f} nJy ; "
+print(f"ETC : F444W médian {med_m:.1f} AB ; flux médian {med_flux:.1f} µJy "
       f"t(SNR300) {med_t300:.0f}-{max_t300:.0f} s ; SNR spec 2h "
       f"{min_snr2h:.0f}-{etc['SNR_spec_2h'].max():.0f}")
 
@@ -353,12 +353,12 @@ e_rows = []
 for _, r in etc.head(8).iterrows():
     e_rows.append([
         str(int(r['rang'])), r['nom_catwise'], fr(r['W2_vega']),
-        fr(r['F444W_AB_estime'], 1), f"{r['flux_444W_nJy']:,.0f}",
+        fr(r['F444W_AB_estime'], 1), f"{r['flux_444W_uJy']:.1f}",
         f"{r['t_img_SNR300_s']:.0f} s", fr(r['SNR_spec_2h'], 0),
         f"{r['t_spec_SNR25_min']:.0f} min",
     ])
 data_table(story,
-           ['N°', 'Désignation', 'W2', 'F444W (AB est.)', 'Flux 4,44 µm (nJy)',
+           ['N°', 'Désignation', 'W2', 'F444W (AB est.)', 'Flux 4,44 µm (µJy)',
             't imagerie S/N 300', 'S/N spectro à 2 h', 't spectro S/N 25'],
            e_rows, [0.05, 0.24, 0.08, 0.13, 0.15, 0.12, 0.11, 0.12],
            caption="Huit premières cibles : temps sur source imagerie "
@@ -368,7 +368,12 @@ data_table(story,
 para(story,
      f"<b>Imagerie.</b> Le modèle est calibré sur l'ancre officielle du "
      f"JWST Pocket Guide — S/N = 10 à 23,6 nJy en 10 ks à F444W — puis "
-     f"extrapolé : nos sources, à {med_flux:,.0f} nJy médians "
+     f"extrapolé : nos sources, à {med_flux:.1f} µJy médians "
+     f"({med_flux*1000:,.0f} nJy ; unité corrigée au 7ᵉ tour — l'ancien "
+     f"tableau affichait « 69,124 nJy » où le séparateur de milliers se "
+     f"lisait en décimal français : quiconque saisissait « 69 nJy » dans "
+     f"l'ETC officiel se serait trompé d'un facteur 10³ sur le flux, "
+     f"10⁶ sur le temps de pose) "
      f"(F444W ≈ AB {fr(med_m, 1)}), atteignent S/N = 300 en "
      f"{med_t300:.0f} s médian de pose pure ({max_t300:.0f} s au pire). "
      f"Conclusion inchangée : le coût d'une visite d'imagerie est dominé "
@@ -390,7 +395,11 @@ para(story,
      f"sensibilités publiées NIRSpec.")
 bullets(story, [
     "<b>À saisir dans l'ETC officiel (une fois l'appel publié)</b> : classeur "
-    "« NIRSpec Fixed Slit », G395H/F290LP, fente S1600A1, source ponctuelle, "
+    "« NIRSpec Fixed Slit », G395H/F290LP, fente S200A1 (la fente du "
+    "précédent GO-2124 ; la fente large S1600A1 est réservée aux sources "
+    "brillantes et aux séries temporelles BOTS — correction du 7ᵉ tour : "
+    "la recette précédente contredisait le contrôle décrit au § 1), "
+    "source ponctuelle, "
     "spectre continu plat en F<sub>ν</sub> à la densité de flux du tableau 2, "
     "fond 1,2 × zodiacal minimal, NRSIRS2, ~10 ks totaux — la recette du "
     "benchmark JDox (S/N = 10 en ~10 ks) qui permet de recaler nos "
