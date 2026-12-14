@@ -211,11 +211,17 @@ def fr(x, dec=2):
 jw = pd.read_csv(CSV_JW, encoding='utf-8-sig')
 jours = jw['jours_go_cycle7']
 tot_min, tot_med, tot_max = int(jours.min()), jours.median(), int(jours.max())
-n_mvt = int((jw['faible_mouvement'].astype(str).str.strip().str.lower()
-             == 'oui').sum())
-n_tot = len(jw)
-print(f"Cycle 7 : {n_tot} candidates ; fenêtres {tot_min}-{tot_max} j "
-      f"(médiane {tot_med:.0f}) ; mouvement mesuré : {n_mvt}")
+n_conf = int(jw['mouvement_confirme'].sum())
+n_faible = len(jw) - n_conf
+assert (n_conf, n_faible) == (21, 7), (n_conf, n_faible)
+H_SPEC, H_IMG, H_MIRI = 2.5, 0.6, 1.2
+bA = n_conf * H_SPEC
+bB = n_faible * 2 * H_IMG
+bC = 4 * H_SPEC
+bD = 3 * H_MIRI
+print(f"Cycle 7 : {len(jw)} candidates ; fenêtres {tot_min}-{tot_max} j "
+      f"(médiane {tot_med:.0f}) ; mouvement confirmé : {n_conf}, faible : "
+      f"{n_faible} ; budget A+B+C = {bA + bB + bC:.1f} h (+D {bD:.1f} h)")
 
 # ---------------------------------------------------------------- story
 story = []
@@ -225,9 +231,9 @@ story.append(HRFlowable(width='100%', thickness=1.2, color=ACCENT,
                         spaceBefore=0, spaceAfter=12))
 kpi_row(story, [
     ('28', 'candidates Y inédites (bande W2 seule)'),
-    ('2', 'époques NIRCam F444W par cible'),
-    ('≈ 70 h', 'temps demandé (estimation pré-ETC)'),
-    (str(n_mvt) + '/28', 'candidates avec indice de mouvement'),
+    ('21 / 7', 'mouvement confirmé ≥ 3σ / faible < 3σ'),
+    ('≈ 71 h', 'temps demandé (estimation pré-ETC)'),
+    ('≤ 75 h', 'avec l’option MIRI des 3 plus rouges'),
 ])
 para(story,
      "Cette ébauche décline en proposition d'observation le plan des candidates Y du "
@@ -245,13 +251,16 @@ data_table(story, ['Rubrique', 'Détail'], [
     ['Type', "Programme General Observer (GO) — cycle 7 du JWST"],
     ['Catégorie scientifique', "Naines brunes et étoiles froides"],
     ['Instruments',
-     "NIRCam — imagerie F444W, deux époques · NIRSpec — G395H/F290LP, "
-     "R ≈ 2 700, fente fixe S1600A1 (2,87–5,14 µm)"],
-    ['Cibles', "28 candidates Y inédites, détectées seulement en bande W2 "
-               "(CatWISE2020)"],
+     "NIRSpec — G395H/F290LP, R ≈ 2 700, fente fixe S1600A1 (2,87–5,14 µm) "
+     "· NIRCam — imagerie F444W, deux époques · option MIRI F770W"],
+    ['Cibles', "28 candidates Y inédites, détectées uniquement en bande W2 "
+               "(CatWISE2020) : 21 à mouvement confirmé (≥ 3σ, voie A) et 7 à "
+               "mouvement faible (< 3σ, voie B)"],
     ['Temps demandé',
-     "≈ 70 h au total : ≈ 35 h d'imagerie (56 époques) + ≈ 35 h de spectroscopie "
-     "(14 cibles confirmées) — estimations à confirmer par l'ETC et l'APT"],
+     "≈ 71 h : A ≈ 52,5 h (21 spectres NIRSpec) + B ≈ 8,4 h (7 × 2 époques "
+     "NIRCam) + C ≈ 10 h (suivi NIRSpec des cibles B confirmées) ; option "
+     "D ≈ 3,6 h (MIRI des 3 plus rouges) — estimations à confirmer par l'ETC "
+     "et l'APT"],
     ['Fenêtre d\u2019exécution',
      "1<sup>er</sup> juillet 2028 – 30 juin 2029 (période GO du cycle 7)"],
     ['Dépôt', "attendu vers fin septembre – octobre 2027 (analogie cycle 6 : "
@@ -273,17 +282,20 @@ para(story,
      "champ — de potentielles naines Y, les corps les plus froids connus. Aucune de "
      "ces 28 sources n'est répertoriée : le recoupement avec l'UltraCoolSheet de "
      "référence et les cônes SIMBAD sur 48 cibles clés retourne zéro objet connu. "
-     "Or seulement 7 d'entre elles montrent un faible indice de mouvement propre : "
-     "les 21 autres pourraient aussi bien être des quasars ou des galaxies rouges. "
-     "Nous demandons ≈ 70 heures au cycle 7 pour (i) acquérir deux époques d'imagerie "
-     "NIRCam F444W sur chacune des 28 candidates — mesurant du même coup mouvement "
-     "propre et parallaxe, et écartant les contaminants — puis (ii) spectroscopier "
-     "avec NIRSpec G395H/F290LP les candidates confirmées, afin d'établir leur type "
-     "spectral, leur température effective et leur place dans la séquence des naines "
-     "Y. Si une fraction des candidates se confirme, l'échantillon de naines Y "
-     "confirmées — quelques dizaines d'objets aujourd'hui — en serait "
-     "significativement augmenté, avec des distances et des magnitudes absolues "
-     "homogènes.")
+     "Croisées avec la Table 1 du catalogue, ces 28 sources s'avèrent toutes porteuses "
+     "d'un mouvement propre mesuré (150 à 1 202 mas/an) : 21 atteignent la "
+     "confirmation (≥ 3σ) — une significativité qui exclut quasars et galaxies rouges, "
+     "extragalactiques et donc immobiles — tandis que 7 restent de faible "
+     "significativité (< 3σ). Nous demandons ≈ 71 heures au cycle 7 pour (i) "
+     "spectroscopier directement les 21 candidates confirmées avec NIRSpec "
+     "G395H/F290LP — type spectral, température effective, place dans la séquence "
+     "des naines Y —, (ii) acquérir deux époques d'imagerie NIRCam F444W sur les 7 "
+     "candidates à mouvement faible, mesurant mouvement propre et parallaxe et "
+     "écartant les résiduels de contamination, puis (iii) spectroscopier celles "
+     "d'entre elles que l'imagerie confirmera. Si une fraction des candidates se "
+     "confirme, l'échantillon de naines Y confirmées — quelques dizaines d'objets "
+     "aujourd'hui — en serait significativement augmenté, avec des spectres homogènes "
+     "directement comparables aux séquences JWST existantes.")
 
 # ---------------------------------------------------------------- 2
 chapter(story, '2. Contexte et justification')
@@ -307,44 +319,57 @@ para(story,
      "photométrie HST uniforme de la population Y (Fontanive et al. 2026) a montré "
      "tout l'intérêt d'échantillons homogènes. Notre apport est double : un échantillon "
      "entièrement neuf — la science citoyenne a regardé là où les pipelines "
-     "automatiques ne regardaient pas — et une stratégie astrométrie d'abord. Car "
-     "l'expérience du croisement Gaia mené dans le rapport d'analyse est sans appel : "
-     "pour les objets rouges et lointains, les distances photométriques dérivent "
-     "systématiquement (rapport médian de 0,44 au-delà de 120 pc), et la solution "
-     "robuste consiste à mesurer directement mouvement propre et parallaxe — ce que "
-     "deux époques NIRCam espacées font en une seule composante de programme, avec "
-     "une précision astrométrique hors de portée du sol pour des sources de W2 ≈ 16 "
-     "à 17.")
+     "automatiques ne regardaient pas — et une stratégie différenciée fondée sur les "
+     "mouvements propres déjà mesurés dans la Table 1 source : la significativité "
+     "≥ 3σ de 21 candidates écarte d'emblée les contaminants extragalactiques et ouvre "
+     "la spectroscopie directe, tandis que les 7 autres conservent le préalable "
+     "astrométrique — deux époques NIRCam qui mesurent mouvement propre et parallaxe, "
+     "une précision hors de portée du sol pour des sources de W2 ≈ 16 à 17. Le "
+     "croisement Gaia du rapport d'analyse rappelle au passage que les distances "
+     "photométriques dérivent au-delà de 120 pc (rapport médian de 0,44) : pour les "
+     "candidates de la voie B, l'imagerie à deux époques fournit la parallaxe qui "
+     "fixera magnitude absolue et température.")
 
 # ---------------------------------------------------------------- 3
 chapter(story, '3. Objectifs')
 bullets(story, [
-    "<b>O1 — Identifier sans ambiguïté.</b> Distinguer les naines Y candidates des "
-    "contaminants (quasars, galaxies rouges) par mouvement propre significatif et "
-    "parallaxe mesurable sur deux époques F444W.",
+    "<b>O1 — Écarter les contaminants.</b> Distinguer naines Y et imitateurs : les "
+    "21 candidates à mouvement confirmé (≥ 3σ) sont d'ores et déjà affranchies du "
+    "risque extragalactique ; pour les 7 à mouvement faible (< 3σ), deux époques "
+    "NIRCam F444W mesurent mouvement propre et parallaxe avant toute "
+    "spectroscopie.",
     "<b>O2 — Typer et caractériser.</b> Établir par NIRSpec G395H/F290LP (R ≈ 2 700 ; "
-    "2,87–5,14 µm) le type spectral des candidates confirmées — bandes H<sub>2</sub>O, "
-    "CH<sub>4</sub>, CO — et contraindre leur température effective.",
-    "<b>O3 — Ancrer la séquence.</b> Combiner parallaxes et photométrie pour placer "
-    "chaque naine confirmée dans un diagramme magnitude absolue-couleur, complétant "
-    "les séquences HST et JWST existantes avec des objets inédits.",
+    "2,87–5,14 µm) le type spectral des candidates — bandes H<sub>2</sub>O, "
+    "CH<sub>4</sub>, CO — et contraindre leur température effective, en visant un "
+    "rapport signal-bruit d'environ 100 par élément de résolution.",
+    "<b>O3 — Ancrer la séquence.</b> Placer chaque naine confirmée dans un diagramme "
+    "magnitude absolue-couleur, avec les parallaxes NIRCam mesurées pour les "
+    "candidates confirmées de la voie B, complétant les séquences HST et JWST "
+    "existantes avec des objets inédits.",
 ])
 
 # ---------------------------------------------------------------- 4
 chapter(story, '4. Cibles et sélection')
 para(story,
      f"Les 28 candidates proviennent exclusivement du catalogue Backyard Worlds 2026 "
-     f"(table W2-only) ; elles sont classées par le score composite du plan "
-     f"d'observation (brillance W2, couleur limite, indice de mouvement, accessibilité "
-     f"du télescope). {n_mvt} candidates portent un indice de mouvement propre — toutes "
-     f"de faible significativité, qui demandent confirmation — et {n_tot - n_mvt} n'en "
-     f"ont aucune mesure : l'imagerie à deux époques est donc le préalable obligatoire "
-     f"à toute spectroscopie. Aucune n'est connue de l'UltraCoolSheet ni de SIMBAD "
+     f"(table W2-only) ; elles sont classées par le score composite corrigé du plan "
+     f"d'observation — mouvement confirmé (0,35) + couleur W1−W2 (0,35) + "
+     f"brillance W2 (0,30). Toutes figurent dans la Table 1 avec un mouvement propre "
+     f"mesuré (150 à 1 202 mas/an) : {n_conf} — dont la 2ᵉ source la plus rapide du "
+     f"catalogue, CWISE J205435.40+582143.6 (1 202 mas/an à 12,6σ) — sont à mouvement "
+     f"confirmé (≥ 3σ, voie A) et {n_faible} de faible significativité (< 3σ, voie "
+     f"B) : pour ces dernières seules, l'imagerie à deux époques précède toute "
+     f"spectroscopie. Aucune n'est connue de l'UltraCoolSheet ni de SIMBAD "
      f"(cônes de 8 secondes d'arc) : le risque de duplication avec des programmes "
-     f"existants est minimal, sous réserve de l'écran officiel MAST à exécuter lors de "
-     f"la préparation. Le tableau 2 détaille les huit premières ; la liste complète des "
-     f"28, avec fenêtres de visibilité, est livrée dans "
+     f"existants est minimal, et l'écran MAST — repassé en tenant compte des "
+     f"mouvements propres, les positions CatWISE2020 datant de mai 2015 — ne trouve "
+     f"aucune observation JWST pointée (les visées HST fortuites proches de cinq "
+     f"candidates sont sans rapport avec nos sources). Le tableau 2 détaille les "
+     f"huit premières, "
+     f"toutes sur la voie A ; la liste complète des 28, avec mouvements propres, "
+     f"significativités et fenêtres de visibilité, est livrée dans "
      f"<i>byw_y_jwst_cycle7_plan.csv</i>.")
+
 c_rows = []
 for _, r in jw.head(8).iterrows():
     prem = str(r['fenetres_go_cycle7']).split(' ; ')[0]
@@ -355,61 +380,81 @@ for _, r in jw.head(8).iterrows():
         str(r['nom_catwise']),
         fr(r['W2_mag']),
         col,
-        'oui' if str(r['faible_mouvement']).strip().lower() == 'oui' else 'non',
+        f"{r['pm_total_mas_an']:.0f}",
+        f"{r['pm_signif_sigma']:.1f}",
+        'A' if bool(r['mouvement_confirme']) else 'B',
         f"{int(r['jours_go_cycle7'])} j",
         prem,
     ])
 data_table(story,
-           ['N°', 'Désignation CatWISE', 'W2', 'W1−W2', 'Mvt mesuré',
-            'Jours C7', 'Première fenêtre GO'],
-           c_rows, [0.05, 0.235, 0.085, 0.115, 0.095, 0.085, 0.335],
-           caption="Huit premières candidates du classement et leur première fenêtre "
-                   "de visibilité dans la période GO du cycle 7 (élongation solaire "
-                   "85°–135°).",
-           aligns=['c', 'l', 'c', 'c', 'c', 'c', 'c'])
+           ['N°', 'Désignation CatWISE', 'W2', 'W1−W2', 'µ (mas/an)', 'σ',
+            'Voie', 'Jours C7', 'Première fenêtre GO'],
+           c_rows, [0.05, 0.225, 0.085, 0.10, 0.10, 0.06, 0.06, 0.08, 0.24],
+           caption="Huit premières candidates du classement (toutes à mouvement "
+                   "confirmé — voie A) et leur première fenêtre de visibilité dans "
+                   "la période GO du cycle 7 (élongation solaire 85°–135°). "
+                   "Mouvements propres et significativités : Table 1 de Schneider "
+                   "et al. 2026.",
+           aligns=['c', 'l', 'c', 'c', 'c', 'c', 'c', 'c', 'c'])
 
 # ---------------------------------------------------------------- 5
 chapter(story, '5. Plan d\u2019observation et budget de temps')
 para(story,
-     "Le programme se déroule en deux composantes séquentielles. La composante "
-     "d'imagerie couvre les 28 candidates : chaque cible reçoit deux époques NIRCam "
-     "en bande F444W, espacées d'au moins 90 jours — idéalement de 6 à 12 mois — de "
-     "sorte que mouvement propre et parallaxe se séparent proprement le long de "
-     "l'écliptique ; la pose est courte (les sources à W2 ≈ 16–17 donnent un rapport "
-     "signal-bruit très élevé en quelques minutes à 4,4 µm), l'essentiel du coût "
-     "d'une visite étant l'acquisition de guide et le pointage. La composante "
-     "spectroscopique suit les résultats : chaque candidate confirmée par son "
-     "mouvement reçoit un spectre NIRSpec G395H/F290LP en fente fixe S1600A1, le "
-     "réglage déjà éprouvé sur les naines Y les plus froides. Tous les chiffrages "
-     "ci-dessous sont des estimations de travail, à consolider avec l'Exposure Time "
-     "Calculator et l'APT lors de la préparation.")
+     "Le programme suit deux voies parallèles, ordonnées par la significativité des "
+     "mouvements propres déjà mesurés. <b>Voie A — spectroscopie directe</b> : les 21 "
+     "candidates à mouvement confirmé (≥ 3σ, 224 à 1 202 mas/an) reçoivent chacune "
+     "un spectre NIRSpec G395H/F290LP en fente fixe S1600A1, le réglage éprouvé sur "
+     "les naines Y les plus froides ; deux heures sur source (visite de ≈ 2,5 h avec "
+     "acquisitions) délivrent un rapport signal-bruit d'environ 100 par élément de "
+     "résolution d'après le modèle photonique calibré du dossier de préparation. "
+     "<b>Voie B — astrométrie d'abord</b> : les 7 candidates à mouvement faible "
+     "(< 3σ, 150 à 382 mas/an) reçoivent deux époques NIRCam en bande F444W, "
+     "espacées d'au moins 90 jours — idéalement 6 à 12 mois — de sorte que mouvement "
+     "propre et parallaxe se séparent proprement le long de l'écliptique ; la pose "
+     "est courte (les sources à W2 ≈ 16–17 donnent un S/N très élevé en quelques "
+     "minutes à 4,4 µm), l'essentiel du coût d'une visite étant l'acquisition de "
+     "guide et le pointage. <b>Voie C — suivi</b> : les candidates de la voie B que "
+     "l'imagerie confirme rejoignent la file NIRSpec. Tous les chiffrages sont des "
+     "estimations de travail, à consolider avec l'Exposure Time Calculator et l'APT "
+     "lors de la préparation.")
 data_table(story,
            ['Composante', 'Configuration', 'Cibles', 'Temps unitaire', 'Total'],
            [
-               ['A — Imagerie astrométrique',
-                'NIRCam F444W, 2 époques espacées ≥ 90 j', '28',
-                '≈ 0,6 h par époque', '≈ 34 h'],
-               ['B — Spectroscopie',
-                'NIRSpec G395H/F290LP, fente S1600A1', '≤ 14 confirmées',
-                '≈ 2,5 h (2 h sur source)', '≈ 35 h'],
-               ['<b>Total</b>', '—', '28 + confirmées', '—', '<b>≈ 70 h</b>'],
+               ['A — Spectroscopie directe',
+                'NIRSpec G395H/F290LP, fente S1600A1', '21 (PM ≥ 3σ)',
+                '≈ 2,5 h (2 h sur source)', '≈ 52,5 h'],
+               ['B — Imagerie astrométrique',
+                'NIRCam F444W, 2 époques espacées ≥ 90 j', '7 (PM < 3σ)',
+                '≈ 0,6 h par époque', '≈ 8,4 h'],
+               ['C — Suivi spectroscopique',
+                'NIRSpec G395H/F290LP des cibles B confirmées', '≤ 4 (hypothèse)',
+                '≈ 2,5 h', '≈ 10 h'],
+               ['D — Option MIRI (les plus rouges)',
+                'MIRI F770W, W1−W2 > 3,5', '3 (option)',
+                '≈ 1,2 h', '≈ 3,6 h'],
+               ['<b>Total A+B+C</b>', '—', '28 + confirmées', '—', '<b>≈ 71 h</b>'],
            ],
            [0.20, 0.30, 0.13, 0.20, 0.17],
-           caption="Budget de temps indicatif (pré-ETC). L'hypothèse de travail — une "
-                   "confirmation pour deux candidates — sera ajustée après la "
-                   "composante A ; le temps non consommé est rendu à l'observatoire.",
+           caption="Budget de temps indicatif (pré-ETC), deux voies. L'hypothèse de "
+                   "travail du suivi C — quatre confirmations sur sept — sera "
+                   "ajustée après la composante B ; le temps non consommé est rendu "
+                   "à l'observatoire, et l'option MIRI (D) ne sera exécutée que si le "
+                   "budget global le permet (total ≤ 75 h).",
            aligns=['l', 'l', 'c', 'c', 'c'])
 para(story,
-     "Deux garde-fous structurants. D'abord, l'ordre astrométrie-spectroscopie "
-     "protège le temps télescope : aucune heure de NIRSpec n'est engagée avant que "
-     "le mouvement propre n'ait écarté les contaminants — l'échec d'une cible ne "
-     "coûte que deux visites d'imagerie. Ensuite, la composante A est échelonnable : "
-     "les fenêtres de visibilité s'étalent sur toute l'année GO, ce qui lisse la "
-     "charge et laisse une marge de replanification si une époque est manquée. Pour "
-     "les trois premières candidates du classement, porteuses d'un indice de "
-     "mouvement, une demande de temps discrétionnaire du directeur (DDT, une "
-     "quinzaine d'heures au plus) sur les fenêtres 2027 pourrait devancer le cycle 7 "
-     "— le plan correspondant figure dans la même feuille de calcul.")
+     "Trois garde-fous structurants. D'abord, la séparation des voies protège le "
+     "temps télescope : les 21 candidates à mouvement confirmé ne risquent pas "
+     "l'échec astrométrique — leur mouvement est déjà mesuré — et aucune heure de "
+     "NIRSpec n'est engagée sur la voie B avant que l'imagerie n'ait écarté les "
+     "contaminants ; l'échec d'une cible de la voie B ne coûte que deux visites "
+     "d'imagerie (≈ 1,2 h). Ensuite, les composantes sont échelonnables : les "
+     "fenêtres de visibilité s'étalent sur toute l'année GO, ce qui lisse la charge "
+     "et laisse une marge de replanification si une époque est manquée. Enfin, pour "
+     "les trois premières candidates du classement — toutes à mouvement confirmé, "
+     "dont la deuxième source la plus rapide du catalogue — une demande de temps "
+     "discrétionnaire du directeur (DDT, une quinzaine d'heures au plus) sur les "
+     "fenêtres 2027 pourrait devancer le cycle 7 ; le plan correspondant figure "
+     "dans la même feuille de calcul.")
 
 # ---------------------------------------------------------------- 6
 chapter(story, '6. Calendrier et contraintes de cycle')
@@ -432,7 +477,7 @@ data_table(story, ['Étape', 'Date attendue (analogie cycle 6)'], [
     ['Comité d\u2019allocation (TAR)', 'début février 2028 (cycle 6 : 01–11/02/2027)'],
     ['Annonce des programmes retenus', 'fin mars 2028 (cycle 6 : mi-fin mars 2027)'],
     ['Période d\u2019observations GO', '1<sup>er</sup> juillet 2028 – 30 juin 2029'],
-    ['Voie rapide alternative', 'DDT 2027 (≤ ~15 h, à tout moment) pour les 3 premières cibles'],
+    ['Voie rapide alternative', 'DDT 2027 (≤ ~15 h, à tout moment) pour les 3 premières cibles (voie A)'],
 ], [0.34, 0.66],
    caption="Calendrier projeté du cycle 7 par transposition du calendrier du cycle 6 "
            "publié par le STScI ; les dates officielles seront fixées par l'appel.",
@@ -441,23 +486,31 @@ data_table(story, ['Étape', 'Date attendue (analogie cycle 6)'], [
 # ---------------------------------------------------------------- 7
 chapter(story, '7. Risques, duplication et exigences')
 bullets(story, [
-    "<b>Contamination (risque principal).</b> 21 candidates sur 28 n'ont aucune "
-    "mesure de mouvement propre : des quasars ou des galaxies rouges peuvent imiter "
-    "une source W2-only. Atténuation : l'imagerie à deux époques précède toute "
-    "spectroscopie ; une candidate non confirmée n'aura consommé que ≈ 1,2 h.",
+    "<b>Contamination (voie B seulement).</b> 7 candidates sur 28 ont un mouvement "
+    "propre de faible significativité (< 3σ) : des quasars ou des galaxies rouges "
+    "peuvent encore imiter une source W2-only. Atténuation : l'imagerie à deux "
+    "époques précède toute spectroscopie pour elles ; une candidate non confirmée "
+    "n'aura consommé que ≈ 1,2 h. Les 21 candidates à mouvement confirmé (≥ 3σ) "
+    "sont, elles, affranchies de ce risque — une source extragalactique est "
+    "immobile.",
     "<b>Duplication.</b> Les 28 candidates sont inédites (0/28 dans l'UltraCoolSheet ; "
     "0/48 dans les cônes SIMBAD) et les programmes GO-2124 et 2302 ciblaient d'autres "
-    "objets. L'écran de duplication officiel MAST sera exécuté lors de la préparation, "
-    "et les programmes retenus du cycle 6 (annoncés fin mars 2027) seront passés en "
-    "revue pour écarter tout chevauchement avec des naines Y déjà observées.",
-    "<b>Astrométrie fine.</b> Les sources W2-only n'ont pas de contrepartie optique : "
-    "les centroïdes F444W (résolution ≈ 0,14 seconde d'arc) serviront de référence "
-    "absolue ; les visées exigent un horodatage précis mais aucune exigence "
-    "instrumentale exotique.",
-    "<b>Planification.</b> Deux époques par cible contraignent l'ordonnancement : "
-    "chaque cible a besoin de deux fenêtres (ou d'une fenêtre longue) ; toutes les "
-    "configurations ouvertes de l'année GO le permettent. Une époque manquée bascule "
-    "sur la fenêtre suivante sans perte scientifique majeure.",
+    "objets. L'écran de duplication MAST a été repassé en décembre 2026 en tenant "
+    "compte des mouvements propres réels — cônes élargis de 20 à 35 secondes d'arc "
+    "pour couvrir la trace 2015-2029 des cibles — sans observation JWST ni HST "
+    "pointée ; les programmes retenus du cycle 6 (annoncés fin mars 2027) seront "
+    "passés en revue avant dépôt.",
+    "<b>Astrométrie et éphémérides.</b> Les positions CatWISE2020 datent de l'époque "
+    "MJD 57170 (mai 2015) ; les mouvements propres de 150 à 1 202 mas/an déplacent "
+    "les cibles de 2 à 17 secondes d'arc d'ici 2029 — un enjeu pour une fente de "
+    "0,2 pouce. Les fichiers d'import APT du dossier de préparation portent les "
+    "mouvements propres à l'époque du catalogue, et APT propagera les positions ; "
+    "les centroïdes F444W (résolution ≈ 0,14 pouce) des visées NIRCam serviront de "
+    "référence absolue pour la voie B.",
+    "<b>Planification.</b> La voie B exige deux époques par cible dans des fenêtres "
+    "(ou fenêtres longues) compatibles ; toutes les configurations ouvertes de "
+    "l'année GO le permettent. Une époque manquée bascule sur la fenêtre suivante "
+    "sans perte scientifique majeure.",
 ])
 
 # ---------------------------------------------------------------- 8
@@ -475,25 +528,34 @@ para(story,
      "co-auteurs, la reconnaissance des découvreurs volontaires de Backyard Worlds "
      "sera intégrée au produit final — une dimension qui distingue ce programme et "
      "en fait un exemple direct de la valeur scientifique des relevés participatifs.")
+para(story,
+     "<i>Note de transparence.</i> Ce brouillon a été préparé avec l'assistance "
+     "d'outils d'intelligence artificielle (rédaction assistée ; calculs "
+     "reproductibles par les scripts fournis avec le rapport d'analyse source). Le "
+     "contenu scientifique, les choix d'observation et la stratégie relèvent de "
+     "l'équipe soumissionnaire, qui en assume la responsabilité ; la note est "
+     "formulée de manière compatible avec le double anonymat de l'appel.")
 
 # ---------------------------------------------------------------- 9
 chapter(story, '9. Prochaines étapes')
 bullets(story, [
-    "Traduire l'argumentaire en anglais — langue de dépôt — et l'ajuster aux règles "
-    "financières et de catégorie de l'appel Cycle 7 dès sa publication (attendu vers "
-    "juillet 2027).",
     "Exécuter l'Exposure Time Calculator pour chaque cible : rapport signal-bruit "
-    "astrométrique F444W et spectres G395H par élément de résolution, afin "
-    "d'consolider les ≈ 70 h demandées.",
-    "Passer l'écran de duplication MAST et passer en revue les programmes du cycle 6 "
-    "retenus (annoncés fin mars 2027).",
-    "Construire le squelette APT : liste de cibles, modes, motifs de dither, "
-    "contraintes à deux époques par cible et groupes de visites alignés sur les "
-    "fenêtres calculées.",
+    "astrométrique F444W (voie B) et spectres G395H par élément de résolution "
+    "(voies A et C), afin de consolider les ≈ 71 h demandées (75 h avec l'option "
+    "MIRI).",
+    "Construire le squelette APT : liste de cibles (mouvements propres et époque "
+    "renseignés dans les fichiers d'import livrés), modes, motifs de dither, "
+    "contraintes à deux époques pour la voie B et groupes de visites alignés sur "
+    "les fenêtres calculées.",
+    "Passer en revue les programmes du cycle 6 retenus (annoncés fin mars 2027) et "
+    "refaire l'écran MAST officiel juste avant le dépôt.",
+    "Suivre la publication de l'appel Cycle 7 (attendu vers juillet 2027) et "
+    "traduire ce brouillon dans le gabarit officiel ; la version anglaise est déjà "
+    "prête.",
     "Consolider d'ici 2027 les mouvements propres au sol à partir des empilements "
-    "multi-époques UNWISE/NEOWISE, pour affiner la liste avant dépôt.",
-    "Décider, pour les trois premières cibles, d'une éventuelle demande DDT 2027 — "
-    "fenêtres 2027 déjà calculées dans la feuille du plan.",
+    "multi-époques UNWISE/NEOWISE, pour renforcer la voie B avant le dépôt.",
+    "Décider, pour les trois premières cibles (voie A), d'une éventuelle demande "
+    "DDT 2027 — fenêtres 2027 déjà calculées dans la feuille du plan.",
 ])
 
 # ---------------------------------------------------------------- Références

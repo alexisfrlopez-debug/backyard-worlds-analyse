@@ -236,19 +236,22 @@ story.append(Paragraph('<b>En bref</b>', S['h1']))
 story.append(HRFlowable(width='100%', thickness=1.2, color=ACCENT,
                         spaceBefore=0, spaceAfter=12))
 kpi_row(story, [
-    ('35', 'requêtes cône MAST exécutées'),
+    ('36', 'requêtes cône MAST exécutées (PM-conscientes)'),
     ('0', 'doublon JWST sur les candidates'),
-    ('28 + 7', 'cibles au format d\u2019import APT'),
-    ('≈ 70 h', 'budget Cycle 7 confirmé robuste'),
+    ('28 + 7', 'cibles au format d\u2019import APT (PM renseignés)'),
+    ('≈ 71 h', 'budget Cycle 7 deux voies (≤ 75 h avec option MIRI)'),
 ])
 para(story,
      "La proposition GO Cycle 7 (28 candidates naines Y, NIRCam F444W puis "
      "NIRSpec G395H) listait quatre étapes de préparation : traduction "
      "anglaise, écran de duplication MAST, calculs ETC et squelette APT. "
-     "Trois sont désormais exécutées — la traduction fait l'objet d'un "
-     "document séparé — et ce dossier en consigne les résultats : l'écran "
-     "MAST a été passé <i>pour de vrai</i> via l'API publique de l'archive "
-     "(désormais joignable, contrairement aux sessions précédentes), le "
+     "Trois sont exécutées — la traduction fait l'objet d'un document "
+     "séparé — et ce dossier en consigne les résultats : l'écran MAST a "
+     "été passé <i>pour de vrai</i> via l'API publique de l'archive, puis "
+     "<b>repassé en tenant compte des mouvements propres réels des cibles</b> "
+     "(tour 6 : les positions CatWISE2020 datent de mai 2015 et les 28 Y ont "
+     "des mouvements propres mesurés de 150 à 1 202 mas/an, d'où des cônes "
+     "élargis à 20-35 secondes d'arc), le "
      "dossier ETC couvre les 28 cibles avec un modèle photonique calibré "
      "sur la sensibilité officielle publiée, et les cibles sont prêtes à "
      "importer dans APT. Restent à exécuter à la publication de l'appel "
@@ -258,10 +261,14 @@ para(story,
 # ---------------------------------------------------------------- 1
 chapter(story, '1. Écran de duplication MAST — exécuté')
 para(story,
-     "<b>Méthode.</b> Requêtes de cône sur le service CAOM de l'archive "
-     "(Mast.Caom.Cone, API v0) : 18 secondes d'arc autour des positions "
-     "CatWISE2020 pour les 27 candidates Y criblées (leurs mouvements propres "
-     "sont non mesurés ou négligeables), et 94 secondes d'arc autour des "
+     "<b>Méthode (tour 6, PM-consciente).</b> Requêtes de cône sur le "
+     "service CAOM de l'archive (Mast.Caom.Cone, API v0) : pour les 28 "
+     "candidates Y, cônes de <b>20 à 35 secondes d'arc</b> autour des "
+     "positions CatWISE2020 — toutes ont un mouvement propre mesuré dans la "
+     "Table 1 (150 à 1 202 mas/an) et les positions datent de l'époque "
+     "MJD 57170 (28 mai 2015) : le rayon couvre la dérive complète de chaque "
+     "cible jusqu'à la fin du cycle 7 (2029, jusqu'à 17 secondes) plus la marge "
+     "d'appariement de 18 secondes ; et 94 secondes d'arc autour des "
      "positions <i>prédites à l'époque 2026,5</i> pour les 7 candidates "
      "« métallicité » de la file sol — leurs mouvements propres Gaia "
      "atteignent 264 mas/an (0,26\"/an), et le cône centré sur la position "
@@ -279,20 +286,22 @@ bullets(story, [
     "<b>Leçon de méthode.</b> Les cibles <i>mobiles</i> (éphémérides) sont "
     "hors de portée du cône : les 292 observations JWST de TRAPPIST-1 sont "
     "enregistrées à ~114° de sa position réelle. Sans conséquence ici — "
-    "les 35 candidates du programme sont toutes des cibles fixes — mais "
+    "les 35 cibles du programme sont toutes des cibles fixes — mais "
     "l'écran du portail MAST (qui gère aussi les mobiles) reste l'outil "
     "officiel de la phase II.",
     f"<b>Résultat.</b> <b>Zéro observation JWST</b> sur les "
     f"{n_y_ecran + n_met_ecran} candidates criblées ({n_y_ecran} Y + "
     f"{n_met_ecran} métallicité). HST a fortuitement observé des champs à "
-    f"moins de 18\" de {len(hst_cibles)} candidates Y ({', '.join(hst_cibles)}"
+    f"moins de 18 secondes de {len(hst_cibles)} candidates Y ({', '.join(hst_cibles)}"
     ") — visées non liées à nos sources, invisibles en optique. Aucun "
     "produit Spitzer pointé.",
-    "<b>Un champ en attente.</b> J065229.89−595729.9 (rang 12 du classement) "
-    "est dans le plan galactique : la requête serveur dépasse 250 s à tous "
-    "les rayons essayés (jusqu'à 3,6\"). À passer dans le portail MAST en "
-    "phase II — procédure : recherche par position, rayon 18\", filtre "
-    "« JWST », vérifier la colonne « Instrument ».",
+    "<b>Deux champs Y en attente, plus un côté file sol.</b> "
+    "J065229.89−595729.9 (rang 12, plan galactique) et "
+    "J181011.19+654319.0 (proche du pôle écliptique) dépassent le délai "
+    "serveur à tous les rayons essayés ; J182341.71+631525.0 (métallicité) "
+    "idem. À passer dans le portail MAST en phase II — procédure : recherche "
+    "par position, rayon 20-35\", filtre « JWST », vérifier la colonne "
+    "« Instrument ».",
 ])
 LECTURES = {
     'HLSP': 'produits hérités de haut niveau (relevés)',
@@ -313,7 +322,7 @@ for mission, count in mast['obs_collection'].value_counts().items():
                  LECTURES.get(str(mission), 'sans incidence')])
 data_table(story, ['Mission (CAOM)', 'Appariements', 'Lecture'],
            rows, [0.28, 0.18, 0.54],
-           caption=f"Les {len(mast)} appariements des 35 requêtes, par "
+           caption=f"Les {len(mast)} appariements des 36 requêtes, par "
                    "mission. Les visées pointées JWST et HST sont les seules "
                    "pertinentes pour un écran de duplication.",
            aligns=['l', 'c', 'l'])
@@ -360,7 +369,7 @@ para(story,
      f"{med_t300:.0f} s médian de pose pure ({max_t300:.0f} s au pire). "
      f"Conclusion inchangée : le coût d'une visite d'imagerie est dominé "
      f"par l'acquisition d'étoile guide et le pointage — ≈ 0,6 h par "
-     f"époque, ≈ 34 h pour 56 époques.")
+     f"époque — soit ≈ 8,4 h pour les 14 époques de la voie B (7 candidates à mouvement faible).")
 para(story,
      f"<b>Spectroscopie.</b> À 4,0 µm par élément de résolution "
      f"(R ≈ 2 700), le modèle (rendement total 0,22 : PCE mesurée ~0,4 "
@@ -396,8 +405,9 @@ para(story,
      "positions en degrés décimaux acceptées, lignes « # » en commentaires, "
      "texte entre guillemets doubles.")
 rows = [
-    ['cibles_apt_import.csv', '28', 'Aucun (W2 seule : non fiable)',
-     'Aucun', 'Import APT phase II du programme Cycle 7'],
+    ['cibles_apt_import.csv', '28', 'PM Table 1 (mas/an)',
+     'Aucune ; époque CatWISE 2015,396',
+     'Import APT phase II du programme Cycle 7'],
     ['byw_metallicite_7_apt.csv', '7', 'PM Gaia (mas/an)',
      'Gaia DR3 (mas), époque 2016,0', 'File sol — aussi Gemini OT / ESO P2'],
 ]
@@ -408,15 +418,21 @@ data_table(story, ['Fichier', 'Cibles', 'Mouvement propre', 'Parallaxe', 'Usage'
                    "2026,5-2028,5 sont dans byw_metallicite_7_candidates.csv.",
            aligns=['l', 'c', 'l', 'l', 'l'])
 para(story,
-     "<b>Squelette recommandé pour la phase II.</b> Composante A : 28 cibles "
-     "× 2 époques NIRCam F444W (visites indépendantes), dither court à 4 "
-     "pas sous-pixel, pose pure ~1 min, espacement contraint à ≥ 90 jours "
-     "en posant chaque époque dans une fenêtre de visibilité différente "
-     "(les fenêtres GO Cycle 7 de chaque cible, déjà calculées, sont dans "
-     "<i>byw_y_jwst_cycle7_plan.csv</i>). Composante B : une visite NIRSpec "
-     "par candidate confirmée (≤ 14), même détecteur/pente, acquisition "
-     "WATA sur la source, contrainte après-composante-A. Les visites se "
-     "groupent par fenêtre de visibilité pour lisser la charge annuelle.")
+     "<b>Squelette recommandé pour la phase II (deux voies).</b> Voie B : "
+     "7 candidates à mouvement faible × 2 époques NIRCam F444W (visites "
+     "indépendantes), dither court à 4 pas sous-pixel, pose pure ~1 min, "
+     "espacement contraint à ≥ 90 jours en posant chaque époque dans une "
+     "fenêtre de visibilité différente (les fenêtres GO Cycle 7 de chaque "
+     "cible, déjà calculées, sont dans "
+     "<i>byw_y_jwst_cycle7_plan.csv</i>). Voie A : une visite NIRSpec par "
+     "candidate à mouvement confirmé (21), plus les candidates de la voie B "
+     "que l'imagerie confirme (≤ 4) — même détecteur/pente, acquisition "
+     "WATA sur la source (détectable à F444W ≈ AB 18,6-19,9). Option MIRI "
+     "F770W pour les 3 candidates les plus rouges (W1−W2 > 3,5). Les "
+     "mouvements propres sont renseignés dans les fichiers d'import, à "
+     "l'époque du catalogue : APT propage les positions à la date "
+     "d'observation. Les visites se groupent par fenêtre de visibilité "
+     "pour lisser la charge annuelle.")
 
 # ---------------------------------------------------------------- 4
 chapter(story, '4. Calendrier et checklist de dépôt')
@@ -436,7 +452,7 @@ data_table(story, ['Étape', 'Date attendue (analogie cycle 6)', 'Note'],
            aligns=['l', 'l', 'l'])
 bullets(story, [
     "<b>Fait (déc. 2026)</b> : traduction anglaise (brouillon de dépôt) ; "
-    "écran MAST (35 requêtes, 0 doublon, 1 champ en attente) ; dossier ETC "
+    "écran MAST (36 requêtes PM-conscientes, 0 doublon, 3 champs en attente) ; dossier ETC "
     "complet avec estimations calibrées ; fichiers d'import APT (28 + 7).",
     "<b>À l'ouverture de l'appel (~juil. 2027)</b> : recenser les règles "
     "financières et de catégories, saisir l'ETC officiel (compte STScI), "
@@ -445,8 +461,9 @@ bullets(story, [
     "anonymat.",
     "<b>Avant le dépôt</b> : revue des programmes Cycle 6 retenus (annoncés "
     "fin mars 2027) ; consolidation des mouvements propres par empilement "
-    "UNWISE/NEOWISE ; écran MAST refait sur le portail (dont J065229) ; "
-    "décision DDT pour les trois premières cibles.",
+    "UNWISE/NEOWISE ; écran MAST refait sur le portail (dont J065229 et "
+    "J181011) ; "
+    "décision DDT pour les trois premières cibles (voie A).",
 ])
 
 # ---------------------------------------------------------------- 5
@@ -457,8 +474,11 @@ rows = [
     ['plan_suivi_sol_metallicite_gnirs.pdf', 'programme sol des 7 candidates « métallicité »'],
     ['cibles_apt_import.csv', '28 cibles Y au format Target Importer APT'],
     ['byw_metallicite_7_apt.csv', '7 candidates métallicité avec PM/parallaxes Gaia (APT, Gemini OT, ESO P2)'],
-    ['byw_y_jwst_etc_apt.csv', 'paramètres ETC et estimations des 28 cibles'],
-    ['byw_mast_ecran.csv', '1107 appariements bruts de l\u2019écran MAST (35 requêtes + validation)'],
+    ['byw_y_jwst_etc_apt.csv', 'paramètres ETC et estimations des 28 '
+                              'cibles, avec voie (A/B) et mouvements propres'],
+    ['byw_mast_ecran.csv', f'{len(mast)} appariements bruts de ' 
+                            f'l\u2019écran MAST v2 PM-conscient (36 requêtes, '
+                            'dont validation)'],
     ['byw_metallicite_7_candidates.csv', 'file métallicité enrichie : éphémérides 2026,5-2028,5'],
 ]
 data_table(story, ['Fichier', 'Contenu'], rows, [0.34, 0.66],

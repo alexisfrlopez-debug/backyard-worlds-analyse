@@ -120,6 +120,60 @@ if yrows:
     else:
         print(f"[W2-only] {len(yrows)} lignes (W1/W2 absents)")
 
+# --- 7bis. Tour 6 : jointure 28 W2-only x Table 1 (21 confirmees / 7 faibles) --
+main_by_name = {r.get("nom"): r for r in rows}
+n_conf = n_faible = 0
+pm_w2 = []
+discordances = []
+for r in yrows:
+    m = main_by_name.get(r.get("nom_catwise"))
+    assert m is not None, f"W2-only absente de Table 1 : {r.get('nom_catwise')}"
+    sig = fl(m.get("pm_signif_sigma"))
+    note = (m.get("note") or "").strip()
+    faible = (r.get("faible_mouvement") or "").strip().lower()
+    mu = fl(m.get("pm_total_mas_an"))
+    assert mu is not None, f"PM absent pour {r.get('nom_catwise')}"
+    pm_w2.append(mu)
+    if note == "2":
+        n_faible += 1
+        if sig >= 3:
+            discordances.append((r.get("nom_catwise"), "note=2 mais >= 3 sigma", sig))
+        if faible != "oui":
+            discordances.append((r.get("nom_catwise"), "note=2 mais faible_mouvement != oui", None))
+    else:
+        n_conf += 1
+        if sig is None or sig < 3:
+            discordances.append((r.get("nom_catwise"), "confirmee mais < 3 sigma", sig))
+        if faible != "non":
+            discordances.append((r.get("nom_catwise"), "confirmee mais faible_mouvement != non", None))
+print(f"\n[tour 6] 28 W2-only x Table 1 : {n_conf} confirmees (note != 2), "
+      f"{n_faible} faibles (note = 2) ; PM {min(pm_w2):.0f}-{max(pm_w2):.0f} mas/an")
+assert (n_conf, n_faible) == (21, 7), f"attendu 21/7, obtenu {n_conf}/{n_faible}"
+assert not discordances, discordances
+rec = main_by_name.get("J205435.40+582143.6")
+assert abs(fl(rec["pm_total_mas_an"]) - 1201.61) < 0.05 and fl(rec["pm_signif_sigma"]) >= 12.5
+print("[tour 6] OK : 21/21 confirmees >= 3 sigma, 7/7 faibles < 3 sigma, "
+      "drapeaux coherents ; J205435.40+582143.6 = 1201,6 mas/an a 12,6 sigma")
+
+# --- 7ter. Tour 6 : Monte-Carlo ------------------------------------------------
+import json as _json
+MCS = "/home/z/my-project/data/mc_summary.json"
+MC_CSV = "/home/z/my-project/download/donnees/byw_vtan_montecarlo.csv"
+mc = _json.load(open(MCS, encoding="utf-8"))
+mcrows, _ = read_rows(MC_CSV)
+assert len(mcrows) == 3006, f"MC : {len(mcrows)} lignes, attendu 3006"
+cl = mc["classement"]
+sn = mc["sous_naines"]
+assert 0.93 <= cl["spearman_median"] <= 0.95, cl["spearman_median"]
+assert cl["top50_conserve"] == 48, cl["top50_conserve"]
+assert sn["P_sup200_ge_050"] == 18 == sn["n"], sn
+assert sn["P_sup200_ge_090"] == 4, sn
+print(f"[tour 6] Monte-Carlo : Spearman median {cl['spearman_median']:.3f} ; "
+      f"top 50 conserve {cl['top50_conserve']}/50 ; sous-naines P>=0,5 : "
+      f"{sn['P_sup200_ge_050']}/18 (dont {sn['P_sup200_ge_090']} >= 0,90) ; "
+      f"delta rang median {cl['drang_median']:.0f}")
+
+
 # --- 8. Section 10.5 : croisement des 22 parallaxes avec le classement -------
 PLX = "/home/z/my-project/download/donnees/byw_gaia_dr3_parallaxes.csv"
 CROISE = "/home/z/my-project/download/donnees/byw_parallaxes_classement_spt.csv"
@@ -223,10 +277,13 @@ hst_y = len({r["cible"] for r in mast
 print(f"[5e] MAST : {len(mast)} appariements ; JWST {len(jwst)} dont "
       f"programme {len(jw_prog)} ; criblées Y {y_ecr}/28, métallicité "
       f"{m_ecr}/7 ; HST fortuits sur {hst_y} champs")
-assert len(mast) == 1107 and len(jwst) == 20 and len(jw_prog) == 0
+# tour 6 : écran v2 PM-conscient (36 requêtes, 3 champs en attente serveur)
+assert len(mast) == 952 and len(jwst) == 20 and len(jw_prog) == 0
 assert jwst and all(r["groupe"] == "validation" for r in jwst)
-assert (y_ecr, m_ecr, hst_y) == (27, 7, 5)
-print("[5e] écran MAST : 0 doublon JWST sur les 34 candidates criblées — OK")
+assert (y_ecr, m_ecr, hst_y) == (26, 6, 5)
+print("[5e/tour 6] écran MAST v2 : 0 doublon JWST sur les 32 candidates "
+      "criblées (26 Y + 6 métallicité) ; champs en attente : J065229.89, "
+      "J181011.19, J182341.71 — OK")
 
 ETC = "/home/z/my-project/download/donnees/byw_y_jwst_etc_apt.csv"
 etc, _ = read_rows(ETC)

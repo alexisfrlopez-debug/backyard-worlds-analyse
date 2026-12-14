@@ -9,8 +9,11 @@ Pour chaque candidate Y (table W2-only du catalogue Schneider et al. 2026) :
     NB : get_sun/get_body d'astropy 8.0.3 sont défaillants dans cet environnement
     (Soleil quasi figé) -> éphéméride solaire analytique USNO (Almanac for
     Computers, 1990), précision ~0,01° sur la longitude apparente.
-  - score de priorité : mouvement propre mesuré (0,35) + couleur W1−W2
-    (limites basses, 0,35) + brillance W2 (0,30).
+  - score de priorité (corrigé tour 6) : mouvement CONFIRMÉ ≥ 3σ (0,35) +
+    couleur W1−W2 (limites basses, 0,35) + brillance W2 (0,30). Correction :
+    les 28 W2-only ont TOUTES un PM mesuré dans la Table 1 (150-1202 mas/an) —
+    21 confirmées (≥ 3σ), 7 de faible significativité (< 3σ) ; l'ancienne
+    version inversait le drapeau « faible_mouvement ».
 
 Sorties :
   download/donnees/byw_y_jwst_2027.csv
@@ -31,6 +34,7 @@ from matplotlib.patches import Patch
 
 ROOT = "/home/z/my-project"
 YCSV = f"{ROOT}/download/donnees/byw_w2_only_candidates_Y_2026.csv"
+MAIN = f"{ROOT}/download/donnees/byw_candidates_LT_2026.csv"
 OUTCSV = f"{ROOT}/download/donnees/byw_y_jwst_2027.csv"
 OUTPNG = f"{ROOT}/download/graphiques/11_y_jwst_2027.png"
 
@@ -125,12 +129,15 @@ ydf["fenetres_jwst_2027"] = ydf["fenetres"].map(
     lambda w: " ; ".join(f"{dstr(a)} → {dstr(b)} ({b - a + 1} j)" for a, b in w) or "aucune (>= 7 j)")
 ydf["jours_observables_2027"] = ydf["fenetres"].map(lambda w: sum(b - a + 1 for a, b in w))
 
-# ── Score de priorité ───────────────────────────────────────────────────────
+# ── Jointure Table 1 (PM réels) + score corrigé ──────────────────────────────
+ydf = ydf.merge(pd.read_csv(MAIN, encoding="utf-8-sig")[
+    ["nom", "pm_total_mas_an", "pm_signif_sigma", "mouvement_confirme"]],
+    left_on="nom_catwise", right_on="nom", how="left").drop(columns="nom")
+ydf["mouvement_confirme"] = ydf["mouvement_confirme"].astype(bool)
 ydf["couleur_lim"] = pd.to_numeric(
     ydf["couleur_W1_W2_limite_mag"].astype(str).str.strip().str.lstrip(">"),
     errors="coerce")
-ydf["mvt_mesure"] = ydf["faible_mouvement"].astype(str).str.strip().str.lower().eq("oui")
-ydf["score_priorite"] = (0.35 * ydf["mvt_mesure"].astype(float)
+ydf["score_priorite"] = (0.35 * ydf["mouvement_confirme"].astype(float)
                          + 0.35 * ydf["couleur_lim"].rank(pct=True)
                          + 0.30 * (1 - ydf["W2_mag"].rank(pct=True)))
 ydf = ydf.sort_values("score_priorite", ascending=False).reset_index(drop=True)
@@ -138,35 +145,39 @@ ydf.insert(0, "rang", np.arange(1, len(ydf) + 1))
 
 
 def conseil(r):
-    if r["mvt_mesure"] and r["rang"] <= 8:
-        return ("Priorité JWST/MIRI : imagerie F770W/F1050W puis NIRSpec "
-                "pour confirmer le type Y")
-    if r["mvt_mesure"]:
-        return "Imagerie MIRI multi-époques (couleur + mouvement propre)"
-    return ("Mouvement propre non mesuré : imagerie multi-époques d'abord "
-            "pour écarter les contaminants lointains")
+    if r["mouvement_confirme"] and r["rang"] <= 8:
+        return (f"Voie A (PM confirmé ≥ 3σ : {r['pm_signif_sigma']:.1f}σ) : "
+                "NIRSpec G395H/F290LP direct ; MIRI F770W pour les plus rouges")
+    if r["mouvement_confirme"]:
+        return (f"Voie A (PM confirmé ≥ 3σ : {r['pm_signif_sigma']:.1f}σ) : "
+                "spectroscopie NIRSpec G395H directe")
+    return (f"Voie B (PM faible {r['pm_signif_sigma']:.1f}σ < 3σ) : imagerie "
+            "multi-époques d'abord pour écarter les contaminants lointains")
 
 
 ydf["conseil_suivi"] = [conseil(r) for _, r in ydf.iterrows()]
 
 cols = ["rang", "nom_catwise", "ra_deg", "dec_deg", "lat_ecl_deg", "W2_mag",
-        "couleur_W1_W2_limite_mag", "faible_mouvement", "fenetres_jwst_2027",
+        "couleur_W1_W2_limite_mag", "faible_mouvement", "pm_total_mas_an",
+        "pm_signif_sigma", "mouvement_confirme", "fenetres_jwst_2027",
         "jours_observables_2027", "score_priorite", "conseil_suivi"]
 ydf[cols].to_csv(OUTCSV, index=False, encoding="utf-8-sig", float_format="%.4f")
 print(f"CSV : {OUTCSV} ({len(ydf)} lignes)")
-print(f"Mouvement propre mesuré : {int(ydf['mvt_mesure'].sum())}/28")
+print(f"Mouvement confirmé (>= 3 sigma) : {int(ydf['mouvement_confirme'].sum())}/28 ; "
+      f"faible : {int((~ydf['mouvement_confirme']).sum())}/28")
 print("Top 8 :")
 for _, r in ydf.head(8).iterrows():
     print(f"  #{int(r.rang):2d} {r.nom_catwise:<22} W2={r.W2_mag:5.2f}"
-          f"  W1-W2>{r.couleur_lim:.2f}  mvt={'oui' if r.mvt_mesure else 'non'}"
-          f"  lat_ecl={r.lat_ecl_deg:+6.1f}  {r.jours_observables_2027:3d} j  score={r.score_priorite:.3f}")
+          f"  W1-W2>{r.couleur_lim:.2f}  mu={r.pm_total_mas_an:6.1f} mas/an"
+          f" ({r.pm_signif_sigma:5.2f} sigma)  {r.jours_observables_2027:3d} j"
+          f"  score={r.score_priorite:.3f}")
 no_win = ydf[ydf["jours_observables_2027"] == 0]
 print(f"Sans fenêtre >= 7 jours : {len(no_win)}")
 
 # ── Figure 11 — diagramme de Gantt ───────────────────────────────────────────
 fig, ax = plt.subplots(figsize=(12.8, 8.6), constrained_layout=True)
 for i, r in enumerate(ydf.itertuples()):
-    color = C_ORANGE if r.mvt_mesure else G300
+    color = C_ORANGE if r.mouvement_confirme else G300
     for a, b in r.fenetres:
         ax.barh(i, b - a + 1, left=a, height=0.62, color=color,
                 edgecolor="white", linewidth=0.4, zorder=3)
@@ -183,8 +194,8 @@ ax.xaxis.grid(True, alpha=0.10, color=G400)
 ax.set_axisbelow(True)
 ax.set_xlabel("2027 — fenêtres d'observabilité (élongation solaire 85°–135°, fenêtres ≥ 7 jours)")
 ax.set_title("Candidates Y détectées W2-only — suivi JWST/MIRI 2027", loc="left")
-ax.legend(handles=[Patch(color=C_ORANGE, label="Mouvement propre mesuré"),
-                   Patch(color=G300, label="Mouvement non mesuré")],
+ax.legend(handles=[Patch(color=C_ORANGE, label="Mouvement confirmé ≥ 3σ (21/28)"),
+                   Patch(color=G300, label="Mouvement faible < 3σ (7/28)")],
           loc="lower right", bbox_to_anchor=(1, 1.005), fontsize=8.5)
 fig.savefig(OUTPNG, dpi=200, facecolor="white")
 plt.close(fig)

@@ -4,6 +4,7 @@ Corps ReportLab (Template 07 Crystal Blue) + couverture HTML fusionnee ensuite.
 Sortie intermediaire : data/rapport_body.pdf
 """
 import hashlib
+import json
 import os
 import sys
 
@@ -113,6 +114,9 @@ S['toctitle'] = ParagraphStyle('TOCTitle', fontName='FreeSerif', fontSize=19,
 S['ref'] = ParagraphStyle('Ref', fontName='FreeSerif', fontSize=9.5, leading=12,
                          firstLineIndent=-18, leftIndent=18,
                          textColor=TEXT_PRIMARY, spaceAfter=2, alignment=TA_LEFT)
+S['disc'] = ParagraphStyle('Disc', fontName='FreeSerif', fontSize=9,
+                           leading=13.5, alignment=TA_JUSTIFY,
+                           textColor=TEXT_PRIMARY, spaceAfter=0)
 
 
 # ---------------------------------------------------------------- gabarit
@@ -314,6 +318,35 @@ toc = TableOfContents()
 toc.levelStyles = [S['toc0'], S['toc1']]
 toc.dotsMinLevel = 0
 story.append(toc)
+story.append(Spacer(1, 22))
+
+# ---- Encadré de divulgation (tournée 6)
+DISC_LINES = [
+    "<b>Divulgation — production et origine de ce rapport.</b> Ce rapport et ses "
+    "livrables (scripts Python, tables CSV, figures, documents PDF) ont été "
+    "produits le 14 décembre 2026 avec l'assistance d'un agent d'intelligence "
+    "artificielle (Z.ai, modèle GLM), à la demande et sous la direction du "
+    "responsable du projet, à partir des données publiques de Schneider et al. "
+    "2026 et des sources en ligne citées en références. L'intégralité de la "
+    "chaîne de traitement est reproductible (scripts et données diffusés avec "
+    "le rapport). Le présent tour de révision (n° 6) corrige, à la suite d'une "
+    "évaluation externe, une erreur d'interprétation des mouvements propres des "
+    "28 candidates W2-only (§ 10.3) et ajoute une propagation Monte-Carlo des "
+    "incertitudes (§ 10.6). "
+    "<b>Auteur responsable : 【à compléter】.</b>",
+]
+disc_inner = Table(
+    [[Paragraph(l, S['disc'])] for l in DISC_LINES],
+    colWidths=[AVAIL_W - 26])
+disc_inner.setStyle(TableStyle([
+    ('BACKGROUND', (0, 0), (-1, -1), CARD_BG),
+    ('BOX', (0, 0), (-1, -1), 1, ACCENT),
+    ('LEFTPADDING', (0, 0), (-1, -1), 10),
+    ('RIGHTPADDING', (0, 0), (-1, -1), 10),
+    ('TOPPADDING', (0, 0), (-1, -1), 8),
+    ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
+]))
+story.append(disc_inner)
 story.append(PageBreak())
 
 # ================================================================ 1. Resume
@@ -442,8 +475,8 @@ para(story,
      "annexe A) et <b>byw_w2_only_candidates_Y_2026.csv</b> (28 candidates naines Y "
      "potentielles). Les produits de la session d'approfondissement (chapitre 10) les "
      "complètent : classement des priorités spectroscopiques, compagnons et sous-naines "
-     "candidates, plan JWST des candidates Y et recoupement Gaia DR3. Douze figures "
-     "accompagnent le rapport dans le dossier <i>graphiques</i>.")
+     "candidates, plan JWST des candidates Y, recoupement Gaia DR3 et Monte-Carlo. "
+     "Quatorze figures accompagnent le rapport dans le dossier <i>graphiques</i>.")
 
 # ================================================================ 4. Panorama
 chapter(story, '4. Panorama de l\u2019échantillon')
@@ -595,9 +628,11 @@ para(story,
      "Enfin, 28 sources ne sont détectées que dans la bande W2, avec des limites de couleur "
      "W1−W2 comprises entre > 2,47 et > 3,63 : leur couleur est compatible avec des "
      "naines Y — les objets les plus froids connus, dont l'atmosphère est dominée par le "
-     "méthane et la vapeur d'eau. Sept d'entre elles manquent de mouvement significatif. "
-     "L'une d'elles, CWISE J205435.40+582143.6, cumule les deux profils : elle figure aussi "
-     "parmi les cinq objets les plus rapides. Le blog du projet recensait par ailleurs de "
+     "méthane et la vapeur d'eau. Toutes figurent dans la Table 1 avec un mouvement propre "
+     "mesuré, de 150 à 1 202 mas/an : 21 atteignent la confirmation (≥ 3σ) et sept restent "
+     "de faible significativité. L'une d'elles, CWISE J205435.40+582143.6, cumule les "
+     "deux profils : deuxième objet le plus rapide du catalogue (1 202 mas/an), elle porte "
+     "un mouvement confirmé à 12,6σ. Le blog du projet recensait par ailleurs de "
      "l'ordre d'une centaine de candidates Y et trois confirmations spectroscopiques avant "
      "cette publication ; la plupart des meilleures candidates Y de Backyard Worlds ont été "
      "publiées séparément.")
@@ -616,7 +651,8 @@ para(story,
      "pour les objets anormaux — distances surestimées pour les jeunes trop rouges, "
      "sous-estimées pour les sous-naines bleues. Les vitesses tangentielles dérivées au "
      "chapitre 5, notamment la valeur extrême de ≈ 910 km/s, dépendent linéairement de ces "
-     "distances et doivent être lues comme des estimations, pas des mesures.")
+     "distances et doivent être lues comme des estimations, pas des mesures — leur "
+     "propagation explicite par Monte-Carlo fait l'objet du § 10.6.")
 para(story,
      "Enfin, l'échantillon est <b>sélectionné de façon hétérogène</b> : flipbooks inspectés "
      "à la main, requêtes indépendantes de certains bénévoles, pré-sélection par "
@@ -637,7 +673,11 @@ para(story,
      "photométriques du catalogue à l'épreuve de parallaxes mesurées, et un dernier "
      "croisement : ces 22 parallaxes injectées dans le classement spectroscopique, "
      "qui en éprouve la hiérarchie et exhume une population de candidates "
-     "sous-naines cinématiquement chaudes.")
+     "sous-naines cinématiquement chaudes. Deux ajouts ferment la session : une "
+     "propagation Monte-Carlo des incertitudes de distance et de mouvement propre — "
+     "vitesses tangentielles, file des sous-naines et stabilité du classement (§ 10.6) — "
+     "et un point vérifié en ligne sur les grands relevés qui prendront le relais du "
+     "suivi (Rubin/LSST, Euclid, SPHEREx — § 10.7).")
 
 sous_titre(story, '10.1 Priorisation spectroscopique')
 para(story,
@@ -718,52 +758,81 @@ para(story,
 y_rows = []
 for _, r in jw.head(6).iterrows():
     premiere = str(r['fenetres_go_cycle7']).split(' ; ')[0]
+    premiere = premiere.split(' (')[0]
     y_rows.append([
         str(int(r['rang'])),
         'CWISE ' + str(r['nom_catwise']),
         f"{r['W2_mag']:.2f}",
-        'oui' if str(r['faible_mouvement']).strip().lower() == 'oui' else 'non',
+        f"{r['pm_total_mas_an']:.0f}",
+        f"{r['pm_signif_sigma']:.1f}",
+        'oui' if bool(r['mouvement_confirme']) else 'non',
         f"{int(r['jours_ddt_2027'])} j",
         premiere,
         f"{int(r['jours_go_cycle7'])} j",
     ])
 data_table(story,
-           ['N°', 'Désignation CatWISE', 'W2', 'Mvt mesuré', 'Fenêtres DDT 2027',
-            'Première fenêtre GO Cycle 7', 'Total Cycle 7'],
-           y_rows, [0.05, 0.25, 0.07, 0.10, 0.11, 0.32, 0.10],
+           ['N°', 'Désignation CatWISE', 'W2', 'µ (mas/an)', 'σ PM', 'Mvt ≥ 3σ',
+            'DDT 2027', 'Première fenêtre GO Cycle 7', 'Total C7'],
+           y_rows, [0.05, 0.24, 0.07, 0.09, 0.06, 0.08, 0.09, 0.25, 0.07],
            caption="Six premières candidates Y du classement et leurs fenêtres "
                    "d'observabilité dans les deux voies d'accès (élongation solaire "
-                   "85°–135°, fenêtres d'au moins 7 jours).",
-           aligns=['c', 'l', 'c', 'c', 'c', 'c', 'c'])
+                   "85°–135°, fenêtres d'au moins 7 jours). Mouvements propres et "
+                   "significativités (formule quadratique par composante) tirés de la "
+                   "Table 1 de Schneider et al. 2026 ; les six premières sont toutes "
+                   "sur la voie A.",
+           aligns=['c', 'l', 'c', 'c', 'c', 'c', 'c', 'c', 'c'])
 para(story,
-     "La stratégie recommandée tient en deux temps, parce qu'une seule candidate sur "
-     "quatre dispose d'une mesure de mouvement propre (7 sur 28, toutes de faible "
-     "significativité) — 21 n'en ont aucune, et des quasars ou des galaxies rouges "
-     "peuvent imiter une source W2-only. Premier temps, l'imagerie : deux époques "
-     "NIRCam en bande F444W mesurent d'un coup mouvement propre et parallaxe, écartent "
-     "les contaminants et positionnent chaque cible pour la suite. Second temps, la "
-     "spectroscopie NIRSpec (G395H/F290LP) des candidates confirmées — le réglage déjà "
-     "éprouvé sur les naines Y connues par les programmes du cycle 1 GO-2124 (12 naines "
-     "T tardives et Y) et 2302 (PI Cushing). Pour les trois premières cibles du "
-     "classement, toutes trois porteuses d'un indice de mouvement, une demande DDT "
-     "2027 d'une dizaine d'heures peut devancer le cycle 7 ; le reste relève du dépôt "
-     "GO de l'automne 2027. Les 28 candidates étant inédites (§ 10.1), le risque de "
-     "duplication avec les programmes existants est faible — l'écran officiel MAST "
-     "reste néanmoins à exécuter lors de la préparation, et d'ici là les mouvements "
-     "propres pourront être consolidés depuis le sol avec les empilements "
-     "multi-époques UNWISE/NEOWISE.")
+     "La lecture de la Table 1 corrige une interprétation erronée des versions "
+     "précédentes de ce rapport — l'erreur repérée par l'évaluation externe qui a "
+     "motivé ce tour de révision. Les 28 candidates W2-only ne sont pas dépourvues de "
+     "mouvement propre : toutes 28 en ont une mesure dans la Table 1, entre 150 et "
+     "1 202 mas/an, et 21 d'entre elles — à 3σ ou plus — comptent parmi les 3 006 "
+     "candidates à mouvement confirmé (CWISE J205435.40+582143.6 : 1 202 mas/an à "
+     "12,6σ, deuxième objet le plus rapide du catalogue). Sept seulement restent de "
+     "faible significativité (< 3σ ; note « a » de la table W2-only). Cette inversion "
+     "renverse la stratégie : un mouvement propre significatif exclut de fait les "
+     "quasars et les galaxies rouges — une source extragalactique est immobile — donc "
+     "le préalable d'imagerie ne s'impose pas pour elles. D'où un plan à deux voies. "
+     "<b>Voie A</b> — les 21 candidates confirmées vont directement à la spectroscopie "
+     "NIRSpec G395H/F290LP (fente fixe S1600A1, R ≈ 2 700, 2,87–5,14 µm), le réglage "
+     "éprouvé sur les naines Y par les programmes du cycle 1 GO-2124 (12 naines T "
+     "tardives et Y) et 2302 (PI Cushing) ; chaque visite de ≈ 2,5 h vise un rapport "
+     "signal-bruit d'environ 100 par élément de résolution (2 h sur source d'après le "
+     "modèle photonique calibré du dossier de préparation). <b>Voie B</b> — les 7 "
+     "candidates de faible significativité conservent le chemin en deux temps : deux "
+     "époques NIRCam F444W espacées d'au moins 90 jours mesurent mouvement propre et "
+     "parallaxe et écartent tout contaminant, avant toute spectroscopie. Les trois "
+     "premières cibles du classement, toutes trois à mouvement confirmé, peuvent "
+     "justifier une demande DDT 2027 (≤ 15 h) qui devancerait le cycle 7. Les 28 "
+     "candidates restant inédites (§ 10.1), le risque de duplication est faible ; "
+     "l'écran MAST a été repassé en tenant compte des mouvements propres réels — "
+     "les positions CatWISE2020 datent de l'époque MJD 57170 (mai 2015) et les cibles "
+     "se déplacent de 2 à 17 secondes d'arc d'ici 2029, d'où des cônes "
+     "d'interrogation élargis — "
+     "confirmant l'absence d'observation JWST pointée sur les candidates criblées "
+     "(quelques visées HST fortuites, sans rapport avec nos sources ; détails "
+     "dans le dossier de préparation).")
 figure(story, '11_y_jwst_cycles.png',
        "Fenêtres d'observabilité des 28 candidates Y dans les deux voies d'accès : à "
        "gauche, les fenêtres 2027 réservées au temps discrétionnaire du directeur "
        "(quand une urgence le justifie) ; à droite, celles de la période GO du cycle 7 "
        "(1er juillet 2028 – 30 juin 2029), accessibles à la prochaine échéance de "
-       "dépôt. En orange, les 7 candidates avec mouvement propre mesuré.", max_h=340)
+       "dépôt. En orange, les 21 candidates à mouvement confirmé (≥ 3σ — voie A, "
+       "spectroscopie directe) ; en gris, les 7 à mouvement faible (< 3σ — voie B, "
+       "imagerie à deux époques d'abord).", max_h=340)
 para(story,
      "Ce plan est décliné en une ébauche de proposition GO Cycle 7 — argumentaire "
-     "scientifique, cibles classées, budget de temps indicatif, calendrier de dépôt et "
-     "exigences du double anonymat — livrée séparément dans "
-     "<i>proposition_jwst_cycle7_brouillon.pdf</i>, prête à être traduite et adaptée à "
-     "l'appel attendu à l'été 2027.")
+     "scientifique, cibles classées, budget de temps à deux voies (A : 21 spectres "
+     "NIRSpec ≈ 52,5 h ; B : 7 × 2 époques NIRCam ≈ 8,4 h ; C : suivi spectroscopique "
+     "des candidates B confirmées ≈ 10 h ; D : option MIRI F770W sur les trois plus "
+     "rouges ≈ 3,6 h ; total 71 à 75 h), calendrier de dépôt et exigences du double "
+     "anonymat — livrée séparément dans "
+     "<i>proposition_jwst_cycle7_brouillon.pdf</i> (version anglaise : "
+     "<i>proposition_jwst_cycle7_en_draft.pdf</i>), prête à être adaptée à l'appel "
+     "attendu à l'été 2027. Le dossier <i>preparation_phase1_etc_apt_mast.pdf</i> en "
+     "consigne la phase de préparation : écran MAST conscient des mouvements propres, "
+     "estimations photoniques pré-ETC et cibles prêtes à importer dans APT — "
+     "mouvements propres renseignés à l'époque du catalogue.")
 
 sous_titre(story, '10.4 Recoupement Gaia DR3 : parallaxes contre distances photométriques')
 para(story,
@@ -885,6 +954,112 @@ figure(story, '13_parallaxes_classement.png',
        "distances : les candidates cinématiquement chaudes s'alignent hors de la bande "
        "d'accord photométrie-parallaxe.")
 
+# ---------------------------------------------------------------- 10.6 MC
+sous_titre(story, '10.6 Monte-Carlo : robustesse des chiffres sous incertitude')
+mc = json.load(open('/home/z/my-project/data/mc_summary.json', encoding='utf-8'))
+mc_sn = mc['sous_naines']
+mc_cl = mc['classement']
+para(story,
+     "Distances photométriques à ± 30 %, mouvements propres porteurs de leurs "
+     "erreurs : plutôt que de le répéter en guise de réserve (chapitre 9), ce tour "
+     "propage explicitement ces incertitudes par simulation Monte-Carlo. Pour "
+     "chacune des 3 006 candidates à mouvement confirmé, 10 000 tirages recombinent "
+     "une distance log-normale (écart-type ln 1,30, soit ± 30 % à 1σ) et un mouvement "
+     "propre gaussien par composante, puis recalculent la vitesse tangentielle. La "
+     "table complète — percentiles p16/p50/p84 et probabilité de dépasser 200 km/s — "
+     "est livrée dans <i>byw_vtan_montecarlo.csv</i>.")
+kpi_row(story, [
+    (f"{mc_sn['P_sup200_ge_090']}/18", 'sous-naines robustes (P > 200 km/s ≥ 0,90)'),
+    (f"{mc_sn['P_sup200_ge_050']}/18", 'sous-naines maintenues à 50 %'),
+    (f"{mc_cl['spearman_median']:.3f}", 'Spearman classement nominal vs tirages'),
+    (f"{mc_cl['top50_conserve']}/50", 'cibles du top 50 conservées'),
+])
+mc_rows = []
+for nom, d in list(mc_sn['detail'].items())[:6]:
+    mc_rows.append([
+        'CWISE ' + nom,
+        f"{d['v_tan_nominal']:.0f}",
+        f"{d['v_tan_p16']:.0f}",
+        f"{d['v_tan_p84']:.0f}",
+        f"{d['P_vtan_sup_200']:.2f}".replace('.', ','),
+    ])
+data_table(story,
+           ['Sous-naine candidate', 'v_tan nominale (km/s)', 'p16', 'p84',
+            'P(v_tan > 200)'],
+           mc_rows, [0.34, 0.20, 0.15, 0.15, 0.16],
+           caption="Les six sous-naines candidates les plus rapides après tirages "
+                   "Monte-Carlo (10 000 échantillons par objet) ; l'intervalle p16-p84 "
+                   "englobe systématiquement le seuil de 200 km/s pour les cas "
+                   "marginaux, jamais le signe du diagnostic pour les records.",
+           aligns=['l', 'c', 'c', 'c', 'c'])
+para(story,
+     "Trois enseignements. D'abord, la file des 18 candidates sous-naines du § 10.2 "
+     "résiste : aucune ne voit sa probabilité de dépasser 200 km/s tomber sous 0,52, "
+     f"et {mc_sn['P_sup200_ge_090']} d'entre elles — jusqu'au record de la zone, "
+     "J133928.30−513546.8 (910 km/s nominaux, intervalle p16-p84 de 688 à 1 202) — "
+     "restent au-dessus du seuil dans au moins 90 % des tirages. Ensuite, la frontière "
+     "est nette : parmi les 32 candidates nominativement entre 150 et 200 km/s, une "
+     "seule franchit le seuil avec une probabilité d'au moins 50 % — le seuil ne "
+     "fabrique pas de faux positifs. Enfin, le classement spectroscopique du § 10.1 "
+     "est stable : sur 2 000 rééchantillonnages distance + mouvement propre, la "
+     f"corrélation de Spearman entre classement nominal et classement tiré vaut "
+     f"{mc_cl['spearman_median']:.3f} en médiane (entre {mc_cl['spearman_p5']:.3f} et "
+     f"{mc_cl['spearman_p95']:.3f} à 90 %), l'écart de rang médian reste "
+     f"{mc_cl['drang_median']:.0f} places sur 3 006 et {mc_cl['top50_conserve']} des "
+     "50 premières cibles conservent leur place au classement médian. Autrement dit : "
+     "les incertitudes déplacent des objets à la marge, mais ne redistribuent pas la "
+     "science.")
+figure(story, '14_montecarlo_vtan_scores.png',
+       "Propagation Monte-Carlo des incertitudes. À gauche, distribution des "
+       "corrélations de Spearman entre classement nominal et classement de chacun des "
+       "2 000 tirages. Au centre, rang nominal contre rang médian des tirages (le "
+       "top 50, en orange, reste compact autour de la diagonale). À droite, "
+       "probabilité que chaque sous-naine candidate dépasse 200 km/s, en fonction de "
+       "sa vitesse nominale ; la couleur code le percentile p16.")
+
+# ---------------------------------------------------------------- 10.7 relevés
+sous_titre(story, '10.7 Le relais des grands relevés : LSST, Euclid, SPHEREx')
+para(story,
+     "Les auteurs désignent LSST, Roman, Euclid et SPHEREx comme les instruments de la "
+     "prochaine décennie pour exploiter l'héritage du catalogue. Un point vérifié en "
+     "ligne le 14 décembre 2026 précise où en sont les trois premiers. <b>Rubin/LSST</b> "
+     "a officiellement commencé sa campagne de dix ans le 29 juin 2026 ; le flux "
+     "d'alertes vers les courtiers est ouvert en temps réel depuis le 24 février 2026, "
+     "l'aperçu « Early Data Preview 2 » est public depuis le 27 juillet 2026 et le "
+     "complément (images par visite et images différenciées) est attendu dès le "
+     "15 décembre 2026. Pour le catalogue, l'enjeu est optique : les naines L — et les "
+     "plus brillantes des T — seront mesurées en ugrizy au fil des visites répétées, "
+     "fournissant astrométrie et photométrie multi-époques ; les 3 006 positions et "
+     "dates du catalogue (§ 3) servent d'éphémérides directes pour ces recoupements. "
+     "Les candidates Y, elles, resteront invisibles : trop froides pour l'optique.")
+para(story,
+     "<b>Euclid</b> vient de franchir un jalon : après la publication rapide Q1 "
+     "(19 mars 2025, champs profonds) et Q2 (24 juin 2026, dont le relevé du bulbe "
+     "galactique), la première livraison de données proprement dite — « DR1 "
+     "Foundation » — est sortie le 12 novembre 2026, la DR1 complète est attendue "
+     "mi-2027 et la DR2 en mars 2029. Son imageur VIS (0,55 µm) et son spectrographe "
+     "proche infrarouge NISP (1 à 2 µm, R ≈ 250) couvrent le domaine où les naines L "
+     "rayonnent encore : photométrie homogène, spectres basse résolution et, à terme, "
+     "parallaxes pour la partie australe de l'échantillon — mais là encore, les "
+     "sources W2-only, dont l'énergie émerge au-delà de 3 µm, échappent à ses "
+     "bandes.")
+para(story,
+     "<b>SPHEREx</b>, lancé le 11 mars 2025, a bouclé sa première carte spectrale du "
+     "ciel entier en décembre 2025 ; sa première livraison (DR1) est disponible depuis "
+     "le 12 novembre 2026 sur l'archive IRSA — un cube spectral tout ciel de "
+     "102 canaux de 0,75 à 5 µm. C'est le seul des trois relevés à couvrir la fenêtre "
+     "3-5 µm où les candidates Y émergent. Sa profondeur ponctuelle annoncée (5σ) "
+     "va de 19,5 à 19,9 AB sous 3,8 µm, mais tombe à 17,8-18,8 AB au-delà — nos 28 "
+     "candidates, à ≈ 18,6-19,9 AB vers 4,4 µm, sont donc au bord ou au-delà de la "
+     "limite ; les plus brillantes restent atteignables en empilant les passages "
+     "répétés, et le cube sert au minimum de référence tout ciel pour les couleurs et "
+     "les non-détections. Pour les naines L et T de l'échantillon, en revanche, "
+     "SPHEREx fournira un premier spectre faible résolution pour chacune — un filet "
+     "spectroscopique de secours en attendant le JWST. La synergie est dans l'ordre : "
+     "LSST et Euclid mesurent (astrométrie, photométrie), SPHEREx typifie "
+     "(spectres 0,75-5 µm), le JWST tranche (§ 10.3) — et le sol prépare les "
+     "métallicités (§ 10.5).")
+
 # ================================================================ 11. Conclusion
 chapter(story, '11. Conclusion et perspectives')
 para(story,
@@ -923,7 +1098,7 @@ dico = [
     ['pm_ra_mas_an, e_pm_ra', 'mas/an', 'Mouvement propre en ascension droite et son erreur'],
     ['pm_dec_mas_an, e_pm_dec', 'mas/an', 'Mouvement propre en déclinaison et son erreur'],
     ['pm_total_mas_an *', 'mas/an', 'Norme du mouvement propre'],
-    ['pm_signif_sigma *', 'σ', 'Signification du mouvement (norme / erreur combinée)'],
+    ['pm_signif_sigma *', 'σ', 'Signification quadratique du mouvement : √((µα/σα)² + (µδ/σδ)²) — formule de l\'article (tour 6) ; 3 004/3 006 confirmées à ≥ 3σ (2 artefacts d\'arrondi), 80/80 note 2 sous 3σ'],
     ['source_pm', 'code', 'Origine du mouvement propre (1-11 : CatWISE2020, Gaia DR3, NSC DR2, UHS, mesures des auteurs...)'],
     ['G_gaia, BP_gaia, RP_gaia (+ e_*)', 'mag', 'Photométrie Gaia DR3 (177 objets)'],
     ['g, r, i, z, y (+ e_*)', 'mag', 'Photométrie optique (Pan-STARRS, DES, NSC DR2)'],
@@ -938,7 +1113,7 @@ dico = [
     ['v_tan_km_s *', 'km/s', 'Vitesse tangentielle estimée v = 4,74 × µ × d'],
     ['decouvreurs / decouvreurs_noms', 'codes', 'Codes des bénévoles découvreurs et leurs noms'],
     ['n_decouvreurs *', '—', "Nombre de bénévoles crédités (0 à 9)"],
-    ['mouvement_confirme *', 'booléen', 'Vrai si le mouvement propre dépasse 3σ (3 006 objets)'],
+    ['mouvement_confirme *', 'booléen', 'Vrai si note ≠ 2 — mouvement ≥ 3σ selon la classification de l\'article (3 006 objets ; les 28 W2-only y figurent : 21 confirmées, 7 de faible significativité)'],
     ['note', '—', 'Note de qualité : 1 = source du catalogue de rejets CatWISE2020 ; 2 = mouvement propre < 3σ'],
 ]
 data_table(story, ['Colonne', 'Unité', 'Description'], dico,
@@ -949,7 +1124,8 @@ data_table(story, ['Colonne', 'Unité', 'Description'], dico,
 para(story,
      "Le fichier <b>byw_w2_only_candidates_Y_2026.csv</b> documente les 28 sources détectées "
      "seulement en W2 : limites W1, magnitudes W2 et erreurs, limites de couleur W1−W2, et "
-     "indicateur de faible mouvement.")
+     "indicateur de faible mouvement (les 7 sources à PM < 3σ — note « a » du papier ; "
+     "les 21 autres ont un mouvement confirmé, cf. § 10.3).")
 para(story,
      "Le fichier <b>byw_parallaxes_classement_spt.csv</b> (22 lignes) documente le "
      "croisement des parallaxes Gaia avec le classement spectroscopique : rang et score "
@@ -958,8 +1134,21 @@ para(story,
      "(v_tan > 100 km/s) et « discordante » (rapport de distances < 0,4 ou > 2,5). Le "
      "fichier <b>byw_y_jwst_cycle7_plan.csv</b> détaille, pour les 28 candidates Y, les "
      "fenêtres d'observabilité du temps discrétionnaire 2027 et de la période GO du "
-     "cycle 7, ainsi que la stratégie recommandée par cible ; l'ébauche de proposition "
+     "cycle 7, les mouvements propres et significativités de la Table 1, le score corrigé "
+     "(mouvement confirmé 0,35 + couleur 0,35 + brillance 0,30) et la stratégie "
+     "recommandée par cible (voie A ou B) ; l'ébauche de proposition "
      "<b>proposition_jwst_cycle7_brouillon.pdf</b> la met en forme pour le dépôt.")
+para(story,
+     "Trois fichiers accompagnent la préparation JWST : <b>byw_y_jwst_etc_apt.csv</b> "
+     "(estimations photoniques pré-ETC par cible, avec voie et mouvement propre), "
+     "<b>cibles_apt_import.csv</b> (28 cibles au format d'import APT, mouvements propres "
+     "renseignés à l'époque CatWISE2020 MJD 57170 = 2015,40) et "
+     "<b>byw_metallicite_7_apt.csv</b> (file « métallicité » au sol, positions Gaia "
+     "propagées). Enfin, <b>byw_vtan_montecarlo.csv</b> livre, pour les 3 006 candidates "
+     "confirmées, la vitesse tangentielle nominale et ses percentiles p16/p50/p84 et la "
+     "probabilité de dépasser 200 km/s issus de 10 000 tirages Monte-Carlo (§ 10.6), et "
+     "<b>byw_mast_ecran.csv</b> conserve la trace des 36 requêtes cône de l'écran de "
+     "duplication, rayons élargis selon les mouvements propres.")
 
 # ================================================================ References
 chapter(story, 'Références')
@@ -1008,6 +1197,24 @@ refs = [
     "Photometry », arXiv:2602.09160 — photométrie HST uniforme de 21 naines Y.",
     "Wikipedia, « Backyard Worlds » — contexte historique (lancement en 2017, Marc "
     "Kuchner, portail Zooniverse).",
+    "Marocco, F., et al., 2021, « The CatWISE2020 Catalog », <i>Astrophysical Journal "
+    "Supplement Series</i> 253, 8, arXiv:2012.13084 — coordonnées ICRS à l'époque "
+    "MJD 57170 (28 mai 2015), base des propagations d'éphémérides du tour 6.",
+    "Caltech/IPAC-Europe Consortium, « Euclid Data Release Timeline » "
+    "(euclid.caltech.edu/page/data-release-timeline) et ESA « Quick Data Release Q2 » "
+    "(cosmos.esa.int) — Q1 : 19/03/2025 ; Q2 : 24/06/2026 ; DR1 Foundation : "
+    "12/11/2026 ; DR1 complète : mi-2027 ; DR2 : mars 2029 (consultés le "
+    "14/12/2026).",
+    "Rubin Observatory / LSST — « Survey Progress » "
+    "(survey-strategy.lsst.io/progress) : début du relevé LSST le 29/06/2026 ; "
+    "« Recent data releases » (rubinobservatory.org) : alertes en temps réel "
+    "depuis le 24/02/2026, Early Data Preview 2 le 27/07/2026, DP2 complet visé "
+    "au 15/12/2026 (consultés le 14/12/2026).",
+    "SPHEREx — spherex.caltech.edu : lancement le 11/03/2025, première carte "
+    "spectrale du ciel entier en décembre 2025, Data Release 1 disponible à l'IRSA "
+    "depuis le 12/11/2026 (cube tout ciel, 102 canaux, 0,75-5 µm) ; profondeur "
+    "ponctuelle 5σ de 19,5-19,9 AB sous 3,8 µm et 17,8-18,8 AB au-delà "
+    "(arXiv:2511.02985) (consultés le 14/12/2026).",
 ]
 for r in refs:
     story.append(Paragraph(r.replace(' — ', '\u00A0— '), S['ref']))

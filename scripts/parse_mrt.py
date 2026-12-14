@@ -164,9 +164,12 @@ def main():
     df['dist_est_pc'] = df['dist_J_pc'].where(df['dist_J_pc'].notna(), df['dist_W2_pc'])
     # Vitesse tangentielle (km/s) : v = 4.74 * mu(mas/an) * d(pc) / 1000
     df['v_tan_km_s'] = 4.74 * df['pm_total_mas_an'] * df['dist_est_pc'] / 1000.0
-    # Signification du mouvement propre
-    df['pm_signif_sigma'] = df['pm_total_mas_an'] / np.sqrt(
-        df['e_pm_ra']**2 + df['e_pm_dec']**2)
+    # Signification du mouvement propre — formule de l'article : somme quadratique
+    # des significations par composante (verifiee : 3 004/3 006 confirmees >= 3 sigma,
+    # les 2 exceptions etant des artefacts d'arrondi ; les 80 note=2 toutes < 3 sigma).
+    df['pm_signif_sigma'] = np.sqrt(
+        (df['pm_ra_mas_an'] / df['e_pm_ra'])**2
+        + (df['pm_dec_mas_an'] / df['e_pm_dec'])**2)
 
     # ==== VALIDATION contre les chiffres publies ====
     conf = df[df['mouvement_confirme']]
@@ -186,6 +189,10 @@ def main():
         'nb_dist_inf_egal_25pc': int((df[['dist_J_pc', 'dist_W2_pc']].min(axis=1) <= 25).sum()),
         'notes': df['note'].value_counts(dropna=False).to_dict(),
         'note1_refus_catwise': int((df['note'] == '1').sum()),
+        # Coherence du seuil 3 sigma (formule quadratique composantes)
+        'confirmees_sig_sup3': int(((df['note'] != '2') & (df['pm_signif_sigma'] >= 3)).sum()),
+        'confirmees_sig_sous3_arrondi': int(((df['note'] != '2') & (df['pm_signif_sigma'] < 3)).sum()),
+        'note2_sig_sup3': int(((df['note'] == '2') & (df['pm_signif_sigma'] >= 3)).sum()),
     }
     print(json.dumps(checks, indent=2, ensure_ascii=False, default=str))
 
