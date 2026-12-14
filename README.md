@@ -79,7 +79,7 @@ python3 scripts/verify_stats.py     # contrôle des chiffres clés (§4)
 - **Recoupement Gaia DR3** : 177 sources seulement (5,7 %) — le catalogue est dominé par des objets rouges peu détectables en optique.
 - **Couverture photométrique** : W2 3 086 (100 %), W1 3 044, J 2 847, K 2 633, z 2 458, H 2 116, Y 750, G 177.
 - **Distances** (spectrophotométriques) : min 13 pc, médiane 66 pc, max 206 pc ; **27 objets ≤ 25 pc au sens « distance J OU W2 »** (14 via J, 16 via W2, 22 en distance retenue) — le papier en annonce 25, l'écart de critère est documenté dans l'annexe du rapport.
-- **Mouvements propres** : médiane 140,9 mas/an, moyenne 160,5 ; 5 objets > 1 000 mas/an ; médiane de significativité 14,9 σ.
+- **Mouvements propres** : médiane **140,7 mas/an** (l'article dit ≈ 141 ; l'ancienne valeur 140,9 relevait de l'ancienne formule de significativité), moyenne 160,3 ; 5 objets > 1 000 mas/an ; médiane de significativité 21,1 σ (formule quadratique par composante, tour 6 — reproduit la classification du papier).
 - **Découvreurs** : Dan Caselden (1 305), Martin Kabatnik (718), Sam Goodman (524), Tom Bickle (469), Arttu Sainio (422) ; **1 322 candidates (43 %) signalées par ≥ 2 volontaires**.
 - **Objet record** : J133928.30−513546.8 (T3.5, Dan Caselden) — µ = 1 882,2 mas/an, v_tan ≈ 910 km/s (d_est 102 pc, probablement surestimée) → candidate **sous-naine T extrême** du halo ; W1−W2 = 1,30, anormalement bleu pour son type.
 - **Plus proche** : J170226.68-224844.2 (T8.5, Tom Bickle) à 13 pc (distance W2). **Plus rouge** : J123056.33-385422.1 (W1−W2 = 3,61).
