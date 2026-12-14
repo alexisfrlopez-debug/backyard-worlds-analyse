@@ -68,8 +68,9 @@ DOCS = [
      "note RNAAS",
      3,
      ["Alexis Lopez", "2.25", "Burgasser", "subdwarf", "120 pc", "Table 1",
-      "0.44", "Sonora"],
-     ["détectés", "Figure-free", "Gaia Collaboration (Beaulieu"]),
+      "0.44", "Sonora", "I recommend", "173 of 177"],
+     ["détectés", "Figure-free", "Gaia Collaboration (Beaulieu", "Table 2",
+      "We cross-match", "We recommend", "Marocco"]),
 ]
 
 A4_W, A4_H = 595.28, 841.89
@@ -103,6 +104,24 @@ for path, name, n_att, must, forbidden in DOCS:
     print(f"[{status}] {name} : {n} pages")
     for it in issues:
         print("   -", it)
+
+# ----------------------------------------------------------- note RNAAS
+# Limite officielle RNAAS : <= 1 500 mots (titre, en-têtes, légendes et
+# références compris ; 150 mots réservés au résumé) — hors en-tête/pied
+# de page répétés, comptés sur le texte extrait du PDF.
+NOTE = "/home/z/my-project/download/draft_note_rnaas_gaia_dr3_en.pdf"
+_txt = subprocess.run(["pdftotext", NOTE, "-"], capture_output=True,
+                      text=True, check=True).stdout
+for _pat in ("Alexis Lopez — draft working manuscript, 14 December 2026",
+             "Research Note draft — Gaia DR3 anchoring of Backyard Worlds "
+             "photometric distances"):
+    _txt = _txt.replace(_pat, " ")
+_nw = len(_txt.replace("\f", " ").split())
+if _nw > 1500:
+    ok_all = False
+    print(f"[FAIL] note RNAAS : {_nw} mots > 1 500 (limite RNAAS)")
+else:
+    print(f"[PASS] note RNAAS : {_nw} mots <= 1 500 (limite RNAAS)")
 
 print("\nVERDICT GLOBAL :", "PASS" if ok_all else "FAIL")
 sys.exit(0 if ok_all else 1)

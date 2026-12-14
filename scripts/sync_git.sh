@@ -27,7 +27,9 @@ cp "$ROOT"/download/rapport_backyard_worlds_analyse.pdf "$ROOT"/download/couvert
    "$ROOT"/download/proposition_jwst_cycle7_brouillon.pdf "$ROOT"/download/couverture_proposition_jwst.html \
    "$ROOT"/download/proposition_jwst_cycle7_en_draft.pdf "$ROOT"/download/couverture_proposition_jwst_en.html \
    "$ROOT"/download/preparation_phase1_etc_apt_mast.pdf "$ROOT"/download/couverture_preparation_phase1.html \
-   "$ROOT"/download/plan_suivi_sol_metallicite_gnirs.pdf "$ROOT"/download/couverture_plan_sol.html "$STAGE/download/"
+   "$ROOT"/download/plan_suivi_sol_metallicite_gnirs.pdf "$ROOT"/download/couverture_plan_sol.html \
+   "$ROOT"/download/demande_ddt_2027_top3_en.pdf "$ROOT"/download/couverture_ddt_2027.html \
+   "$ROOT"/download/draft_note_rnaas_gaia_dr3_en.pdf "$STAGE/download/"
 cp "$ROOT"/download/donnees/*.csv "$STAGE/download/donnees/"
 cp "$ROOT"/download/graphiques/*.png "$STAGE/download/graphiques/"
 cp "$ROOT"/work/REPRISE_PROJET.md "$STAGE/README.md"
@@ -35,6 +37,7 @@ cp "$ROOT"/data/schneider2026/Table1.mrt "$ROOT"/data/schneider2026/main.tex \
    "$ROOT"/data/schneider2026/references1.bib "$ROOT"/data/schneider2026/00README.json "$STAGE/data/schneider2026/"
 cp "$ROOT"/data/stats_byw.json "$STAGE/data/"
 cp "$ROOT"/data/mc_summary.json "$ROOT"/data/mc_biais_2026.json "$STAGE/data/" 2>/dev/null || true
+cp "$ROOT"/data/recalibration_2026.json "$ROOT"/data/mast_pending_t8.json "$STAGE/data/" 2>/dev/null || true
 
 # Garde-fou : aucun fichier ressemblant à un secret ne doit être versionné
 if git -C "$STAGE" ls-files | grep -qiE 'token|oauth|physichong'; then

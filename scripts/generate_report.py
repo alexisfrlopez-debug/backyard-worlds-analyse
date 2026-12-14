@@ -601,12 +601,14 @@ para(story,
      "orbite cinématique inhabituelle.")
 fast_rows = []
 for _, r in fast5.iterrows():
+    # d J indisponible pour certaines rapides (J non mesuré) -> « n.d. »
+    dJ = 'n.d.' if pd.isna(r['dist_J_pc']) else f"{r['dist_J_pc']:.0f}"
     fast_rows.append([
         'CWISE ' + r['nom'],
         f"{r['pm_total_mas_an']:.0f} ± "
         f"{((r['pm_ra_mas_an']*r['e_pm_ra'])**2 + (r['pm_dec_mas_an']*r['e_pm_dec'])**2)**0.5 / r['pm_total_mas_an']:.0f}",
         r['type_spectral'],
-        f"{r['dist_J_pc']:.0f} / {r['dist_W2_pc']:.0f}",
+        f"{dJ} / {r['dist_W2_pc']:.0f}",
         r['decouvreurs_noms'].replace(' ; ', ', '),
     ])
 data_table(story,
@@ -1162,7 +1164,12 @@ para(story,
      "avec ce tour : <i>draft_note_rnaas_gaia_dr3_en.pdf</i> — les 22 ancrages, la "
      "recalibration empirique des relations magnitude-type au-delà de 120 pc et les "
      "candidates sous-naines — positionné explicitement par rapport à Burgasser et "
-     "al. (2025), dont la voie spectroscopique complète notre voie astrométrique.")
+     "al. (2025), dont la voie spectroscopique complète notre voie astrométrique. "
+     "Le brouillon est en outre <b>conforme au format RNAAS</b> (8ᵉ tour) : "
+     "1 361 mots tous éléments compris (limite 1 500), résumé de 146 mots "
+     "(réserve 150), une table unique (la prescription à deux régimes — les 22 "
+     "ancrages restant dans le CSV publié) et la première personne du singulier, "
+     "selon les règles officielles de la revue.")
 
 # ================================================================ 11. Conclusion
 chapter(story, '11. Conclusion et perspectives')

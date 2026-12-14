@@ -1,0 +1,37 @@
+{
+  "n_ancrages": 22,
+  "n_proches": 13,
+  "n_lointaines": 9,
+  "rapport_proches": {
+    "mediane": 0.8383,
+    "p16": 0.7937,
+    "p84": 0.9402
+  },
+  "rapport_lointaines": {
+    "mediane": 0.4445,
+    "p16": 0.4003,
+    "p84": 0.5179
+  },
+  "facteur_lointain": 2.249718785151856,
+  "facteur_lointain_p16": 1.9308746862328634,
+  "facteur_lointain_p84": 2.498126405196103,
+  "sequence_MG_proches": {
+    "pente_mag_par_sous_type": 0.2679863521222676,
+    "intercept_MG": 13.358594107001146,
+    "rms_mag": 0.4352200719008999,
+    "n_fit": 13,
+    "types": "L0-L2.5 (spt_num 10-12.5)"
+  },
+  "residus_MG_lointaines": {
+    "mediane": -2.148843980346088,
+    "min": -3.688675740957427,
+    "max": -0.9869576282238199
+  },
+  "population_affectee": {
+    "confirmes": 3006,
+    "dist_sup_120pc": 225,
+    "pourcent": 7.485029940119761
+  },
+  "graine": 20261214,
+  "n_boot": 10000
+}

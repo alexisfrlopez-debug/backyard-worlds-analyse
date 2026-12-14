@@ -13,6 +13,7 @@ COVERS = {
     "couverture_proposition_jwst_en.html": "cover_proposition_en.pdf",
     "couverture_preparation_phase1.html": "cover_preparation.pdf",
     "couverture_plan_sol.html": "cover_plan_sol.pdf",
+    "couverture_ddt_2027.html": "cover_ddt_2027.pdf",
 }
 
 with sync_playwright() as p:
