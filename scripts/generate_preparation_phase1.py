@@ -60,7 +60,7 @@ H1_THRESHOLD = PAGE_H * 0.25
 
 HEADER_TEXT = ("Préparation Phase I · Écran MAST, dossier ETC et fichiers "
                "APT — programme Cycle 7")
-FOOTER_TEXT = "Z.ai — Dossier de préparation (décembre 2026)"
+FOOTER_TEXT = "Alexis Lopez — Dossier de préparation JWST (décembre 2026)"
 
 S = {}
 S['body'] = ParagraphStyle('Body', fontName='FreeSerif', fontSize=10.5,
@@ -256,7 +256,11 @@ para(story,
      "sur la sensibilité officielle publiée, et les cibles sont prêtes à "
      "importer dans APT. Restent à exécuter à la publication de l'appel "
      "(~juillet 2027) : l'ETC officiel — il requiert un compte STScI — et "
-     "la construction des visites dans APT.")
+     "la construction des visites dans APT. "
+     "<i>Divulgation.</i> Dossier produit le 14 décembre 2026 avec "
+     "l'assistance d'un agent d'intelligence artificielle (Z.ai, modèle "
+     "GLM) sous la direction de l'auteur responsable, Alexis Lopez ; "
+     "chaînage reproductible (scripts diffusés avec le dossier).")
 
 # ---------------------------------------------------------------- 1
 chapter(story, '1. Écran de duplication MAST — exécuté')
@@ -517,7 +521,7 @@ doc = SimpleDocTemplate(
     leftMargin=MARGIN, rightMargin=MARGIN,
     topMargin=MARGIN + 0.35 * cm, bottomMargin=MARGIN,
     title="Préparation Phase I — écran MAST, dossier ETC et fichiers APT",
-    author='Z.ai', creator='Z.ai',
+    author='Alexis Lopez (analyse assistée Z.ai)', creator='Z.ai',
     subject="Résultats de préparation du programme JWST Cycle 7 "
             "(Backyard Worlds) : duplication MAST, ETC, APT")
 doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
@@ -540,7 +544,7 @@ for p in PdfReader(OUT_BODY).pages:
     writer.add_page(normalize(p))
 writer.add_metadata({
     '/Title': "Préparation Phase I — écran MAST, dossier ETC et fichiers APT",
-    '/Author': 'Z.ai', '/Creator': 'Z.ai',
+    '/Author': 'Alexis Lopez (analyse assistée Z.ai)', '/Creator': 'Z.ai',
     '/Subject': "Préparation du programme JWST Cycle 7 : écran de duplication "
                 "MAST exécuté, paramètres ETC, fichiers APT",
 })

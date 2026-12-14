@@ -61,7 +61,7 @@ H1_THRESHOLD = PAGE_H * 0.25
 
 HEADER_TEXT = ("Suivi au sol · File « métallicité » — spectroscopie des "
                "7 candidates cinématiquement chaudes")
-FOOTER_TEXT = "Z.ai — Plan de suivi spectroscopique au sol (complément JWST)"
+FOOTER_TEXT = "Alexis Lopez — Plan de suivi au sol (complément JWST)"
 
 S = {}
 S['body'] = ParagraphStyle('Body', fontName='FreeSerif', fontSize=10.5,
@@ -246,7 +246,11 @@ para(story,
      "de temps correspondant. L'écran d'archives MAST exécuté en décembre 2026 "
      "confirme qu'aucune observation JWST ni HST pointée n'existe sur ces "
      "positions : il n'y a pas de raccourci archivale, la spectroscopie "
-     "doit être obtenue.")
+     "doit être obtenue. "
+     "<i>Divulgation.</i> Plan produit le 14 décembre 2026 avec l'assistance "
+     "d'un agent d'intelligence artificielle (Z.ai, modèle GLM) sous la "
+     "direction de l'auteur responsable, Alexis Lopez ; chaînage "
+     "reproductible (scripts diffusés avec le plan).")
 
 # ---------------------------------------------------------------- 1
 chapter(story, '1. Pourquoi ces sept candidates')
@@ -492,7 +496,7 @@ doc = SimpleDocTemplate(
     leftMargin=MARGIN, rightMargin=MARGIN,
     topMargin=MARGIN + 0.35 * cm, bottomMargin=MARGIN,
     title="Plan de suivi au sol — file métallicité (7 candidates)",
-    author='Z.ai', creator='Z.ai',
+    author='Alexis Lopez (analyse assistée Z.ai)', creator='Z.ai',
     subject="Spectroscopie GNIRS/Keck/VLT des 7 candidates à v_tan > 100 km/s")
 doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
 print('OK corps :', OUT_BODY)
@@ -514,7 +518,7 @@ for p in PdfReader(OUT_BODY).pages:
     writer.add_page(normalize(p))
 writer.add_metadata({
     '/Title': "Plan de suivi au sol — file métallicité (7 candidates)",
-    '/Author': 'Z.ai', '/Creator': 'Z.ai',
+    '/Author': 'Alexis Lopez (analyse assistée Z.ai)', '/Creator': 'Z.ai',
     '/Subject': "Spectroscopie au sol des 7 candidates Backyard Worlds à "
                 "v_tan Gaia > 100 km/s (GNIRS, Keck, Magellan, VLT)",
 })

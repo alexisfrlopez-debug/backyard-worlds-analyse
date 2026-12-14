@@ -34,6 +34,7 @@ cp "$ROOT"/download/REPRISE_PROJET.md "$STAGE/README.md"
 cp "$ROOT"/data/schneider2026/Table1.mrt "$ROOT"/data/schneider2026/main.tex \
    "$ROOT"/data/schneider2026/references1.bib "$ROOT"/data/schneider2026/00README.json "$STAGE/data/schneider2026/"
 cp "$ROOT"/data/stats_byw.json "$STAGE/data/"
+cp "$ROOT"/data/mc_summary.json "$STAGE/data/" 2>/dev/null || true
 
 # Garde-fou : aucun fichier ressemblant à un secret ne doit être versionné
 if git -C "$STAGE" ls-files | grep -qiE 'token|oauth|physichong'; then

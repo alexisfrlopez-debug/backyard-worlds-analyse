@@ -74,7 +74,7 @@ H1_THRESHOLD = AVAIL_H * 0.25
 
 DOC_TITLE = "Backyard Worlds : Planet 9 — Analyse des données publiques"
 HEADER_TEXT = "Backyard Worlds : Planet 9 · Analyse des données publiques"
-FOOTER_AUTHOR = "Z.ai — Analyse de données"
+FOOTER_AUTHOR = "Alexis Lopez — analyse de données, assistance Z.ai (GLM)"
 
 # ---------------------------------------------------------------- styles
 S = {}
@@ -333,7 +333,7 @@ DISC_LINES = [
     "évaluation externe, une erreur d'interprétation des mouvements propres des "
     "28 candidates W2-only (§ 10.3) et ajoute une propagation Monte-Carlo des "
     "incertitudes (§ 10.6). "
-    "<b>Auteur responsable : 【à compléter】.</b>",
+    "<b>Auteur responsable : Alexis Lopez.</b>",
 ]
 disc_inner = Table(
     [[Paragraph(l, S['disc'])] for l in DISC_LINES],
@@ -817,9 +817,10 @@ figure(story, '11_y_jwst_cycles.png',
        "gauche, les fenêtres 2027 réservées au temps discrétionnaire du directeur "
        "(quand une urgence le justifie) ; à droite, celles de la période GO du cycle 7 "
        "(1er juillet 2028 – 30 juin 2029), accessibles à la prochaine échéance de "
-       "dépôt. En orange, les 21 candidates à mouvement confirmé (≥ 3σ — voie A, "
-       "spectroscopie directe) ; en gris, les 7 à mouvement faible (< 3σ — voie B, "
-       "imagerie à deux époques d'abord).", max_h=340)
+       "dépôt. En bleu, les 21 candidates à mouvement confirmé (≥ 3σ — voie A, "
+       "spectroscopie directe) ; en orange, les 7 à mouvement faible (< 3σ — voie B, "
+       "imagerie à deux époques d'abord). La ligne pointillée sépare les deux voies.",
+       max_h=340)
 para(story,
      "Ce plan est décliné en une ébauche de proposition GO Cycle 7 — argumentaire "
      "scientifique, cibles classées, budget de temps à deux voies (A : 21 spectres "
@@ -1037,7 +1038,12 @@ para(story,
      "(19 mars 2025, champs profonds) et Q2 (24 juin 2026, dont le relevé du bulbe "
      "galactique), la première livraison de données proprement dite — « DR1 "
      "Foundation » — est sortie le 12 novembre 2026, la DR1 complète est attendue "
-     "mi-2027 et la DR2 en mars 2029. Son imageur VIS (0,55 µm) et son spectrographe "
+     "mi-2027 et la DR2 en mars 2029. La preuve de concept est déjà là : le numéro "
+     "spécial d'<i>A&amp;A</i> du 30 juin 2026 (41 articles sur Q1) comprend une "
+     "recherche d'ultrafroides dans les trois champs profonds qui livre <b>5 306 "
+     "candidates UCD inédites</b> à partir des spectres NIR basse résolution — la "
+     "chaîne détection-identification qu'il faudra déployer à l'échelle du relevé "
+     "large. Son imageur VIS (0,55 µm) et son spectrographe "
      "proche infrarouge NISP (1 à 2 µm, R ≈ 250) couvrent le domaine où les naines L "
      "rayonnent encore : photométrie homogène, spectres basse résolution et, à terme, "
      "parallaxes pour la partie australe de l'échantillon — mais là encore, les "
@@ -1053,7 +1059,11 @@ para(story,
      "candidates, à ≈ 18,6-19,9 AB vers 4,4 µm, sont donc au bord ou au-delà de la "
      "limite ; les plus brillantes restent atteignables en empilant les passages "
      "répétés, et le cube sert au minimum de référence tout ciel pour les couleurs et "
-     "les non-détections. Pour les naines L et T de l'échantillon, en revanche, "
+     "les non-détections. Ce n'est plus une promesse : la séquence de 37 naines L à Y "
+     "proches (L0-Y4, 2 500-250 K) observée par SPHEREx est publiée (Rustamkulov et al. "
+     "2026), méthane, dioxyde et monoxyde de carbone à l'appui, et l'équipe estime à des "
+     "milliers les naines proches déjà couvertes par ses spectres R ≈ 40-100. Pour les "
+     "naines L et T de l'échantillon, en revanche, "
      "SPHEREx fournira un premier spectre faible résolution pour chacune — un filet "
      "spectroscopique de secours en attendant le JWST. La synergie est dans l'ordre : "
      "LSST et Euclid mesurent (astrométrie, photométrie), SPHEREx typifie "
@@ -1134,9 +1144,12 @@ para(story,
      "(v_tan > 100 km/s) et « discordante » (rapport de distances < 0,4 ou > 2,5). Le "
      "fichier <b>byw_y_jwst_cycle7_plan.csv</b> détaille, pour les 28 candidates Y, les "
      "fenêtres d'observabilité du temps discrétionnaire 2027 et de la période GO du "
-     "cycle 7, les mouvements propres et significativités de la Table 1, le score corrigé "
-     "(mouvement confirmé 0,35 + couleur 0,35 + brillance 0,30) et la stratégie "
-     "recommandée par cible (voie A ou B) ; l'ébauche de proposition "
+     "cycle 7, les mouvements propres et significativités de la Table 1, la voie et le "
+     "rang dans chaque voie (A : 21 confirmées, B : 7 faibles) — score corrigé défini "
+     "séparément : voie A = 0,45 × couleur + 0,30 × brillance W2 + 0,25 × significativité "
+     "PM ; voie B = 0,40 × couleur + 0,30 × brillance + 0,30 × amplitude PM (plus aucun "
+     "crédit pour « mouvement non mesuré », tour 6) — et la stratégie recommandée par "
+     "cible ; l'ébauche de proposition "
      "<b>proposition_jwst_cycle7_brouillon.pdf</b> la met en forme pour le dépôt.")
 para(story,
      "Trois fichiers accompagnent la préparation JWST : <b>byw_y_jwst_etc_apt.csv</b> "
@@ -1175,6 +1188,19 @@ refs = [
     "Kirkpatrick, J. D., et al., 2021 et 2024, compilations des naines brunes à 20 parsecs "
     "citée par Schneider et al. 2026 pour les relations magnitude-type et les voisins déjà "
     "publiés.",
+    "Euclid Collaboration (Beaulieu et al.), 2026, « A photometric search for ultracool "
+    "dwarfs in the Euclid Deep Fields », <i>A&amp;A</i> numéro spécial Q1 (30 juin 2026) — "
+    "5 306 candidates UCD dans les trois champs profonds (vérifié en ligne le "
+    "14/12/2026) ; calendrier des livraisons : Q1 19/03/2025, Q2 24/06/2026, DR1-Foundation "
+    "12/11/2026, DR1 complète mi-2027 (cosmos.esa.int, euclid.caltech.edu).",
+    "Rustamkulov, Z., et al., 2026, « SPHEREx 0.75 to 5 µm Spectra for a Sequence of "
+    "Nearby Brown Dwarfs », arXiv:2607.00543 — 37 naines L0-Y4, molécules CH<sub>4</sub>, "
+    "CO<sub>2</sub>, CO (vérifié en ligne le 14/12/2026 ; SPHEREx DR1 disponible sur IRSA "
+    "depuis le 12/11/2026, spherex.caltech.edu).",
+    "Rubin Observatory, 2026, « Early Science Program » et « Recent data releases » "
+    "(rubinobservatory.org, consultés le 14/12/2026) — DR1 attendue entre juillet et "
+    "novembre 2028 (deux ans après le début du relevé décennal) ; Early Data Preview 2 "
+    "publié le 27/07/2026.",
     "Gaia Collaboration, 2023, Gaia DR3 ; 2MASS (Skrutskie et al. 2006) ; Pan-STARRS "
     "(Chambers et al. 2016) ; UKIDSS/UHS ; DES ; NSC DR2 — catalogues croisés dans la table "
     "de Schneider et al. 2026.",
@@ -1224,7 +1250,7 @@ doc = TocDocTemplate(
     OUT_BODY, pagesize=A4,
     leftMargin=MARGIN, rightMargin=MARGIN,
     topMargin=MARGIN + 0.35 * cm, bottomMargin=MARGIN,
-    title=DOC_TITLE, author='Z.ai', creator='Z.ai',
+    title=DOC_TITLE, author='Alexis Lopez (analyse assistée Z.ai)', creator='Z.ai',
     subject='Analyse des données publiques du projet Backyard Worlds: Planet 9')
 doc.multiBuild(story, onFirstPage=on_page, onLaterPages=on_page)
 print('OK corps :', OUT_BODY)

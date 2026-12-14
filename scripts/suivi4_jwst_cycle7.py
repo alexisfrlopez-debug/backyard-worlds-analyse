@@ -1,38 +1,49 @@
 #!/usr/bin/env python3
-"""Piste JWST, refinement (fiche §7.2, 3e session) — Plan Cycle 7 aligne sur les
-contraintes reelles du telescope.
+"""Piste JWST (fiche §7.2) — Plan Cycle 7 CORRIGE tour 6 (inversion du flag).
+
+CORRECTION MAJEURE (tour 6) : la version precedente intervertissait les deux
+sous-echantillons. Les 28 candidates Y de Schneider et al. 2026 ont TOUTES un
+mouvement propre mesure dans la Table 1 (150-1202 mas/an). La colonne
+« faible_mouvement » distingue :
+  - « non »  (21 cibles) : mouvement CONFIRME (>= 3 sigma ; 3,0-12,6 sigma ;
+    ces sources comptent parmi les 3 006 objets a mouvement confirme du
+    catalogue) ;
+  - « oui »  (7 cibles)  : mouvement FAIBLE (< 3 sigma ; 1,4-3,0 sigma).
+L'ancienne version l'interpretait a l'envers (« mvt_mesure = faible_mouvement ==
+oui ») et recommandait l'imagerie de pre-selection pour les cibles les mieux
+confirmees — et la spectroscopie directe pour les plus incertaines.
+
+Strategie corrigee, deux voies :
+  - Voie A (21 cibles, PM confirme) : NIRSpec G395H/F290LP DIRECTEMENT en GO
+    Cycle 7 — le mouvement etant deja etabli, aucun criblage d'imagerie
+    prealable n'est necessaire. Les 2 premieres de la file peuvent viser un
+    DDT 2027 (<= 15 h).
+  - Voie B (7 cibles, PM faible) : NIRCam F444W 2 epoques d'abord (mouvement +
+    parallaxe, S/N eleve), puis NIRSpec G395H si Y confirmee.
+Budget associe (cf. suivi10) : A = 21 x 2,5 h ; B = 7 x 2 x 0,6 h ;
+C = suivi NIRSpec des B confirmees (~4 x 2,5 h) ; option D = MIRI des 3 plus
+rouges (3 x 1,2 h) — total ferme ~71 h, ~75 h avec l'option.
+
+Scores : plus aucune cible n'est creditée pour « mouvement non mesure »
+(l'ancienne ponderation 0,35 x booleen inverse primait les cibles les MOINS
+sures). Desormais :
+  - voie A : 0,45 x rougeur (W1-W2) + 0,30 x luminosite W2 + 0,25 x
+    significativite PM (classement dans la voie) ;
+  - voie B : 0,40 x rougeur + 0,30 x luminosite + 0,30 x amplitude PM.
 
 Etat des Cycles au 14/12/2026 (source STScI) :
   - Cycle 5 : observations en cours depuis le 01/07/2026 (jusqu'au 30/06/2027) ;
   - Cycle 6 : appel publie le 20/07/2026, propositions closes le 30/09/2026
-    (echuance passee), TAC 01-11/02/2027, selections mi-fin mars 2027,
+    (echeance passee), selections mi-fin mars 2027,
     observations du 01/07/2027 au 30/06/2028 ;
   - Cycle 7 : aucune date officielle ; par analogie, appel ~juillet 2027,
-    depot ~fin sept./oct. 2027, observations 01/07/2028-30/06/2029
-    -> la seule voie GO exploitable aujourd'hui pour de nouvelles cibles.
-  - DDT (Directeur's Discretionary Time) : depot a tout moment, programmes
-    "Time-Critical" typiquement < 15 h (politique Cycle 5) -> les fenetres 2027
-    ne sont accessibles que par cette voie.
+    depot ~fin sept./oct. 2027, observations 01/07/2028-30/06/2029 ;
+  - DDT : depot a tout moment, programmes « Time-Critical » typiquement < 15 h.
 
-Correction du tour 6 (2026-12-14, cf. evaluation Qwen) :
-  l'ancienne version interpretait la colonne « faible_mouvement » a l'envers
-  (mvt_mesure = faible_mouvement=="oui"). En realite les 28 sources W2-only
-  figurent TOUTES dans la Table 1 avec un mouvement propre mesure
-  (150-1202 mas/an) : 21 a mouvement CONFIRME (>= 3 sigma, note vide, membres
-  des 3 006 confirmees) et 7 a signification FAIBLE (< 3 sigma, note 2 /
-  tablenotemark a « Low proper motion significance »). Le score et la
-  strategie sont corriges en consequence : deux voies (A : NIRSpec direct
-  pour les 21 confirmees ; B : NIRCam F444W 2 epoques d'abord pour les 7
-  faible signification, quasars/galaxies rouges non exclus).
-
-Pour chaque candidate Y (W2-only, Schneider et al. 2026) :
-  - fenetres DDT 2027 (elongation solaire 85-135 deg, >= 7 j) ;
-  - fenetres GO Cycle 7 (01/07/2028 - 30/06/2029, meme contrainte) ;
-  - mouvement propre Table 1 joine (pm_ra/dec, pm_total, significativite,
-    formule quadratique par composante) ;
-  - score de priorite : mouvement confirme (0,35) + couleur (0,35) + W2 (0,30) ;
-  - strategie recommandee a deux voies (A : spectroscopie directe ;
-    B : imagerie d'abord).
+Autre correction tour 6 : les fenetres DDT/GO etaient calculees sur l'ordre
+initial du CSV puis reindexees apres tri par score avec un index decale —
+les barres de la figure 11 ne suivaient pas les cibles. Les fenetres sont
+desormais reassociees via l'index d'origine (_orig).
 
 Sorties :
   download/donnees/byw_y_jwst_cycle7_plan.csv
@@ -53,7 +64,7 @@ from matplotlib.patches import Patch
 
 ROOT = "/home/z/my-project"
 YCSV = f"{ROOT}/download/donnees/byw_w2_only_candidates_Y_2026.csv"
-MAIN = f"{ROOT}/download/donnees/byw_candidates_LT_2026.csv"
+LTCSV = f"{ROOT}/download/donnees/byw_candidates_LT_2026.csv"
 OUTCSV = f"{ROOT}/download/donnees/byw_y_jwst_cycle7_plan.csv"
 OUTPNG = f"{ROOT}/download/graphiques/11_y_jwst_cycles.png"
 
@@ -91,11 +102,28 @@ def coords_from_name(nom):
 ydf = pd.read_csv(YCSV, encoding="utf-8-sig")
 ydf["ra_deg"], ydf["dec_deg"] = zip(*[coords_from_name(n) for n in ydf["nom_catwise"]])
 assert ydf["ra_deg"].notna().all(), "designations non decodees"
+
+# ── Mouvements propres reels (Table 1 via parse_mrt.py) ─────────────────────
+lt = pd.read_csv(LTCsv := LTCSV, encoding="utf-8-sig")
+ydf = ydf.merge(
+    lt[["nom", "pm_ra_mas_an", "pm_dec_mas_an", "pm_total_mas_an",
+        "pm_signif_sigma"]],
+    left_on="nom_catwise", right_on="nom", how="left", validate="one_to_one")
+assert ydf["pm_total_mas_an"].notna().all(), "PM manquant pour une cible Y"
+
+# Voie A = mouvement confirme (faible_mouvement = « non ») ; voie B = faible (< 3σ).
+ydf["mouvement_confirme"] = ydf["faible_mouvement"].astype(str).str.strip().str.lower().eq("non")
+# Coherence croisee : le flag du papier doit coincider avec la significativite
+# quadratique recomposee (formule corrigee du tour 6, cf. parse_mrt.py).
+assert (ydf["mouvement_confirme"] == (ydf["pm_signif_sigma"] >= 3.0)).all(), \
+    "incoherence flag faible_mouvement / significativite PM"
+ydf["voie"] = np.where(ydf["mouvement_confirme"], "A", "B")
+
 ecl = SkyCoord(ra=ydf["ra_deg"].values * u.deg, dec=ydf["dec_deg"].values * u.deg
                ).transform_to(GeocentricTrueEcliptic())
 ydf["lat_ecl_deg"] = ecl.lat.deg
 
-# ── Ephemeride solaire USNO (astropy 8.0.3 defeillant ici, cf. fiche §5.8) ──
+# ── Ephemeride solaire USNO (astropy 8.0.3 defaillant ici, cf. fiche §5.8) ──
 EPS = np.radians(23.43928)
 
 
@@ -159,80 +187,89 @@ ydf["jours_ddt_2027"] = [sum(b - a + 1 for a, b in w) for w in W_ddt]
 ydf["fenetres_go_cycle7"] = [wstr(w, D_C7) for w in W_c7]
 ydf["jours_go_cycle7"] = [sum(b - a + 1 for a, b in w) for w in W_c7]
 
-# ── Jointure Table 1 : mouvements propres reels des 28 ──────────────────────
-main = pd.read_csv(MAIN, encoding="utf-8-sig")
-j = ydf.merge(main[["nom", "pm_ra_mas_an", "e_pm_ra", "pm_dec_mas_an", "e_pm_dec",
-                    "pm_total_mas_an", "pm_signif_sigma", "source_pm", "note",
-                    "mouvement_confirme"]],
-              left_on="nom_catwise", right_on="nom", how="left", validate="1:1")
-assert j["pm_total_mas_an"].notna().all(), "des W2-only sans mesure PM dans Table 1"
-assert (j["faible_mouvement"].eq("oui") == (j["note"] == 2)).all(), \
-    "discordance faible_mouvement / note=2"
-ydf = j.drop(columns=["nom"])
-ydf["mouvement_confirme"] = ydf["mouvement_confirme"].astype(bool)
-n_conf, n_faible = int(ydf["mouvement_confirme"].sum()), int((~ydf["mouvement_confirme"]).sum())
-assert (n_conf, n_faible) == (21, 7), (n_conf, n_faible)
-assert (ydf.loc[ydf["mouvement_confirme"], "pm_signif_sigma"] >= 3).all()
-assert (ydf.loc[~ydf["mouvement_confirme"], "pm_signif_sigma"] < 3).all()
+# Index d'origine : les fenetres W_* sont calculees sur l'ordre du CSV source ;
+# elles doivent suivre les lignes lors du tri ci-dessous (bug figure 11, tour 6).
+ydf["_orig"] = np.arange(len(ydf))
 
-# ── Score (corrige) : mouvement CONFIRME (0,35) + couleur (0,35) + W2 (0,30) ──
+# ── Score deux voies (tour 6 : plus de bonus « mouvement non mesure ») ─────
 ydf["couleur_lim"] = pd.to_numeric(
     ydf["couleur_W1_W2_limite_mag"].astype(str).str.strip().str.lstrip(">"),
     errors="coerce")
-ydf["score_priorite"] = (0.35 * ydf["mouvement_confirme"].astype(float)
-                         + 0.35 * ydf["couleur_lim"].rank(pct=True)
-                         + 0.30 * (1 - ydf["W2_mag"].rank(pct=True)))
-ydf = ydf.sort_values("score_priorite", ascending=False).reset_index(drop=True)
-ydf.insert(0, "rang", np.arange(1, len(ydf) + 1))
+ydf["rang_W2"] = 1 - ydf["W2_mag"].rank(pct=True)          # plus brillant -> plus haut
+maskA = ydf["voie"].eq("A")
+maskB = ydf["voie"].eq("B")
+# Voie A : valeur scientifique = rougeur + luminosite + significativite PM.
+ydf.loc[maskA, "score_priorite"] = (
+    0.45 * ydf.loc[maskA, "couleur_lim"].rank(pct=True)
+    + 0.30 * ydf.loc[maskA, "rang_W2"].rank(pct=True)
+    + 0.25 * ydf.loc[maskA, "pm_signif_sigma"].rank(pct=True))
+# Voie B : chances de confirmation = rougeur + luminosite + amplitude PM.
+ydf.loc[maskB, "score_priorite"] = (
+    0.40 * ydf.loc[maskB, "couleur_lim"].rank(pct=True)
+    + 0.30 * ydf.loc[maskB, "rang_W2"].rank(pct=True)
+    + 0.30 * ydf.loc[maskB, "pm_total_mas_an"].rank(pct=True))
 
-# ── Strategie alignee sur les Cycles ─────────────────────────────────────────
-W_ddt_sorted = [W_ddt[j] for j in ydf.index]  # ydf reindexe : ordre = tri par score
-W_c7_sorted = [W_c7[j] for j in ydf.index]
+# Tri : voie A d'abord (rang 1-21), voie B ensuite (rang 22-28).
+ydf = (ydf.sort_values(["mouvement_confirme", "score_priorite"],
+                       ascending=[False, False], kind="mergesort")
+       .reset_index(drop=True))
+ydf.insert(0, "rang", np.arange(1, len(ydf) + 1))
+ydf["rang_voie"] = ydf.groupby("voie").cumcount() + 1
+
+# ── Strategie deux voies alignee sur les Cycles ─────────────────────────────
+W_ddt_sorted = [W_ddt[j] for j in ydf["_orig"]]   # fenetres reassignees aux lignes
+W_c7_sorted = [W_c7[j] for j in ydf["_orig"]]
 
 
 def strategie(r):
-    mu, sig = r["pm_total_mas_an"], r["pm_signif_sigma"]
-    if r["mouvement_confirme"] and r["rang"] <= 3:
-        return (f"Voie A (mouvement confirmé ≥ 3σ : µ = {mu:.0f} mas/an, "
-                f"{sig:.1f}σ) : NIRSpec G395H/F290LP direct au GO Cycle 7 ; "
-                "cible DDT 2027 possible (≤ 15 h)")
-    if r["mouvement_confirme"]:
-        return (f"Voie A (mouvement confirmé ≥ 3σ : µ = {mu:.0f} mas/an, "
-                f"{sig:.1f}σ) : NIRSpec G395H/F290LP direct au GO Cycle 7 "
-                "(dépôt ~oct. 2027)")
-    return (f"Voie B (mouvement faible : µ = {mu:.0f} mas/an à {sig:.1f}σ < 3σ) : "
-            "NIRCam F444W 2 époques d'abord (confirmer mouvement et parallaxe, "
-            "écarter quasars et galaxies rouges), puis NIRSpec si confirmée")
+    if r["voie"] == "A" and r["rang_voie"] <= 2:
+        return ("Voie A (PM confirmé ≥ 3σ) — DDT 2027 possible (≤ 15 h) : NIRSpec "
+                "G395H/F290LP direct ; sinon GO Cycle 7 (dépôt ~oct. 2027)")
+    if r["voie"] == "A":
+        return ("Voie A (PM confirmé ≥ 3σ) — GO Cycle 7 : NIRSpec G395H/F290LP "
+                "directement, sans imagerie de pré-sélection")
+    return ("Voie B (PM faible < 3σ) — GO Cycle 7 : NIRCam F444W 2 époques "
+            "d'abord (mouvement + parallaxe), puis NIRSpec G395H si Y confirmée")
 
 
 ydf["strategie_cycle"] = [strategie(r) for _, r in ydf.iterrows()]
 
-cols = ["rang", "nom_catwise", "ra_deg", "dec_deg", "lat_ecl_deg", "W2_mag",
-        "couleur_W1_W2_limite_mag", "faible_mouvement", "pm_ra_mas_an", "e_pm_ra",
-        "pm_dec_mas_an", "e_pm_dec", "pm_total_mas_an", "pm_signif_sigma",
-        "source_pm", "mouvement_confirme",
+cols = ["rang", "rang_voie", "voie", "nom_catwise", "ra_deg", "dec_deg",
+        "lat_ecl_deg", "W2_mag", "couleur_W1_W2_limite_mag",
+        "faible_mouvement", "mouvement_confirme",
+        "pm_ra_mas_an", "pm_dec_mas_an", "pm_total_mas_an", "pm_signif_sigma",
         "fenetres_ddt_2027", "jours_ddt_2027",
-        "fenetres_go_cycle7", "jours_go_cycle7", "score_priorite", "strategie_cycle"]
+        "fenetres_go_cycle7", "jours_go_cycle7", "score_priorite",
+        "strategie_cycle"]
 ydf[cols].to_csv(OUTCSV, index=False, encoding="utf-8-sig", float_format="%.4f")
 print(f"CSV : {OUTCSV} ({len(ydf)} lignes)")
-print(f"Mouvement confirme (>= 3 sigma) : {n_conf}/28 ; faible (< 3 sigma) : {n_faible}/28")
-print(f"Plage PM des 21 confirmees : "
-      f"{ydf.loc[ydf.mouvement_confirme, 'pm_total_mas_an'].min():.0f}-"
-      f"{ydf.loc[ydf.mouvement_confirme, 'pm_total_mas_an'].max():.0f} mas/an ; "
-      f"des 7 faibles : {ydf.loc[~ydf.mouvement_confirme, 'pm_total_mas_an'].min():.0f}-"
-      f"{ydf.loc[~ydf.mouvement_confirme, 'pm_total_mas_an'].max():.0f} mas/an")
+mA = ydf["voie"].eq("A")   # recalculé après le tri (le masque pré-tri est périmé)
+mB = ydf["voie"].eq("B")
+print(f"Voie A (PM confirme >= 3 sigma) : {int(mA.sum())}/28 — "
+      f"{ydf.loc[mA, 'pm_signif_sigma'].min():.1f}"
+      f"-{ydf.loc[mA, 'pm_signif_sigma'].max():.1f} sigma ; "
+      f"PM {ydf.loc[mA, 'pm_total_mas_an'].min():.0f}"
+      f"-{ydf.loc[mA, 'pm_total_mas_an'].max():.0f} mas/an")
+print(f"Voie B (PM faible < 3 sigma)    : {int(mB.sum())}/28 — "
+      f"{ydf.loc[mB, 'pm_signif_sigma'].min():.1f}"
+      f"-{ydf.loc[mB, 'pm_signif_sigma'].max():.1f} sigma ; "
+      f"PM {ydf.loc[mB, 'pm_total_mas_an'].min():.0f}"
+      f"-{ydf.loc[mB, 'pm_total_mas_an'].max():.0f} mas/an")
 print(f"Sans fenetre Cycle 7 >= 7 j : {(ydf['jours_go_cycle7'] == 0).sum()}")
 print(f"Sans fenetre DDT 2027 >= 7 j : {(ydf['jours_ddt_2027'] == 0).sum()}")
-print("Top 5 :")
+print("Top 5 (voie A) :")
 for _, r in ydf.head(5).iterrows():
     print(f"  #{int(r.rang):2d} {r.nom_catwise:<22} W2={r.W2_mag:5.2f}"
-          f"  mu={r.pm_total_mas_an:6.1f} mas/an ({r.pm_signif_sigma:5.2f} sigma)"
+          f"  PM={r.pm_total_mas_an:6.1f} mas/an ({r.pm_signif_sigma:4.1f}σ)"
+          f"  lat_ecl={r.lat_ecl_deg:+6.1f}  DDT27={r.jours_ddt_2027:3d} j"
           f"  C7={r.jours_go_cycle7:3d} j  score={r.score_priorite:.3f}")
-print(f"Budget indicatif deux voies : A = 21 x 2,5 h = {21 * 2.5:.1f} h ; "
-      f"B = 7 x 2 x 0,6 h = {7 * 2 * 0.6:.1f} h ; C = <= 4 x 2,5 h = {4 * 2.5:.1f} h ; "
-      f"D (option) = 3 x 1,2 h = {3 * 1.2:.1f} h")
+print("Voie B (classement) :")
+for _, r in ydf[ydf["voie"].eq("B")].iterrows():
+    print(f"  #{int(r.rang):2d} {r.nom_catwise:<22} W2={r.W2_mag:5.2f}"
+          f"  PM={r.pm_total_mas_an:6.1f} mas/an ({r.pm_signif_sigma:4.1f}σ)"
+          f"  C7={r.jours_go_cycle7:3d} j  score={r.score_priorite:.3f}")
 
-# ── Figure 11 v2 — Gantt 2 panneaux : DDT 2027 vs GO Cycle 7 ─────────────────
+# ── Figure 11 v3 — Gantt 2 panneaux, couleurs = voies A/B ────────────────────
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.4, 7.2), sharey=True,
                                constrained_layout=True)
 
@@ -241,7 +278,7 @@ for ax, W_, d0, titre in [(ax1, W_ddt_sorted, D_DDT,
                           (ax2, W_c7_sorted, D_C7,
                            "GO Cycle 7 (juillet 2028 – juin 2029)")]:
     for i, (r, wl) in enumerate(zip(ydf.itertuples(), W_)):
-        color = C_ORANGE if r.mouvement_confirme else G300
+        color = C_BLUE if r.voie == "A" else C_ORANGE
         for a, b in wl:
             ax.barh(i, b - a + 1, left=a, height=0.62, color=color,
                     edgecolor="white", linewidth=0.4, zorder=3)
@@ -260,16 +297,24 @@ for ax, W_, d0, titre in [(ax1, W_ddt_sorted, D_DDT,
     ax.set_xlabel("Fenêtres ≥ 7 jours (élongation solaire 85°–135°)",
                   fontsize=10.5)
 
+# Séparatrice entre les voies A (haut) et B (bas) sur les deux panneaux.
+nA = int(maskA.sum())
+for ax in (ax1, ax2):
+    ax.axhline(nA - 0.5, color=G500, linewidth=0.8, linestyle=(0, (4, 3)),
+               zorder=2)
+
 ax1.set_yticks(range(len(ydf)))
 ax1.set_yticklabels([f"{r.nom_catwise}  (W2={r.W2_mag:.1f})" for r in ydf.itertuples()],
                     fontsize=9.5)
 ax1.invert_yaxis()
-fig.legend(handles=[Patch(color=C_ORANGE,
-                           label="Mouvement confirmé ≥ 3σ (21/28) — voie A : spectroscopie directe"),
-                    Patch(color=G300,
-                          label="Mouvement faible < 3σ (7/28) — voie B : imagerie à deux époques d'abord")],
-           loc="outside lower center", ncol=1, fontsize=9)
-fig.suptitle("Candidates Y détectées W2-only — plan de suivi JWST aligné sur les Cycles",
+fig.legend(handles=[
+    Patch(color=C_BLUE, label="Voie A — PM confirmé ≥ 3σ (21) : NIRSpec G395H direct"),
+    Patch(color=C_ORANGE, label="Voie B — PM faible < 3σ (7) : NIRCam F444W 2 époques d'abord"),
+    Patch(facecolor="white", edgecolor=G500, linestyle=(0, (4, 3)),
+          label="Séparation des voies")],
+    loc="outside lower center", ncol=1, fontsize=9)
+fig.suptitle("Candidates Y détectées W2-only — plan de suivi JWST Cycle 7 "
+             "(2 voies, correction du tour 6)",
              fontsize=14, fontweight="bold", x=0.02, ha="left")
 fig.savefig(OUTPNG, dpi=200, facecolor="white")
 plt.close(fig)
