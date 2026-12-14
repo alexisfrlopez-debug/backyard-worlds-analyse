@@ -32,7 +32,9 @@ STATE_FILE = f"{ROOT}/data/drive_sync_state.json"
 DEFAULT_FOLDER = "1MCE3NveJAbHxy7AgHP5rGOISsxW-DF7T"
 FOLDER_NAME = "Backyard Worlds Planet 9 - Analyse"
 EXCLUDE_NAMES = {"README.md"}
-EXTRA_SOURCES = [f"{ROOT}/data/schneider2026/Table1.mrt"]
+EXTRA_SOURCES = [f"{ROOT}/data/schneider2026/Table1.mrt",
+                   f"{ROOT}/work/REPRISE_PROJET.md",
+                   f"{ROOT}/work/scripts_byw.zip"]
 
 
 # ---------------------------------------------------------------- jeton OAuth
