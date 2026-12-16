@@ -63,7 +63,7 @@ S['meta'] = ParagraphStyle('Meta', fontName='FreeSerif', fontSize=9,
                            textColor=TEXT_MUTED, spaceAfter=4)
 S['h1'] = ParagraphStyle('H1', fontName='FreeSerif-Bold', fontSize=12.5,
                          leading=16, textColor=HEADER_FILL,
-                         spaceBefore=12, spaceAfter=5)
+                         spaceBefore=8, spaceAfter=4)
 S['th'] = ParagraphStyle('TH', fontName='FreeSerif-Bold', fontSize=8.0,
                          leading=10.2, textColor=colors.white)
 S['td'] = ParagraphStyle('TD', fontName='FreeSerif', fontSize=8.0, leading=10.2)
@@ -117,7 +117,7 @@ def tbl(story, header, rows, ratios):
                    TABLE_STRIPE if r % 2 == 0 else colors.white))
     t.setStyle(TableStyle(st))
     story.append(t)
-    story.append(Spacer(1, 10))
+    story.append(Spacer(1, 7))
 
 
 story = []
@@ -129,9 +129,9 @@ para(story, "16 décembre 2026 — Alexis Lopez, auteur responsable ; production
             "examiné dans son état du 10ᵉ tour — d'où son décompte « dix tours » et son "
             "prompt « tour 11 ») relevait onze faiblesses et six suggestions (P0-P5). "
             "Sept faiblesses étaient déjà traitées par les 11ᵉ-12ᵉ tours ; les quatre "
-            "restées ouvertes sont corrigées ci-dessous, chaque valeur étant reprise à "
-            "la source : recalculs depuis les CSV publiés et requête à l'archive Gaia "
-            "ESA. Aucun chiffre n'est livré sans recalcul.", 'meta')
+            "restées ouvertes sont corrigées ci-dessous, chaque valeur reprise à la "
+            "source : CSV publiés et archive Gaia ESA. Aucun chiffre n'est livré sans "
+            "recalcul.", 'meta')
 story.append(HRFlowable(width='100%', thickness=1.2, color=ACCENT,
                         spaceBefore=4, spaceAfter=10))
 
@@ -294,8 +294,8 @@ tbl(story,
         ["Erreur de parallaxe DR3 de J192402.12+181726.0",
          "« 16,94 ± 2,72 mas (DR3) » — erreur DR4 copiée sur la valeur DR3",
          "« 16,94 ± 3,36 mas (DR3) à 2,50 ± 2,72 mas (DR4) » — corrigé dans le "
-         "rapport (§ 10.5), la note RNAAS (« from 16.94 ± 3.36 to 2.50 ± 2.72 "
-         "mas ») et la réponse du tour 9 ; la chute 59 → 400 pc reste réelle",
+         "rapport (§ 10.5), la note RNAAS et la réponse du tour 9 ; la chute "
+         "59 → 400 pc reste réelle",
          "Archive Gaia ESA (TAP), source_id 4515423019506414592 : DR3 16,9410 "
          "± 3,3551 mas ; DR4 2,4676 ± 2,7212 mas (requête du 16/12/2026)"],
         ["Direction du biais W2 (dossier Phase I, 2 passages)",
@@ -362,10 +362,9 @@ tbl(story,
          "(intervalle, cassure, conditionnalité)"],
         ["reponse_evaluation_2026-12-14_tour9.pdf", "même erreur J192402 "
          "corrigée (cohérence du journal historique)"],
-        ["graphiques/01_types_spectraux.png · 04_couleur_type.png",
-         "axes gradués jusqu'à « T9,5 », limite du dictionnaire"],
-        ["scripts/tour13_coherence.py", "passe de cohérence croisée : 23 "
-         "contrôles sur les 7 PDF — PASS"],
+        ["graphiques 01 et 04 · scripts/tour13_coherence.py",
+         "axes gradués jusqu'à « T9,5 », limite du dictionnaire ; passe de "
+         "cohérence croisée : 23 contrôles sur les 7 PDF — PASS"],
         ["LISEZMOI-evaluation-projet.txt · REPRISE_PROJET.md",
          "restampés 13ᵉ tour (ordre de lecture, DOIs Zenodo, corrections)"],
         ["Zenodo v12 (10.5281/zenodo.25254331) + v13",
