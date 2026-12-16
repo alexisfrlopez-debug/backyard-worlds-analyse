@@ -19,7 +19,7 @@ from pypdf import PdfReader
 DOCS = [
     ("/home/z/my-project/download/rapport_backyard_worlds_analyse.pdf",
      "rapport",
-     39,
+     42,
      ["voie A", "Monte-Carlo", "SPHEREx", "Divulgation",
       "sans la note « significativité inférieure à 3σ »", "Euclid",
       "LSST", "Alexis Lopez", "Rustamkulov", "5 306", "12,6σ",
@@ -35,7 +35,9 @@ DOCS = [
       "> 50–≤ 130 h", "10.11", "science gratuite", "Mohandasan", "10.13",
       "251", "Figure 18", "0/62", "129 matches fiables",
       "10.12", "Figure 19", "0/6", "10.5281/zenodo.25244354",
-      "10.26131/IRSA675", "unTimely", "Essai", "229 secondes"],
+      "10.26131/IRSA675", "unTimely", "Essai", "229 secondes",
+      "10.14", "Figure 20", "130 ancrages", "61,6 pc", "0,974",
+      "2 915 candidates", "sous-naine T du halo probable"],
      ["à 9,0σ", "± 198", "Euclid Collaboration (Beaulieu", "fente fixe S1600A1",
       "s'étagent de 2,1 à 2,9σ", "PM non mesure", "Mvt mesuré",
       "non mesuré — écarter", "Douze figures", "21 n'en ont aucune",
@@ -154,6 +156,16 @@ DOCS = [
       "tour13_coherence.py", "23 contrôles", "10.5281/zenodo.25254331",
       "v13", "différée sur décision de l'auteur", "P4"],
      ["TODO", "【"]),
+    ("/home/z/my-project/download/reponse_evaluation_2026-12-16_tour18.pdf",
+     "réponse tour 18",
+     2,
+     ["consignes différées", "J133928", "910 km/s", "61,6 pc", "0,974",
+      "2 915", "96 contreparties dans 2″", "78 autres sont des étoiles de champ fortuites", "16", "10 nouvelles",
+      "130 ancrages", "91", "38", "228", "248",
+      "14 → 23", "BLOQUÉ (réseau)", "EXÉCUTÉ", "2431 → 248",
+      "incompatibilité", "sous-naine T du halo probable",
+      "SIMBAD", "9,98", "5,8 mas/an"],
+     ["TODO", "【", "à compléter", "910 km/s réels", "vitesse mesurée"]),
 ]
 
 A4_W, A4_H = 595.28, 841.89

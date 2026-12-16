@@ -35,13 +35,14 @@ DOSSIERS = [
         summary=("De la réponse à la première évaluation externe du 13 décembre "
                  "(tours 7-8) aux réponses officielles des tours 9 à 13 — dont "
                  "celle à la 4e évaluation indépendante du 16 décembre — puis aux "
-                 "journaux des empilements « science gratuite » et de leurs suites : "
-                 "chaque action est adossée à sa preuve — fichier, section ou chiffre "
-                 "recalculé."),
-        org='Journal des corrections des tours 7 à 15',
+                 "journaux des empilements « science gratuite », à la réponse à la "
+                 "5e évaluation (17e tour) et à l'exécution de ses consignes "
+                 "différées (18e session) : chaque action est adossée à sa preuve — "
+                 "fichier, section ou chiffre recalculé."),
+        org='Journal des corrections des tours 7 à 18',
         subs=['<b style="color:var(--c-text);font-weight:500">Auteur : Alexis Lopez</b> — analyse assistée Z.ai (GLM)',
-              'Chaîne : évaluations des 13, 14 et 16 décembre 2026 · tours 7 à 15'],
-        date='ÉVALUATIONS 13-16 DÉCEMBRE 2026 · TOURS 7 À 15',
+              'Chaîne : évaluations des 13, 14 et 16 décembre 2026 · tours 7 à 18'],
+        date='ÉVALUATIONS 13-16 DÉCEMBRE 2026 · TOURS 7 À 18',
         parts=[
             ('reponse_evaluation_externe.pdf',
              'Réponse à l’évaluation externe du 13/12/2026 — journal des corrections des tours 7-8'),
@@ -59,22 +60,26 @@ DOSSIERS = [
              'Journal des empilements « science gratuite » — 14e session (16/12/2026)'),
             ('journal_suites_empilements_2026-12-16.pdf',
              'Journal des suites des empilements — 15e session (16/12/2026)'),
+            ('reponse_evaluation_2026-12-16_tour17.pdf',
+             'Réponse du 17e tour (16/12/2026) — 5e évaluation : tableau « affirmation → preuve → statut » et liste du NON vérifié'),
+            ('reponse_evaluation_2026-12-16_tour18.pdf',
+             'Exécution des consignes différées — 18e session (16/12/2026) : record J133928 arbitré, balayage DR4 des 2 915 restantes, classement à 130 ancrages'),
         ],
     ),
     dict(
         out='02_rapport_analyse_note_rnaas.pdf',
         title='Rapport d’analyse &amp; note RNAAS', fs=42,
         kicker=KICKER_BASE.format(n=2),
-        summary=("Le corpus scientifique : le rapport principal (38 pages, 19 figures) — "
+        summary=("Le corpus scientifique : le rapport principal (42 pages, 20 figures) — "
                  "statistiques unifiées, cinématique, distances, Gaia DR4 durci, "
                  "Monte-Carlo, modèle hiérarchique bayésien, empilements « science "
                  "gratuite » et suites — suivi de la note RNAAS anglaise sur le "
-                 "recoupement DR4 : 120 parallaxes significatives, soumission "
+                 "recoupement DR4 : 120 puis 130 ancrages parallactiques, soumission "
                  "conditionnelle à un spectre test."),
         org='Rapport principal + note RNAAS',
         subs=['<b style="color:var(--c-text);font-weight:500">Auteur : Alexis Lopez</b> — analyse assistée Z.ai (GLM)',
               'Données : WISE · NEOWISE · CatWISE2020 · Gaia DR4 · SPHEREx DR1 · Euclid Q1'],
-        date='DÉCEMBRE 2026 · RAPPORT 38 P. · 19 FIGURES · NOTE 3 P.',
+        date='DÉCEMBRE 2026 · RAPPORT 42 P. · 20 FIGURES · NOTE 3 P.',
         parts=[
             ('rapport_backyard_worlds_analyse.pdf',
              'Rapport d’analyse des données publiques du projet (38 p., 19 figures)'),

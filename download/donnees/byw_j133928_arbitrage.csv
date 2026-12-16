@@ -1,0 +1,19 @@
+﻿test,valeur,source,statut
+d_max_vlib,61.65,calcul : d = v_lib/(4.74*mu),v_tan(550) exige d <= 61.6 pc — les 102 pc publiés donnent 910 km/s
+vtan_a_dist_publiee,910.0,4.74*mu*d_J,910 km/s confirmé
+P_vtan_sup_vlib_MC,0.974,"MC 20000 tirages (mu gaussien, d lognormale ±30%)",P(v_tan > 550) = 0.974 ; p16-p84 = 705-1165 km/s
+vtan_a_d_max,550.0,calcul,"a d_max = 61.6 pc, v_tan = 550 km/s"
+M_J_a_102pc,14.41,calcul,pour reference : sequence T3 ~ 13.3 ; T5 ~ 13.8
+M_J_a_dmax,15.51,calcul,a d_max 62 pc : M_J = 15.51 — une T3.5 de champ attendue ~13.3
+position_2016,204.867515 -51.596143,propagation PM Table 1,"position requetee a Gaia (10"" de rayon)"
+gaia_voisin_6069466539390890624,"sep=9.98"" G=16.997408 pi=0.0126829033067661±0.044168442",TAP DR4,"pm=(-5.34327759102244,-2.40454530584786) ruwe=1.0072012"
+simbad_cone15,"::script::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+query coo 204.86751468593545 -51.5961434 radius=15s frame=ICRS output.max=20 output.format=ASCII
+
+::console:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+C.D.S.  -  SIMBAD4 rel 1.8  -  2026.12",simbad.cfa.harvard.edu,reponse SIMBAD
+vizier_photometries,0 lignes,vizier.cfa.harvard.edu,"2MASS + AllWISE dans 5"" (extrait)"
+couleur_W1_W2,1.302,Table 1,T3.5 : attendu ~1.4-1.6 (sequence T) ; 1.30 = BLEU ~0.2-0.3 mag -> sous-naine possible
+vtan_a_dW2_73,651.3,calcul,a d_W2 = 73 pc : v_tan = 651 km/s — encore > 550

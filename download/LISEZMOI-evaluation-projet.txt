@@ -105,6 +105,24 @@ tableau « affirmation -> preuve -> statut » et la liste du NON vérifié —
 est reponse_evaluation_2026-12-16_tour17.pdf (4 p.). QA : verify_stats.py,
 pdf_qa.py, cohérence croisée 43 contrôles, parité FR/EN — PASS.
 
+MISE A JOUR DU 16/12/2026 (18e session, execution des consignes differees
+du 17e tour) : le record v_tan = 910 km/s de J133928 est ARBITRE
+(incompatibilite distance-photometrie — v_tan depasserait la vitesse de
+liberation locale ; sous-naine T du halo probable, rejoint la file
+métallicité) ; les 2 915 candidates non-requêtées au tour 9 sont BALAYEES
+contre Gaia DR4 : 96 contreparties, 78 fortuites rejetées par incohérence
+de mouvement propre (dont 6 à parallaxe apparente >= 3 sigma — bruit
+d'astrométrie de quiescents), 16 ancrages validés dont 10 nouvelles
+parallaxes >= 3 sigma ; le catalogue passe à 130 ancrages DR4 et le
+classement est consolidé (91 progressent / 38 reculent, top 100 : 14 ->
+23 ancrages ; figure 20 nouvelle, figure 13 régénérée, § 10.14 du rapport,
+42 p.). Aucun impact sur les listes opérationnelles (28 Y, Cycle 7 a 21
+cibles, plan sol, trio DDT — zéro chevauchement, vérifié). La réponse du
+tour est reponse_evaluation_2026-12-16_tour18.pdf (2 p., tableau « consigne
+-> preuve -> statut »). Veille : Schneider+2026 toujours non ingéré dans
+VizieR ; dépôt Zenodo v16 toujours bloqué (403 IP — l'envoi depuis un
+réseau non filtré reste documenté).
+
 Correspondance avec les fichiers d'origine (tous conservés) :
   reponse_evaluation_externe.pdf, reponse_evaluation_2026-12-14_tour9.pdf,
   reponse_evaluation_2026-12-15_tour10.pdf,

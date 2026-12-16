@@ -580,7 +580,11 @@ para(story,
      "bleutée pour un type estimé T3,5 — deux indices convergents de sous-naine T de faible "
      "métallicité, une catégorie dont le projet est devenu le spécialiste. Cette valeur "
      "dépend toutefois entièrement de la distance photométrique, elle-même biaisée pour les "
-     "objets bleus ; seule la spectroscopie tranchera. L'objet figure en bonne place dans la "
+     "objets bleus ; l'arbitrage du 18ᵉ tour (§ 10.14) montre que le couple (µ, d_J = "
+     "102 pc) est physiquement exclu — v_tan dépasserait la vitesse de libération locale "
+     "(≈ 550 km/s) avec P = 0,97 : la distance réelle est plus petite, la lecture "
+     "« sous-naine du halo » en sort renforcée, la « vitesse » disparaît. "
+     "L'objet figure en bonne place dans la "
      "liste des cibles de suivi.")
 figure(story, '07_cinematique.png',
        "Vitesse tangentielle estimée en fonction de la distance et du mouvement propre "
@@ -699,7 +703,9 @@ para(story,
      "sous-estimées pour les sous-naines bleues. Les vitesses tangentielles dérivées au "
      "chapitre 5, notamment la valeur extrême de ≈ 910 km/s, dépendent linéairement de ces "
      "distances et doivent être lues comme des estimations, pas des mesures — leur "
-     "propagation explicite par Monte-Carlo fait l'objet du § 10.6.")
+     "propagation explicite par Monte-Carlo fait l'objet du § 10.6, et le record "
+     "de 910 km/s est arbitré au § 10.14 comme incompatibilité physique "
+     "distance-photométrie.")
 para(story,
      "Enfin, l'échantillon est <b>sélectionné de façon hétérogène</b> : flipbooks inspectés "
      "à la main, requêtes indépendantes de certains bénévoles, pré-sélection par "
@@ -777,7 +783,9 @@ para(story,
      "métallicité, repérées par une vitesse tangentielle estimée supérieure à "
      "200 km/s — dont 3 au-delà de 300 km/s, jusqu'à ≈ 910 km/s pour le record de "
      "mouvement propre CWISE J133928.30−513546.8, dont la couleur bleutée (W1−W2 = "
-     "1,30 pour un type T3,5) accrédite l'origine halo.")
+     "1,30 pour un type T3,5) accrédite l'origine halo — le 18ᵉ tour (§ 10.14) "
+     "arbitre cette valeur comme une incompatibilité distance-photométrie "
+     "plutôt qu'une vitesse réelle, sans infirmer la candidature sous-naine.")
 para(story,
      "Cette file prolonge une veine déjà occupée : Burgasser et al. (2025) ont "
      "confirmé par spectroscopie des sous-naines froides découvertes via Backyard "
@@ -1105,7 +1113,11 @@ para(story,
      "corrigé est physiquement cohérent avec les deux régimes : <b>86 des 120 "
      "ancrages reculent, 33 progressent, 1 reste en place</b>, pour un écart "
      "médian de 225 places et un maximum de 1 756 — 89 des 120 étant plus "
-     "lointaines en Gaia qu'en photométrie, leur proximité se dégrade. Les "
+     "lointaines en Gaia qu'en photométrie, leur proximité se dégrade. "
+     "<b>Extension du 18ᵉ tour</b> : le balayage des 2 915 candidates "
+     "restantes (§ 10.14) ajoute 10 ancrages ≥ 3σ, tous des L proches ; sur "
+     "les 130 ancrages, 91 progressent, 38 reculent, 1 reste stable "
+     "(médiane 228), le top 100 passant de 14 à 23 ancrages. Les "
      "bascules extrêmes concentrent l'anomalie déjà connue : "
      "J213116.50-125010.1 (700<sup>e</sup> → 2 456<sup>e</sup>), "
      "J010004.35-494635.9 (402<sup>e</sup> → 1 900<sup>e</sup>) et "
@@ -1235,7 +1247,9 @@ para(story,
      "Trois enseignements. D'abord, la file des 18 candidates sous-naines du § 10.2 "
      "résiste : aucune ne voit sa probabilité de dépasser 200 km/s tomber sous 0,52, "
      f"et {mc_sn['P_sup200_ge_090']} d'entre elles — jusqu'au record de la zone, "
-     "J133928.30−513546.8 (910 km/s nominaux, intervalle p16-p84 de 688 à 1 202) — "
+     "J133928.30−513546.8 (910 km/s nominaux, intervalle p16-p84 de 688 à 1 202 ; "
+     "arbitré au § 10.14 : la borne photométrique est physiquement incompatible, "
+     "la distance est surestimée) — "
      "restent au-dessus du seuil dans au moins 90 % des tirages. Ensuite, la frontière "
      "est nette : parmi les 32 candidates nominativement entre 150 et 200 km/s, une "
      "seule franchit le seuil avec une probabilité d'au moins 50 % — le seuil ne "
@@ -1776,6 +1790,98 @@ para(story,
      "(§ 10.9, proposition EN, DDT, dossier de préparation) ; « "
      "pré-enregistrement effectif » requalifié en horodatage public (§ 10.10). "
      "Les journaux conservent les valeurs périmées avec leur provenance.")
+
+# ================================================================ 10.14
+sous_titre(story, '10.14 Dix-huitième session : consignes différées — le record arbitré, les 2 915 balayées')
+t18_j13 = json.load(open('/home/z/my-project/data/tour18_j133928_arbitrage.json'))
+t18_bal = json.load(open('/home/z/my-project/data/tour18_dr4_balayage.json'))
+t18_cla = json.load(open('/home/z/my-project/data/tour18_classement_130.json'))
+para(story,
+     "La liste du « NON vérifié » du 17ᵉ tour était un engagement : les "
+     "points exécutables depuis l'environnement sont traités à la session "
+     "suivante, avec la même discipline de preuve — chaque valeur ci-dessous "
+     "est recalculable ou traçable à une requête datée.")
+para(story,
+     "<b>(1) Le record de J133928 arbitré : une incompatibilité, pas une "
+     "vitesse.</b> Le couple (µ = 1 882 ± 174 mas/an, d_J = 102 pc) donne "
+     "v_tan = 910 km/s — au-delà de la vitesse de libération locale "
+     "(≈ 550 km/s à R₀). Le PM est celui de la publication (11,0σ, source 11 : "
+     "ajustement sur détections individuelles) : l'arbiter n'est pas le "
+     "mouvement mais la distance. Test de cohérence exécuté "
+     "(<i>byw_j133928_arbitrage.csv</i>) : à d ≤ 61,6 pc l'objet reste lié à "
+     "la Galaxie (v_tan ≤ 550) ; à d_W2 = 73 pc il faudrait déjà 651 km/s — "
+     "les deux distances photométriques sont donc exclues, la distance "
+     "réelle est probablement plus petite encore. À la borne physique, "
+     "M_J = 15,5 — sous-lumineux de ~2 mag pour une T3.5 de champ — et sa "
+     "couleur W1−W2 = 1,30 est bleue d'environ 0,2-0,3 mag sur la séquence T "
+     "(médiane T : 1,51). Recoupements externes exécutés ce jour : SIMBAD "
+     "(miroir Harvard, cône 15″) ne connaît pas l'objet ; Gaia DR4 (cône 10″ "
+     "sur la position propagée 2016,0) ne le voit pas non plus — la seule "
+     "source du champ est une étoile de fond quiescente à 9,98″ (PM 5,8 "
+     "mas/an). <b>Lecture retenue</b> : candidate <b>sous-naine T du halo "
+     "probable</b> — PM record, couleur bleue, M_J anormalement faible — dont "
+     "la distance photométrique est surestimée ; le chiffre 910 km/s est "
+     "requalifié en « borne photométrique incompatible » et retiré des "
+     "usages comme vitesse. Monte-Carlo sur le couple (µ, d) : "
+     "P(v_tan > 550 km/s) = 0,974 [705-1 165 km/s à 68 %]. Seule la "
+     "spectroscopie tranche — l'objet rejoint la file métallicité du plan "
+     "sol (§ 10.3) au même titre que les 18 sous-naines candidates.")
+para(story,
+     "<b>(2) Les 2 915 candidates restantes balayées contre Gaia DR4.</b> "
+     "Le 9ᵉ tour n'avait requêté que les 177 candidates dotées d'une "
+     "photométrie Gaia dans la Table 1 ; le chantier séparé inscrit au "
+     "journal est exécuté : cônes de 2″ sur les positions propagées à "
+     "l'époque DR4 (2016,0), requêtes ADQL groupées "
+     f"({t18_bal['balayees']} candidates, 30 requêtes, reprise sur incident "
+     "— <i>byw_gaia_dr4_balayage_complet.csv</i>). Résultat : "
+     f"{t18_bal['avec_contrepartie_2as']} contreparties dans 2″, dont "
+     f"<b>{t18_bal['ancre_pm_coherent']} seulement partagent le mouvement du "
+     "candidat</b> — les "
+     f"{t18_bal['fortuites_rejetees_pm_incoherent']} autres sont des étoiles "
+     "de champ fortuites (leurs « parallaxes » de 0,4-1,9 mas sont des bruits "
+     "d'astrométrie de quiescents : le contrôle de cohérence du mouvement, "
+     "absent du 9ᵉ tour, est ici obligatoire — six contreparties à π/σ ≥ 3 "
+     "ont été rejetées par ce seul test). "
+     f"<b>{t18_bal['parallaxes_s3sigma_pm_coherent']} nouvelles parallaxes "
+     "significatives (≥ 3σ)</b> dont "
+     f"{t18_bal['parallaxes_s5sigma_pm_coherent']} à ≥ 5σ : toutes portent le "
+     "drapeau « unreliable astrometry » (G ≈ 21, la limite), toutes sont des "
+     "L0-L4,5 à ≤ 120 pc — le catalogue passe de 120 à "
+     f"<b>{t18_bal['total_ancrages_3sigma_catalogue']} ancrages DR4</b>.")
+para(story,
+     "<b>(3) Le classement consolidé sur les 130 ancrages.</b> Substitution "
+     "des distances Gaia par nom (protocole du 17ᵉ tour) sur les "
+     f"{t18_cla['ancrages_total']} ancrages : {t18_cla['progressent']} "
+     f"progressent, {t18_cla['reculent']} reculent, {t18_cla['stables']} "
+     f"stable (médiane |Δrang| {t18_cla['mediane_absdrang']:.0f}) — "
+     "les dix nouvelles ancrages, toutes proches, progressent massivement "
+     "au classement ; l'ancrage « discordant » J213116 remonte de la "
+     f"{t18_cla['max_drang']['avant']}ᵉ à la {t18_cla['max_drang']['apres']}ᵉ "
+     "place (sa parallaxe Gaia le rapproche : la lecture « sous-naine "
+     "lointaine » s'affaiblit au profit de la parallaxe). Le top 100 du "
+     "classement gagne des ancrages : "
+     f"{t18_cla['top100_ancrages'][0]} → {t18_cla['top100_ancrages'][1]} "
+     "(figure 13 régénérée, figure 20 nouvelle ; le rapport médian des "
+     "nouvelles ancrages, 0,88, est cohérent avec le régime proche du "
+     "9ᵉ tour).")
+para(story,
+     "<b>(4) Veille du jour.</b> VizieR (miroir CfA, requêtes réelles) : le "
+     "catalogue Schneider+2026 reste <b>non ingéré</b> au 16/12/2026 — la "
+     "recherche « Backyard Worlds » ne retourne que les 10 catalogues "
+     "historiques (Kiwy 2022 à Kirkpatrick 2024) ; Zenodo répond toujours "
+     "403 « unusual traffic » (blocage IP réseau, deux sondes espacées) : "
+     "le dépôt v16 du 17ᵉ tour reste différé, la recette d'envoi est "
+     "consignée ; IRSA reste injoignable (TCP 443 en timeout : filtrage "
+     "réseau § 10.4) — unTimely et les produits Euclid MER attendent un "
+     "environnement joignant IRSA. Le GAIA DR4, VizieR CfA, SIMBAD, MAST et "
+     "arXiv répondent normalement depuis cet environnement.")
+figure(story, "20_dr4_balayage_complet.png",
+       "Dix-huitième session. Gauche : statut des 2 915 candidates balayées "
+       "au tour 18 (aucune contrepartie / fortuite à PM incohérent / ancre "
+       "PM cohérent / dont ≥ 3σ). Droite : rapport des distances "
+       "photométrique/Gaia des 10 nouvelles ancrages (médiane 0,88) contre "
+       "les ancrages proches du tour 9 — le régime proche est renforcé, pas "
+       "déplacé.")
 
 # ================================================================ 11. Conclusion
 chapter(story, '11. Conclusion et perspectives')
