@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-16",
+ "methode": "parallaxes DR4 des primaires (TAP ESA, cône 2″ sur les coordonnées des tables comovers1/2 du source LaTeX) ; distance secondaire = 1000/parallaxe corrigée du biais tentatif ; M_W2 = W2 − 5·log10(d/10)",
+ "n_systemes": 37,
+ "n_apparies": 28,
+ "n_parallaxe_3sigma": 28,
+ "n_parallaxe_5sigma": 28,
+ "n_echecs": 9,
+ "n_secondaires_deja_ancrage_gaia": 3,
+ "n_nouvelles_ancres_3sigma": 25,
+ "n_nouvelles_ancres_T": 7,
+ "types_T_gagnes": "23.5–27.5",
+ "coherence_litterature": {
+  "n_compare": 27,
+  "ecart_median_pc": 0.2642521147681407
+ },
+ "sequence_MW2": {
+  "ancres_gaia_L": {
+   "n": 120,
+   "pente": 0.08376810739829925,
+   "intercept": 8.924228690430109,
+   "rms": 0.6764856358156089,
+   "plage_types": "10.0–16.0"
+  },
+  "etendue_L_plus_T_comobiles": {
+   "n": 145,
+   "pente": 0.17532206036707865,
+   "intercept": 7.859829925126661,
+   "rms": 0.70289280510124,
+   "plage_types": "10.0–27.5"
+  }
+ },
+ "interpretation": "Les primaires de 28 systèmes portent une parallaxe DR4 ≥ 3σ : leurs secondaires — dont 7 naines T sans parallaxe Gaia propre — héritent d'une distance parallactique indépendante de Gaia-direct. La séquence M_W2(type) s'étend de 10.0–16.0 à 10.0–27.5 ; le fit étendu (pente 0.18 mag/sous-type, RMS 0.70 mag) reste proche du fit L seul : le caveat « aucun ancrage parallaxique pour les T » du dossier est levé.",
+ "binaires_larges": {
+  "note": "les 9 binaires candidates (18 composantes) ne sont PAS ancrables par cette voie : les deux composantes sont des objets rouges L/T que Gaia ne détecte pas (17/18 sans parallaxe ; seule J182241.97+013819.2A en porte une, 12,35 mas à 13,8σ → d = 81 pc, qui ancre sa composante B). La stratégie « parallaxe du primaire » vaut pour les 28 comobiles à primaire K/M brillant, pas pour les binaires rouge-rouge."
+ }
+}

@@ -241,7 +241,7 @@ kpi_row(story, [
     ('36', 'requêtes cône MAST exécutées (PM-conscientes)'),
     ('0', 'doublon JWST sur les candidates'),
     ('28 + 7', 'cibles au format d\u2019import APT (PM renseignés)'),
-    ('≈ 72,6 h', 'budget Cycle 7 deux voies (catégorie Medium ≤ 75 h)'),
+    ('≈ 91,9 h', 'budget Cycle 7 (catégorie Medium, > 50–≤ 130 h)'),
 ])
 para(story,
      "La proposition GO Cycle 7 (28 candidates naines Y, NIRCam F444W puis "
@@ -428,7 +428,7 @@ bullets(story, [
     "<b>À saisir dans l'ETC officiel (une fois l'appel publié)</b> — la "
     "feuille de saisie est livrée dans "
     "<i>byw_etc_jdox_saisie.csv</i> (une ligne par calcul JDox : spectroscopie "
-    "des 15 cibles de la voie A + époques NIRCam, avec par cible la densité de "
+    "des 21 cibles de la voie A + époques NIRCam, avec par cible la densité de "
     "flux, le fond, la trame et le S/N attendu ; à étendre aux calculs "
     "d'acquisition WATA-CLEAR du tour 12) ; la recette : classeur "
     "« NIRSpec Fixed Slit », G395H/F290LP, fente S200A1 (la fente du "
@@ -538,7 +538,8 @@ bullets(story, [
     "fin mars 2027) ; consolidation des mouvements propres par empilement "
     "UNWISE/NEOWISE ; écran MAST refait sur le portail (dont J065229) ; "
     "décision du pilote DDT refondé (trio le plus rouge) ; coordination "
-    "avec l'équipe Backyard Worlds (engagée en décembre 2026).",
+    "avec l'équipe Backyard Worlds (courriel préparé, non envoyé — décembre "
+    "2026 ; l'envoi dépend du compte de l'auteur).",
 ])
 
 # ---------------------------------------------------------------- 5
@@ -584,7 +585,7 @@ refs = [
     "Mast.Caom.Cone ; programme JWST GO-2124 (Faherty et al., Nature 2024) "
     "utilisé comme cible de contrôle de l'écran.",
     "Schneider, A. C., et al. 2026, arXiv:2604.01323 — catalogue source des "
-    "28 candidates Y et des 22 ancrages Gaia.",
+    "28 candidates Y et des 120 ancrages Gaia DR4 (171 appariements).",
 ]
 for r in refs:
     story.append(Paragraph(r.replace(' — ', '\u00A0— '), S['ref']))

@@ -211,25 +211,28 @@ def fr(x, dec=2):
 # ---------------------------------------------------------------- donnees
 jw = pd.read_csv(CSV_JW, encoding='utf-8-sig')
 ROOT = '/home/z/my-project'
-liste12 = pd.read_csv(f'{ROOT}/download/donnees/byw_cycle7_liste_tour12.csv',
+liste17 = pd.read_csv(f'{ROOT}/download/donnees/byw_cycle7_liste_tour17.csv',
                       encoding='utf-8-sig')
 jours = jw['jours_go_cycle7']
 tot_min, tot_med, tot_max = int(jours.min()), jours.median(), int(jours.max())
 n_conf = int(jw['mouvement_confirme'].sum())
 n_faible = len(jw) - n_conf
 assert (n_conf, n_faible) == (21, 7), (n_conf, n_faible)
-N_A12 = len(liste12)
+N_A17 = len(liste17)
+assert N_A17 == 21, N_A17
 H_SPEC, H_IMG, H_MIRI = 2.5, 0.6, 1.2
-bA = N_A12 * H_SPEC + N_A12 * H_IMG
+bA = N_A17 * H_SPEC + N_A17 * H_IMG
 bB = n_faible * 4 * H_IMG
 bC = 3 * H_SPEC
 bCONT = H_SPEC
 bD = 3 * H_MIRI
-TOT12 = bA + bB + bC + bCONT
-assert abs(TOT12 - 73.3) < 0.05, TOT12
-print(f"Cycle 7 (tour 12) : {len(jw)} candidates ; fenêtres {tot_min}-{tot_max} j "
-      f"(médiane {tot_med:.0f}) ; voie A : {N_A12} de {n_conf} ; "
-      f"budget A(snapshots)+B(4 époques)+C+contingence = {TOT12:.1f} h")
+TOT17 = bA + bB + bC + bCONT
+assert abs(TOT17 - 91.9) < 0.05, TOT17
+assert 50.0 < TOT17 <= 130.0          # catégorie Medium, barème Cycle 6 (JDox 20/07/2026)
+print(f"Cycle 7 (tour 17) : {len(jw)} candidates ; fenêtres {tot_min}-{tot_max} j "
+      f"(médiane {tot_med:.0f}) ; voie A : {N_A17} de {n_conf} ; "
+      f"budget A(snapshots)+B(4 époques)+C+contingence = {TOT17:.1f} h "
+      f"(+MIRI {bD:.1f} h = {TOT17 + bD:.1f} h) — catégorie Medium > 50–≤ 130 h")
 
 # ---------------------------------------------------------------- story
 story = []
@@ -239,8 +242,8 @@ story.append(HRFlowable(width='100%', thickness=1.2, color=ACCENT,
                         spaceBefore=0, spaceAfter=12))
 kpi_row(story, [
     ('28', 'candidates Y W2-only (24 sans spectre public)'),
-    ('15 / 7 / 6', 'sélectionnées (voie A) / imagerie d’abord (B) / en réserve'),
-    ('73,3 h', 'temps demandé (catégorie Medium ≤ 75 h)'),
+    ('21 / 7', 'spectroscopie directe (voie A) / imagerie d’abord (B)'),
+    ('91,9 h', 'temps demandé (catégorie Medium, > 50–≤ 130 h)'),
     ('4 époques', 'phasées sur le facteur de parallaxe (voie B)'),
 ])
 para(story,
@@ -264,21 +267,21 @@ data_table(story, ['Rubrique', 'Détail'], [
      "phasées parallaxe) · option MIRI F770W "
      "hors demande"],
     ['Cibles', "28 candidates Y détectées uniquement en bande W2 "
-               "(CatWISE2020) : 21 à mouvement confirmé (≥ 3σ), dont les 15 "
-               "mieux classées par le modèle de couleur recalibré forment la "
-               "voie A, 7 à mouvement faible (< 3σ) la voie B et 6 restent en "
-               "réserve ; 24 n'ont aucun spectre public, "
-               "3 portent déjà un spectre SPHEREx basse résolution (Cepeda-Arroita "
-               "& Rebolo 2026)"],
+               "(CatWISE2020) : 21 à mouvement confirmé (≥ 3σ) forment la "
+               "voie A (spectroscopie NIRSpec directe), 7 à mouvement faible "
+               "(< 3σ) la voie B (imagerie d'abord) ; 24 n'ont aucun spectre "
+               "public, 3 portent déjà un spectre SPHEREx basse résolution "
+               "(Cepeda-Arroita & Rebolo 2026)"],
     ['Temps demandé',
-     "73,3 h : A ≈ 46,5 h (15 spectres NIRSpec + 15 snapshots d'acquisition "
+     "91,9 h : A ≈ 65,1 h (21 spectres NIRSpec + 21 snapshots d'acquisition "
      "NIRCam F444W) + B ≈ 16,8 h (7 × 4 époques NIRCam phasées sur le facteur "
-     "de parallaxe) + C ≈ 7,5 h (suivi NIRSpec de 3 cibles B confirmées, "
+     "de la parallaxe) + C ≈ 7,5 h (suivi NIRSpec de 3 cibles B confirmées, "
      "positions connues des époques B) + 2,5 h de contingence (une revisite) ; "
-     "75 h est la frontière Medium/Large (Medium : > 25–≤ 75 h, accès exclusif "
-     "de 12 mois par défaut) : le programme vise la catégorie Medium ; "
-     "l'option D ≈ 3,6 h (MIRI) n'est pas chiffrée dans la demande — "
-     "estimations à confirmer par l'ETC et l'APT"],
+     "catégorie Medium du cycle 6 : > 50–≤ 130 h, accès exclusif de 12 mois "
+     "par défaut, 5 pages (JDox « JWST General Observer (GO) Proposals », "
+     "publié le 20/07/2026, consulté le 16/12/2026) ; "
+     "l'option D ≈ 3,6 h (MIRI ; total 95,5 h) n'est pas chiffrée dans la "
+     "demande — estimations à confirmer par l'ETC et l'APT"],
     ['Fenêtre d\u2019exécution',
      "1<sup>er</sup> juillet 2028 – 30 juin 2029 (période GO du cycle 7)"],
     ['Dépôt', "attendu vers fin septembre – octobre 2027 (analogie cycle 6 : "
@@ -304,10 +307,11 @@ para(story,
      "d'un mouvement propre mesuré (150 à 1 202 mas/an) : 21 atteignent la "
      "confirmation (≥ 3σ) — une significativité qui exclut quasars et galaxies rouges, "
      "extragalactiques et donc immobiles — tandis que 7 restent de faible "
-     "significativité (< 3σ). Nous demandons 73,3 heures au cycle 7 pour (i) "
-     "spectroscopier les 15 candidates confirmées les mieux classées — "
-     "classement du modèle de couleur recalibré sur l'étalon-or externe, deux "
-     "exceptions documentées sur indices spectroscopiques — chacune précédée "
+     "significativité (< 3σ). Nous demandons 91,9 heures au cycle 7 pour (i) "
+     "spectroscopier les 21 candidates confirmées — classement du modèle de "
+     "couleur recalibré sur l'étalon-or externe, la seule exclusion "
+     "documentée étant spectroscopique (J010951 : T8 au spectre SPHEREx, "
+     "voie B) — chacune précédée "
      "d'un snapshot d'acquisition NIRCam F444W puis suivie d'un spectre NIRSpec "
      "G395H/F290LP — type spectral, température effective, place dans la séquence "
      "des naines Y —, (ii) acquérir quatre époques d'imagerie NIRCam F444W sur les 7 "
@@ -380,16 +384,10 @@ para(story,
      "détecté à ~19,8, mouvements jusqu'à 1 202 mas/an) ; P(Y) ne dépasse "
      "50 % qu'au-delà de W1−W2 ≈ 4,1, plus rouge que toutes les limites du "
      "fichier — d'où le cadrage en intervalle et une liste classée par le "
-     "même modèle. Chaque spectre tranche une candidate ; aucun nombre n'est "
-     "promis. (Le contrôle interne aux 3 candidates typées SPHEREx est "
-     "relativisé : 0,3 Y attendu sous le modèle recalibré contre 2 « Y0 » "
-     "déclarées par les fits basse résolution — soit les vraies couleurs sont "
-     "plus rouges que les limites, soit les fits sur appellent les Y ; le "
-     "modèle dimensionne, le spectre type.) "
-     "de la file. Chaque spectre tranche ; aucun nombre n'est promis. (La "
-     "validation sur 3 objets typés SPHEREx est relativisée par les auteurs "
-     "eux-mêmes : ~6 vraies Y attendues sur 15 typées Y par leur fit basse "
-     "résolution.) La spectroscopie demandée reste le seul typage.")
+     "même modèle — dont la contamination estimée par les auteurs du spectre "
+     "étalon (~6 vraies Y attendues sur 15 typées Y par leur fit basse "
+     "résolution) est intégrée. Chaque spectre tranche ; aucun nombre n'est "
+     "promis.")
 
 # ---------------------------------------------------------------- 3
 chapter(story, '3. Objectifs')
@@ -438,12 +436,15 @@ para(story,
      f"<i>byw_y_jwst_cycle7_plan.csv</i>.")
 
 c_rows = []
-for _, r in jw.head(8).iterrows():
+jw_sel = jw.merge(liste17[['nom_catwise', 'rang_PY']],
+                        on='nom_catwise', how='inner')
+jw_sel = jw_sel.sort_values('rang_PY')
+for _, r in jw_sel.head(8).iterrows():
     prem = str(r['fenetres_go_cycle7']).split(' ; ')[0]
     prem = prem.split(' (')[0]
     col = str(r['couleur_W1_W2_limite_mag']).replace('.', ',')
     c_rows.append([
-        str(int(r['rang'])),
+        str(int(r['rang_PY'])),
         str(r['nom_catwise']),
         fr(r['W2_mag']),
         col,
@@ -461,7 +462,7 @@ data_table(story,
                    "confirmé — voie A) et leur première fenêtre de visibilité dans "
                    "la période GO du cycle 7 (élongation solaire 85°–135°). "
                    "Mouvements propres et significativités : Table 1 de Schneider "
-                   "et al. 2026. La n° 8 (J162509) porte déjà un spectre SPHEREx "
+                   "et al. 2026. La n° 19 (J162509) porte déjà un spectre SPHEREx "
                    "basse résolution (Y0 ; Cepeda-Arroita & Rebolo 2026) — conservée "
                    "au plan pour la résolution R ≈ 2 700 nécessaire au typage.",
            aligns=['c', 'l', 'c', 'c', 'c', 'c', 'c', 'c', 'c'])
@@ -471,17 +472,22 @@ chapter(story, '5. Plan d\u2019observation et budget de temps')
 para(story,
      "Le programme suit deux voies parallèles, ordonnées par la significativité des "
      "mouvements propres déjà mesurés et classées par le modèle de couleur "
-     "recalibré. <b>Voie A — spectroscopie référencée par snapshot</b> : les 15 "
-     "candidates retenues (sur 21 à mouvement confirmé ; 224 à 1 202 mas/an) "
+     "recalibré. <b>Voie A — spectroscopie référencée par snapshot</b> : les 21 "
+     "candidates confirmées (224 à 1 202 mas/an) "
      "reçoivent chacune un snapshot d'acquisition NIRCam F444W puis, à quelques "
      "semaines, un spectre NIRSpec G395H/F290LP en fente fixe S200A1 — la fente "
      "du précédent GO-2124, la fente large S1600A1 étant réservée aux sources "
      "brillantes et aux séries temporelles — le réglage éprouvé sur "
      "les naines Y les plus froides ; deux heures sur source (visite de ≈ 2,5 h) "
      "délivrent un rapport signal-bruit d'environ 100 par élément de "
-     "résolution d'après le modèle photonique du dossier de préparation, "
-     "cohérent avec le repère de sensibilité JDox publié (budget de bruit par "
-     "cible livré). "
+     "résolution sur le continuum à 4,0 µm d'après le modèle photonique du "
+     "dossier de préparation, cohérent avec le repère de sensibilité JDox "
+     "publié (budget de bruit par cible livré) ; dans la bande CH₄ à "
+     "3,3 µm — celle qui type —, les 123 spectres SPHEREx recoupés mesurent "
+     "un flux de 7 à 11 % du continuum : le S/N par élément y tombe à "
+     "≈ 7-11, soit une détection de profondeur combinée ≈ 10-30σ par visite "
+     "de 2 h — le chiffre qu'un referee demandera (17ᵉ tour, "
+     "<i>byw_spherex_couleur_type.csv</i>). "
      "<b>Voie B — astrométrie d'abord</b> : les 7 candidates à mouvement faible "
      "(< 3σ, 150 à 382 mas/an) reçoivent quatre époques NIRCam en bande F444W, "
      "<i>phasées sur le facteur de parallaxe</i> — les dates sont optimisées par "
@@ -525,11 +531,11 @@ data_table(story,
            ['Composante', 'Configuration', 'Cibles', 'Temps unitaire', 'Total'],
            [
                ['A — Spectroscopie',
-                'NIRSpec G395H/F290LP, fente S200A1', '15 (sur 21 PM ≥ 3σ)',
-                '≈ 2,5 h (2 h sur source)', '≈ 37,5 h'],
+                'NIRSpec G395H/F290LP, fente S200A1', '21 (PM ≥ 3σ)',
+                '≈ 2,5 h (2 h sur source)', '≈ 52,5 h'],
                ['A’ — Snapshots d’acquisition',
-                'NIRCam F444W, position référencée', '15 (mêmes cibles)',
-                '≈ 0,6 h', '≈ 9,0 h'],
+                'NIRCam F444W, position référencée', '21 (mêmes cibles)',
+                '≈ 0,6 h', '≈ 12,6 h'],
                ['B — Imagerie astrométrique',
                 'NIRCam F444W, 4 époques phasées parallaxe', '7 (PM < 3σ)',
                 '≈ 0,6 h par époque', '≈ 16,8 h'],
@@ -541,27 +547,29 @@ data_table(story,
                ['D — Option MIRI (les plus rouges)',
                 'MIRI F770W, W1−W2 > 3,5', '3 (option, non chiffrée)',
                 '≈ 1,2 h', '≈ 3,6 h'],
-               ['<b>Total A+A’+B+C+cont.</b>', '—', '15 + 7 + 3 + 1', '—', '<b>≈ 73,3 h</b>'],
+               ['<b>Total A+A’+B+C+cont.</b>', '—', '21 + 7 + 3 + 1', '—', '<b>≈ 91,9 h</b>'],
            ],
            [0.20, 0.30, 0.13, 0.20, 0.17],
-           caption="Budget de temps indicatif (pré-ETC), 12ᵉ tour : liste de "
-                   "spectroscopie resserrée à 15 (modèle de couleur recalibré), "
+           caption="Budget de temps indicatif (pré-ETC), 17ᵉ tour : voie A rétablie "
+                   "à 21 cibles confirmées — le resserrement à 15 du 12ᵉ tour "
+                   "reposait sur la limite Medium de 75 h, périmée ; le barème "
+                   "du cycle 6 (JDox, publié par le STScI le 20/07/2026, "
+                   "consulté le 16/12/2026) place la catégorie Medium à "
+                   "> 50–≤ 130 h, accès exclusif de 12 mois, 5 pages —, "
                    "snapshot d'acquisition par cible spectroscopique, quatre "
                    "époques phasées parallaxe pour la voie B, une revisite de "
-                   "contingence budgétée. Le programme reste en "
-                   "catégorie Medium (> 25–≤ 75 h, accès exclusif de 12 mois par "
-                   "défaut) ; le temps non consommé est rendu à l'observatoire, et "
-                   "l'option MIRI (D) n'est pas chiffrée "
+                   "contingence budgétée. Le temps non consommé est rendu à "
+                   "l'observatoire, et l'option MIRI (D) n'est pas chiffrée "
                    "dans la demande.",
            aligns=['l', 'l', 'c', 'c', 'c'])
 para(story,
      "Trois garde-fous structurants. D'abord, la séparation des voies protège le "
-     "temps télescope : les 15 cibles à mouvement confirmé ne risquent pas "
+     "temps télescope : les 21 cibles à mouvement confirmé ne risquent pas "
      "l'échec astrométrique — leur mouvement est déjà mesuré — et aucune heure de "
      "NIRSpec n'est engagée sur la voie B avant que l'imagerie n'ait écarté les "
      "contaminants ; l'échec d'une cible de la voie B ne coûte que des visites "
-     "d'imagerie (≈ 2,4 h), et les 6 candidates en réserve absorbent les "
-     "décisions de déscope. Ensuite, les composantes sont échelonnables : les "
+     "d'imagerie (≈ 2,4 h), et la revisite de contingence budgétée absorbe "
+     "les échecs résiduels de placement. Ensuite, les composantes sont échelonnables : les "
      "fenêtres de visibilité s'étalent sur toute l'année GO, ce qui lisse la charge "
      "et laisse une marge de replanification si une époque est manquée. Enfin, une "
      "demande de temps discrétionnaire du directeur (DDT, une quinzaine d'heures "
@@ -571,8 +579,8 @@ para(story,
      "mouvement confirmé, fenêtres 2027 de 217 à 365 jours) — testerait le "
      "modèle de rendement qui dimensionne cette demande : 1 [0-3] Y attendues "
      "sous le modèle recalibré ; une Y0 confirmée soutient le scénario censuré "
-     "et la voie A à 15 cibles, un trio tout-T plaide pour un déscope vers les "
-     "6-8 plus rouges — dans les deux cas, les spectres convertissent une "
+     "et la voie A à 21 cibles, un trio tout-T plaide pour un déscope vers les "
+     "plus rouges — dans les deux cas, les spectres convertissent une "
      "statistique de couleur en types avant l'échéance du cycle 7 (≈ fin "
      "septembre 2027). Contexte factuel : SPHEREx livre des naines "
      "froides (Rustamkulov et al. 2026 ; Cepeda-Arroita & Rebolo 2026 : 452 "
@@ -628,7 +636,7 @@ bullets(story, [
     "programmes GO-2124 et 2302 ciblaient d'autres objets : « zéro doublon JWST » "
     "ne vaut cependant pas « jamais observées » — trois candidates portent déjà "
     "un spectre SPHEREx basse résolution (Cepeda-Arroita & Rebolo 2026 : J010951 "
-    "T8, J162509 Y0 — n° 8 du plan —, J194325 Y0) : l'échantillon n'est pas "
+    "T8, J162509 Y0 — n° 19 du plan —, J194325 Y0) : l'échantillon n'est pas "
     "« inédit » au sens strict, mais aucune n'a de spectre R ≈ 2 700 public, et "
     "24 des 28 n'ont aucun spectre du tout. L'écran de duplication MAST a été repassé en décembre 2026 en tenant "
     "compte des mouvements propres réels — cônes élargis de 20 à 35 secondes d'arc "
@@ -714,18 +722,21 @@ para(story,
      "formulée de manière compatible avec le double anonymat de l'appel. Mise à "
      "jour du 12ᵉ tour (16/12/2026) : stratégie d'acquisition (snapshots NIRCam + "
      "pointages aveugles référencés), quatre époques phasées parallaxe pour la "
-     "voie B, liste de spectroscopie resserrée à 15 par le modèle de couleur "
-     "recalibré, ancre ETC réconciliée avec le repère publié, plan de réduction "
+     "voie B, ancre ETC réconciliée avec le repère publié, plan de réduction "
      "ajouté ; le protocole d'anonymisation (retirer noms d'auteurs et liens de "
-     "dépôt de la version soumise) est détaillé dans le dossier de préparation.")
+     "dépôt de la version soumise) est détaillé dans le dossier de préparation. "
+     "Mise à jour du 17ᵉ tour (16/12/2026) : voie A rétablie à 21 cibles "
+     "confirmées après re-sourçage du barème des catégories GO du cycle 6 "
+     "(JDox, publié le 20/07/2026 : Medium > 50–≤ 130 h) — l'ancienne limite "
+     "de 75 h datait des cycles 1-3.")
 
 # ---------------------------------------------------------------- 10
 chapter(story, '10. Prochaines étapes')
 bullets(story, [
     "Exécuter l'Exposure Time Calculator pour chaque cible : rapport signal-bruit "
     "astrométrique F444W (voie B) et spectres G395H par élément de résolution "
-    "(voies A et C), afin de consolider les 73,3 h demandées (catégorie Medium "
-    "visée) ; les tests WATA-CLEAR s'ajoutent à la feuille de saisie JDox.",
+    "(voies A et C), afin de consolider les 91,9 h demandées (catégorie Medium "
+    "> 50–≤ 130 h) ; les tests WATA-CLEAR s'ajoutent à la feuille de saisie JDox.",
     "Construire le squelette APT : liste de cibles (mouvements propres et époque "
     "renseignés dans les fichiers d'import livrés), modes, motifs de dither, "
     "contraintes à quatre époques phasées parallaxe, snapshots d'acquisition et "

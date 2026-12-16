@@ -11,7 +11,9 @@ diverger d'un document à l'autre — exigence de la 4e évaluation, section
 Contrôles :
   1. Trio DDT : flux 28,5 / 36,7 / 50,1 µJy et S/N 80-106 (CSV de référence
      byw_y_jwst_etc_apt.csv) contre DDT, dossier Phase I, propositions, rapport ;
-  2. budget Cycle 7 : 73,3 h partout (propositions FR/EN, rapport) ;
+  2. budget Cycle 7 : 91,9 h partout (propositions FR/EN, rapport) et
+     catégorie Medium > 50–≤ 130 h (barème cycle 6 re-sourcé, tour 17) ;
+     73,3 h ne doit plus apparaître que comme trace historique datée ;
   3. RUWE : médiane du noyau 7 recalculée depuis byw_gaia_dr4_parallaxes.csv
      (1,035 -> publié 1,04) et valeur individuelle J213116 = 1,03 ;
   4. J192402 : erreur DR3 = 3,36 mas (archive Gaia ESA, source_id
@@ -56,8 +58,12 @@ for k, p in PDFS.items():
 fails = []
 
 
+N_CHECKS = {"n": 0}
+
+
 def check(name, ok, detail=""):
     print(f"[{'OK' if ok else 'ÉCHEC'}] {name}" + (f" — {detail}" if detail else ""))
+    N_CHECKS["n"] += 1
     if not ok:
         fails.append(name)
 
@@ -86,11 +92,61 @@ for doc in ("ddt", "phase1", "rapport"):
 check("ddt : S/N 80-106", "80" in TXTS["ddt"] and "106" in TXTS["ddt"]
       and "93-124" not in TXTS["ddt"] and "93–124" not in TXTS["ddt"])
 
-# ---------------------------------------------------------- 2. budget 73,3 h
-for doc in ("prop_fr", "prop_en", "rapport"):
+# ------------------------------------------------- 2. budget 91,9 h (tour 17)
+for doc in ("prop_fr", "prop_en", "rapport", "phase1"):
     t = TXTS[doc]
-    has = ("73,3" in t) or ("73.3" in t)
-    check(f"{doc} : budget 73,3 h", has)
+    has = ("91,9" in t) or ("91.9" in t)
+    medium = ("50" in t and "130" in t)
+    check(f"{doc} : budget 91,9 h + catégorie Medium 50–130 h", has and medium)
+for doc in ("prop_fr", "prop_en", "phase1"):
+    # 73,3/72,6 : traces historiques tolérées dans le rapport et le journal,
+    # interdites ailleurs
+    t = TXTS[doc]
+    check(f"{doc} : plus aucun budget périmé (73,3/72,6) hors trace",
+          ("73,3" not in t and "73.3" not in t and "72,6" not in t and "72.6" not in t))
+
+# ------------------------------------------- 2bis. valeurs corrigées (tour 17)
+# classement § 10.5 : substitution par nom (bug d'alignement corrigé)
+with open(f"{DATA}/byw_parallaxes_classement_spt.csv", encoding="utf-8-sig") as fh:
+    cr17 = list(csv.DictReader(fh))
+prog = sum(1 for r in cr17 if float(r["delta_rang"]) < 0)
+recul = sum(1 for r in cr17 if float(r["delta_rang"]) > 0)
+ecarts = sorted(abs(float(r["delta_rang"])) for r in cr17)
+check("classement recalculé : 33/86/1, médiane 224,5, max 1 756",
+      (prog, recul) == (33, 86) and st.median(ecarts) == 224.5 and ecarts[-1] == 1756)
+t = TXTS["rapport"]
+check("rapport : 86/33/1 reculent/progressent/stables publiés", "86 des 120" in t)
+_tn = " ".join(t.split())
+check("rapport : « 20,1σ » attribué à J011705 (le 9,2σ est à J213116)",
+      "20,1" in _tn and "parallaxe à 9,2σ" in _tn
+      and "parallaxe 9,2σ" not in _tn.replace("parallaxe à 9,2σ", ""))
+check("rapport : ancien artefact documenté comme artefact (bug d'index)",
+      "artefacts" in t and "94 progressent, 23 reculent" in t)
+check("rapport : parité classement — plus de « 94/23 » comme chiffre courant",
+      "94 / 23 / 3" not in t)
+check("prop_fr : 21 cibles voie A (plus de « 15 cibles » courantes)",
+      "21 candidates confirmées" in " ".join(TXTS["prop_fr"].split()))
+_te = " ".join(TXTS["prop_en"].split())
+check("prop_en : 21 targets (no stale '15 top-ranked' as current)",
+      "the 21 " in _te and "21 motion-confirmed candidates" in _te)
+check("ddt : titre « A 12-Hour » (plus de « An 11-Hour »)",
+      "12-Hour" in TXTS["ddt"] and "11-Hour" not in TXTS["ddt"])
+check("prop_en/cover : « four-epoch » (plus de « three-epoch »)",
+      "three-epoch" not in TXTS["prop_en"] and "four" in TXTS["prop_en"])
+for doc in ("prop_en", "ddt", "phase1"):
+    check(f"{doc} : coordination honnête (plus d'initiated/engaged)",
+          "initiated" not in TXTS[doc] and "engagée" not in TXTS[doc])
+t = TXTS["rapport"]
+check("rapport : « pré-enregistrement » requalifié en horodatage",
+      "horodatage" in t and "pré-enregistrement est désormais effectif" not in t)
+check("rapport : P(Y) J194046 mise à jour 0,160 (non-détection SPHEREx)",
+      "0,160" in t)
+check("rapport : S/N de typage bande CH₄ publié (7-11)",
+      "7-11" in t or "7 à 11" in t)
+check("rapport : comobiles — 7 ancrées T (caveat levé)",
+      "7 naines T" in t and "levé" in t)
+check("rapport : IFU chiffrée (≈ 260 h, fente maintenue)",
+      "260" in t and "reste la stratégie de référence" in " ".join(t.split()))
 
 # ------------------------------------------------------------------- 3. RUWE
 with open(f"{DATA}/byw_gaia_dr4_parallaxes.csv", encoding="utf-8-sig") as fh:
@@ -139,4 +195,5 @@ print()
 if fails:
     print(f"ÉCHECS ({len(fails)}) : " + " ; ".join(fails))
     sys.exit(1)
-print("Cohérence croisée des 7 PDF + réponse tour 9 : PASS (23 contrôles).")
+print(f"Cohérence croisée des 7 PDF + réponse tour 9 : PASS "
+      f"({N_CHECKS['n']} contrôles, tour 17).")

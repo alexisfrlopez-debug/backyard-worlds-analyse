@@ -201,13 +201,17 @@ stable = sum(1 for r in cr if fl(r["delta_rang"]) == 0)
 ecarts = sorted(abs(fl(r["delta_rang"])) for r in cr)
 print(f"[10.5] 120 ancrages : {prog} progressent / {recul} reculent / {stable} stables ; "
       f"écart médian {st.median(ecarts):.1f}, max {ecarts[-1]:.0f}")
-assert (prog, recul, stable) == (94, 23, 3) and st.median(ecarts) == 28 \
-    and ecarts[-1] == 1355, "attendu : 94/23/3, médiane 28, max 1355"
-top100 = sum(1 for r in cr if min(fl(r["rang"]), fl(r["rang_avec_gaia"])) <= 100)
+# tour 17 : substitution par nom (bug d'alignement d'index corrigé) —
+# anciens artefacts du 9e tour : 94/23/3, médiane 28, max 1 355.
+assert (prog, recul, stable) == (33, 86, 1) and st.median(ecarts) == 224.5 \
+    and ecarts[-1] == 1756, "attendu : 33/86/1, médiane 224,5, max 1 756"
+top100_av = sum(1 for r in cr if fl(r["rang"]) <= 100)
+top100_ap = sum(1 for r in cr if fl(r["rang_avec_gaia"]) <= 100)
 top500_av = sum(1 for r in cr if fl(r["rang"]) <= 500)
 top500_ap = sum(1 for r in cr if fl(r["rang_avec_gaia"]) <= 500)
-print(f"[10.5] top 100 avant/après : {top100} ; top 500 : {top500_av} -> {top500_ap}")
-assert top100 == 15 and top500_av == 40 and top500_ap == 40
+print(f"[10.5] top 100 avant/après : {top100_av} -> {top100_ap} ; "
+      f"top 500 : {top500_av} -> {top500_ap}")
+assert top100_av == 6 and top100_ap == 11 and top500_av == 40 and top500_ap == 32
 
 proches = [r for r in cr if fl(r["dist_gaia_pc"]) <= 120]
 loin = [r for r in cr if fl(r["dist_gaia_pc"]) > 120]
@@ -475,13 +479,19 @@ print("[tour 12] époques voie B : 7 cibles x 4 époques phasées, sigma_pi "
 
 PR12 = "/home/z/my-project/data/tour12_programme.json"
 pr = _json.load(open(PR12, encoding="utf-8"))
-assert pr["budget_h"]["total"] == 73.3 and pr["budget_h"]["total"] <= 75.0
-assert len(pr["liste_A_15"]) == 15 and "J162509.38-102829.6" in pr["liste_A_15"]
-assert "J010951.45+061301.3" not in pr["liste_A_15"]
-assert min(pr["acquisition"]["p_capture_par_cible"]) >= 0.90
-print("[tour 12] programme : 15 cibles (exception J162509 documentée, J010951 "
-      "exclue), budget 73,3 h <= 75 h, capture >= %.0f %% — OK"
-      % (100 * min(pr["acquisition"]["p_capture_par_cible"])))
+pr17 = _json.load(open("/home/z/my-project/data/tour17_programme.json", encoding="utf-8"))
+assert pr17["budget_h"]["total"] == 91.9 and 50.0 < pr17["budget_h"]["total"] <= 130.0
+assert len(pr17["liste_A_21"]) == 21 and "J162509.38-102829.6" in pr17["liste_A_21"]
+assert "J010951.45+061301.3" not in pr17["liste_A_21"]
+assert abs(pr17["budget_h"]["total_avec_MIRI"] - 95.5) < 0.05
+assert pr17["acquisition"]["p_capture_min"] >= 0.90
+print("[tour 17] programme : 21 cibles confirmées (J010951 exclue : T8 au "
+      "spectre SPHEREx, voie B), budget 91,9 h <= 130 h (catégorie Medium "
+      "cycle 6, JDox 20/07/2026 ; 95,5 h avec MIRI), capture >= %.0f %% — OK"
+      % (100 * pr17["acquisition"]["p_capture_min"]))
+# tour 12 conservé pour trace : budget historique 73,3 h (barème cycles 1-3)
+assert pr["budget_h"]["total"] == 73.3
+print("[tour 12] trace historique conservée : 73,3 h (barème périmé documenté)")
 
 ER12 = "/home/z/my-project/data/tour12_etc_reconcile.json"
 er = _json.load(open(ER12, encoding="utf-8"))

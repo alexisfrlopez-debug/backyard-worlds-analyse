@@ -5,6 +5,13 @@ spectroscopique (score composite proximite / mouvement propre / brillance W2).
 Remplace suivi7_parallaxes_classement.py (qui portait une corruption de texte
 et travaillait sur DR3 / 22 ancrages) : la table DR4 fournit 120 ancrages.
 
+CORRIGE AU 17e TOUR (16/12/2026) : bug d'alignement d'index — la substitution
+des distances Gaia tombait sur les lignes 0..119 du classement au lieu des
+ancrages ; les valeurs du 9e tour (94/23/3, mediane 28, max 1 355) etaient
+des artefacts. Corrige : 86 reculent / 33 progressent / 1 stable,
+mediane |drang| 225, max 1 756, top 100 : 6 -> 11, top 500 : 40 -> 32
+(sens desormais coherent avec d_Gaia > d_phot pour 89/120 ancrages).
+
 Sorties :
   download/donnees/byw_parallaxes_classement_spt.csv
   download/graphiques/13_parallaxes_classement.png
@@ -67,9 +74,20 @@ d4 = d4.rename(columns={"type_spectral_plx": "type_spectral",
 d4 = d4.merge(main, on="nom")
 
 # ── 1. Rang avant / apres substitution des distances Gaia ───────────────────
+# CORRECTION du 17e tour (16/12/2026, 5e evaluation independante § 3.3) :
+# l'ancien code faisait `dist2.loc[d4.index] = d4["dist_gaia_pc"].values` ;
+# or l'index de d4 (0..119, reinitialise par les merges) designait les
+# LIGNES 0..119 du classement (positions), pas les ancrages (noms) — seuls 11
+# des 120 ancrages s'y trouvaient. Les chiffres publies au 9e tour
+# (« 94 progressent, 23 reculent, mediane 28 ») etaient des artefacts de ce
+# bug. La substitution se fait desormais PAR NOM. Valeurs corrigees :
+# 86 reculent, 33 progressent, 1 stable, mediane |drang| 225, max 1 756.
 prio2 = prio.copy()
 dist2 = prio["dist_est_pc"].copy()
-dist2.loc[d4.index] = d4["dist_gaia_pc"].values
+_gaia_map = d4.set_index("nom")["dist_gaia_pc"]
+_mask = prio["nom"].isin(_gaia_map.index)
+dist2[_mask] = prio.loc[_mask, "nom"].map(_gaia_map).values
+assert dist2[_mask].notna().all() and _mask.sum() == len(d4)
 prio2["score_v2"] = score_depuis(dist2, prio["pm_total_mas_an"], prio["W2"])
 prio2 = prio2.sort_values("score_v2", ascending=False).reset_index(drop=True)
 prio2["rang_v2"] = np.arange(1, len(prio2) + 1)

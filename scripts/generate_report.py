@@ -718,7 +718,8 @@ para(story,
      "des 28 candidates Y aligné sur le calendrier réel des cycles du JWST, un "
      "recoupement astrométrique inédit avec l'archive Gaia qui met les distances "
      "photométriques du catalogue à l'épreuve de parallaxes mesurées, et un dernier "
-     "croisement : ces 22 parallaxes injectées dans le classement spectroscopique, "
+     "croisement : les parallaxes Gaia injectées dans le classement spectroscopique "
+     "(22 en DR3 au 4ᵉ tour, 120 en DR4 au 9ᵉ), "
      "qui en éprouve la hiérarchie et exhume une population de candidates "
      "sous-naines cinématiquement chaudes. Deux ajouts ferment la session : une "
      "propagation Monte-Carlo des incertitudes de distance et de mouvement propre — "
@@ -907,7 +908,7 @@ para(story,
      "(quelques visées HST fortuites, sans rapport avec nos sources ; détails "
      "dans le dossier de préparation). « Zéro doublon JWST » ne vaut pas « jamais "
      "observées » : trois candidates portent un spectre SPHEREx public basse "
-     "résolution (Cepeda-Arroita & Rebolo 2026 : J010951 T8, J162509 Y0 — n° 8 du "
+     "résolution (Cepeda-Arroita & Rebolo 2026 : J010951 T8, J162509 Y0 — n° 19 du "
      "plan —, J194325 Y0) ; 24 des 28 restent sans aucun spectre, et toutes sans "
      "spectre R ≈ 2 700.")
 para(story,
@@ -1094,25 +1095,36 @@ para(story,
      "parallactique Gaia à la distance photométrique ? Les trois critères du score — "
      "proximité, mouvement propre, brillance W2 — sont recalculés sur la colonne "
      "modifiée, les 2 886 autres candidates gardant leurs valeurs, puis les 3 006 "
-     "scores sont reclassés. Le verdict est plus nuancé que le tour précédent ne "
-     "l'affirmait (22 ancrages DR3, écart médian 2,5) : 94 des 120 progressent, 23 "
-     "reculent, 3 restent en place, pour un écart médian de 28 places et un maximum de "
-     "1 355. La hiérarchie se réorganise surtout là où la distance photométrique "
-     "dérape : trois candidates du top 120 s'effondrent de plus de 800 places — "
-     "J164237.34-054008.4 (117<sup>e</sup> → 1 472<sup>e</sup>), J202447.91-513724.0 "
-     "(105<sup>e</sup> → 1 433<sup>e</sup>) et J043926.10+133414.3 (103<sup>e</sup> → "
-     "947<sup>e</sup>) — parce que leur distance photométrique (37-50 pc) était "
-     "sous-estimée de 20 à 25 % dans une zone dense de la distribution ; à l'inverse, "
-     "des candidates proches progressent nettement (J155825.01-311041.1 : "
-     "118<sup>e</sup> → 694<sup>e</sup> ; J092222.06-323423.2 : 113<sup>e</sup> → "
-     "441<sup>e</sup>). Conséquence pratique : le classement doit utiliser les "
-     "distances Gaia partout où elles existent — la version corrigée fait foi "
-     "(<i>byw_parallaxes_classement_spt.csv</i>) —, et le top 100 gagne 7 membres "
-     "parmi les ancrages (6 → 13), le top 500 restant stable pour eux (40 → 40).")
+     "scores sont reclassés. <b>Correction du 17ᵉ tour</b> : la substitution des "
+     "tours 4 à 9 portait un bug d'alignement d'index — les 120 distances Gaia "
+     "étaient appliquées aux 120 premières <i>lignes</i> du classement (dont 11 "
+     "ancrages seulement), pas aux ancrages ; les chiffres publiés jusque-là "
+     "(94 progressent, 23 reculent, écart médian 28) étaient des artefacts de "
+     "ce bug, repérés par la 5ᵉ évaluation (§ 3.3) et corrigés à la source "
+     "(substitution par nom, <i>tour9_classement_dr4.py</i>). Le verdict "
+     "corrigé est physiquement cohérent avec les deux régimes : <b>86 des 120 "
+     "ancrages reculent, 33 progressent, 1 reste en place</b>, pour un écart "
+     "médian de 225 places et un maximum de 1 756 — 89 des 120 étant plus "
+     "lointaines en Gaia qu'en photométrie, leur proximité se dégrade. Les "
+     "bascules extrêmes concentrent l'anomalie déjà connue : "
+     "J213116.50-125010.1 (700<sup>e</sup> → 2 456<sup>e</sup>), "
+     "J010004.35-494635.9 (402<sup>e</sup> → 1 900<sup>e</sup>) et "
+     "J011705.60-482856.9 (454<sup>e</sup> → 1 392<sup>e</sup>) s'effondrent "
+     "parce que leurs distances photométriques étaient sous-estimées d'un "
+     "facteur 2,5 à 5,6 ; à l'inverse, les deux ancrages que Gaia rapproche "
+     "gagnent leurs places — J155825.01-311041.1 (118<sup>e</sup> → "
+     "47<sup>e</sup> ; 64 pc annoncés, 47 mesurés) et J092222.06-323423.2 "
+     "(113<sup>e</sup> → 36<sup>e</sup> ; 64 pc, 45 mesurés). Conséquence "
+     "pratique : le classement doit utiliser les distances Gaia partout où "
+     "elles existent — la version corrigée fait foi "
+     "(<i>byw_parallaxes_classement_spt.csv</i>) — ; le top 100 gagne 5 "
+     "membres parmi les ancrages (6 → 11), et le top 500 en perd 8 (40 → 32) : "
+     "la priorisation des ancrages très discordantes relève désormais de la "
+     "file « métallicité », pas du score de proximité.")
 kpi_row(story, [
-    ('28', 'écart de rang médian (places)'),
-    ('1 355', 'bascule maximale (places)'),
-    ('94 / 23 / 3', 'progressent / reculent / stables'),
+    ('225', 'écart de rang médian (places)'),
+    ('1 756', 'bascule maximale (places)'),
+    ('86 / 33 / 1', 'reculent / progressent / stables'),
     ('15', 'candidates à v_tan > 100 km/s'),
 ])
 para(story,
@@ -1159,12 +1171,13 @@ para(story,
      "comme astrométriquement non fiable. Dans les deux cas la réponse est "
      "spectroscopique : les candidates à v_tan > 100 km/s forment une file "
      "« métallicité » dédiée qui complète le classement du § 10.1 — leur fort "
-     "mouvement propre les y maintient d'ailleurs en bonne place "
-     "(J011705.60−482856.9 : 454<sup>e</sup> → 398<sup>e</sup>) — et qui rejoint les 18 "
+     "mouvement propre les y maintient, quand bien même le score de proximité "
+     "les relègue désormais (J011705.60−482856.9 : 454<sup>e</sup> → "
+     "1 392<sup>e</sup>, +938 places) — et qui rejoint les 18 "
      "candidates sous-naines repérées au § 10.2 par extrapolation cinématique. Le "
      "détail des 120 ancrages — rangs avant/après, magnitudes absolues, drapeaux — est "
      "livré dans <i>byw_parallaxes_classement_spt.csv</i>. Concrètement : les deux "
-     "anomalies les plus extrêmes — J011705.60−482856.9 (187 km/s, parallaxe 9,2σ) "
+     "anomalies les plus extrêmes — J011705.60−482856.9 (187 km/s, parallaxe 20,1σ) "
      "et J213116.50−125010.1 (la « L6 » que Gaia place à 224 pc, RUWE 1,03) — "
      "deviennent les <b>cibles n° 1 du plan sol</b> : un seul spectre GNIRS/FIRE ou "
      "X-shooter tranche sous-naine pauvre en métaux contre artefact, et c'est "
@@ -1172,9 +1185,10 @@ para(story,
      "livrer.")
 figure(story, '13_parallaxes_classement.png',
        "Les 120 parallaxes DR4 croisées avec le classement. À gauche, rang initial "
-       "contre rang recalculé : la plupart des ancrages progressent (sous la "
-       "diagonale), trois s'effondrent de plus de 800 places (annotées). Au centre, "
-       "distribution de l'écart absolu de rang (médiane 28). À droite, rapport des "
+       "contre rang recalculé : la plupart des ancrages reculent (au-dessus de la "
+       "diagonale — cohérent avec d_Gaia > d_phot pour 89/120), les discordantes "
+       "s'effondrent (annotées). Au centre, "
+       "distribution de l'écart absolu de rang (médiane 225). À droite, rapport des "
        "distances en fonction de la distance parallactique : deux régimes, 0,89 sous "
        "120 pc et 0,50 au-delà.")
 
@@ -1379,7 +1393,8 @@ para(story,
      "intrinsèque τ ≈ 0,25. La note RNAAS devient <b>conditionnelle</b> : "
      "soumission différée jusqu'à un spectre test (GNIRS 2027B sur J011705 "
      "ou J213116, ou spectres d'archives de l'équipe Backyard Worlds — "
-     "coordination engagée), l'anecdote Honaker (J110428 : L3 au spectre "
+     "courriel de coordination préparé, non envoyé), l'anecdote Honaker "
+     "(J110428 : L3 au spectre "
      "contre L6 en phototype, n = 1) pointant dans le sens de la lecture "
      "sous-naine.")
 figure(story, '16_hierarchique_dr4.png',
@@ -1402,11 +1417,17 @@ para(story,
      "officiel. La voie B passe à <b>quatre époques phasées sur le facteur "
      "de parallaxe</b> (tour12_parallax_epochs.py) : σ<sub>π</sub> ≈ 8 mas, "
      "5 degrés de liberté, parallaxe à 4-12σ pour une naine Y à 10-30 pc. "
-     "La liste spectroscopique est resserrée aux <b>15 premières du modèle "
-     "de couleur recalibré</b> (exception documentée : J162509, Y0 indiquée "
-     "par SPHEREx, incluse malgré P(Y) = 0,03 ; symétriquement J010951, T8 "
-     "au spectre, exclue malgré P(Y) = 0,18) — budget total "
-     "<b>73,3 h ≤ 75 h</b> avec snapshots et contingence.")
+     "La liste spectroscopique du 12ᵉ tour était resserrée aux 15 premières "
+     "du modèle de couleur recalibré (exception documentée : J162509, Y0 "
+     "indiquée par SPHEREx, incluse malgré P(Y) = 0,03 ; symétriquement "
+     "J010951, T8 au spectre, exclue malgré P(Y) = 0,18) pour tenir 73,3 h "
+     "sous la frontière Medium/Large de 75 h alors crue ; <b>le 17ᵉ tour "
+     "rétablit les 21 cibles confirmées</b> : le barème des cycles 1-3 était "
+     "périmé — depuis l'appel du cycle 6 (JDox, publié 20/07/2026, consulté "
+     "le 16/12/2026), Medium couvre > 50–≤ 130 h (accès exclusif 12 mois, "
+     "5 pages) — d'où un budget total de <b>91,9 h</b> avec snapshots et "
+     "contingence (95,5 h avec l'option MIRI), toujours en catégorie "
+     "Medium (> 50–≤ 130 h) : les 6 cibles sacrifiées l'avaient été pour rien.")
 para(story,
      "<b>(3) ETC et calibration.</b> L'ancre du tour 10 (« S/N = 10 à "
      "AB 22,1 en 10 ks, ~2 mag sous JDox ») est réparée : elle provenait "
@@ -1470,115 +1491,12 @@ para(story,
      "80-106, budget 73,3 h, médianes DR4, intervalle ×1,12-1,28, cassure "
      "112 pc : 23 contrôles passent. La suggestion « science gratuite » "
      "(empilements SPHEREx DR1 / NEOWISE / Euclid DR1) est <b>différée et "
-     "inscrite au journal</b> comme action à part entière ; le pré-enregistrement "
-     "est désormais effectif : le dépôt Zenodo v12 (tour 12) est en ligne "
-     "(10.5281/zenodo.25254331, concept 10.5281/zenodo.25227975) et le présent "
-     "tour est déposé en v13.")
-
-# ================================================================ 11. Conclusion
-chapter(story, '11. Conclusion et perspectives')
-para(story,
-     "Avec 3 006 candidates naines L et T à mouvement confirmé sur une seule publication, "
-     "le projet Backyard Worlds : Planet 9 signe le plus grand échantillon de découvertes "
-     "de naines brunes jamais rassemblé — plus que le double des 2 930 naines L, T et Y "
-     "recensées jusqu'ici dans l'UltracoolSheet, si l'ensemble se confirme par spectroscopie. "
-     "Le communiqué de la NASA parle d'une décennie d'efforts d'environ 200 000 volontaires, "
-     "ayant pour effet de doubler la population connue de naines brunes.")
-para(story,
-     "Le catalogue ouvre un programme de suivi considérable — désormais hiérarchisé, "
-     "planifié et éprouvé au chapitre 10 : confirmation spectroscopique "
-     "des types, distances parallactiques, caractérisation des 28 compagnons comobiles et "
-     "des 9 candidates binaires ultracools, suivi des outliers de couleur — jeunes, "
-     "sous-naines, fusions —, et étude des membres d'amas et de groupes mobiles. Les auteurs "
-     "identifient LSST (Rubin), les télescopes spatiaux Roman et Euclid, et SPHEREx comme "
-     "les instruments de la décennie à même de exploiter cet héritage, chaque objet étant "
-     "déjà positionné et daté pour ces relevés.")
-para(story,
-     "La leçon dépasse l'astronomie : des dizaines de milliers de regards humains, outillés "
-     "et crédités, détectent dans des images publiques ce que les traitements automatiques "
-     "manquent encore. Le projet poursuit son exploration sur backyardworlds.org, tandis "
-     "que de nouvelles données WISE et NEOWISE restent à trier.")
-
-# ================================================================ Annexe A
-chapter(story, 'Annexe A — Dictionnaire des données')
-para(story,
-     "Le fichier principal <b>byw_candidates_LT_2026.csv</b> (3 086 lignes) contient les "
-     "colonnes suivantes. Les magnitudes proviennent des catalogues indiqués au chapitre 3 ; "
-     "les colonnes dérivées portent un astérisque.")
-dico = [
-    ['nom', '—', 'Désignation CatWISE2020 (ex. J000002.09+443725.2)'],
-    ['ra_deg, dec_deg *', 'degrés', 'Coordonnées équatoriales ICRS décodées depuis la désignation'],
-    ['lon_gal_deg, lat_gal_deg *', 'degrés', 'Coordonnées galactiques correspondantes'],
-    ['lat_ecl_deg *', 'degrés', 'Latitude écliptique (sensibilité WISE)'],
-    ['pm_ra_mas_an, e_pm_ra', 'mas/an', 'Mouvement propre en ascension droite et son erreur'],
-    ['pm_dec_mas_an, e_pm_dec', 'mas/an', 'Mouvement propre en déclinaison et son erreur'],
-    ['pm_total_mas_an *', 'mas/an', 'Norme du mouvement propre'],
-    ['pm_signif_sigma *', 'σ', 'Signification quadratique du mouvement : √((µα/σα)² + (µδ/σδ)²) — formule de l\'article (tour 6) ; 3 004/3 006 confirmées à ≥ 3σ (2 artefacts d\'arrondi), 80/80 note 2 sous 3σ'],
-    ['source_pm', 'code', 'Origine du mouvement propre (1-11 : CatWISE2020, Gaia DR3, NSC DR2, UHS, mesures des auteurs...)'],
-    ['G_gaia, BP_gaia, RP_gaia (+ e_*)', 'mag', 'Photométrie Gaia DR3 (177 objets)'],
-    ['g, r, i, z, y (+ e_*)', 'mag', 'Photométrie optique (Pan-STARRS, DES, NSC DR2)'],
-    ['Y_nir, J, H, K (+ e_*)', 'mag', 'Photométrie proche infrarouge (UKIDSS/UHS, 2MASS, VHS, VIKING, VVV...)'],
-    ['source_opt / source_ir', 'code', 'Origine des photométries optique / proche infrarouge'],
-    ['W1, W2 (+ e_*)', 'mag', 'Photométrie CatWISE2020 (3,4 et 4,6 µm), W2 pour 100 % des objets'],
-    ['couleur_W1_W2, couleur_J_W2, couleur_J_K, couleur_z_J *', 'mag', 'Couleurs dérivées'],
-    ['type_spectral', '—', 'Type spectral photométrique estimé (L0 à T9,5)'],
-    ['spt_num *', '—', 'Type spectral numérique (L0 = 10, T0 = 20, demi-sous-types en 0,5)'],
-    ['dist_J_pc, dist_W2_pc', 'pc', 'Distances photométriques estimées (relations Kirkpatrick et al. 2021)'],
-    ['dist_est_pc *', 'pc', 'Meilleure estimation disponible (J, sinon W2)'],
-    ['v_tan_km_s *', 'km/s', 'Vitesse tangentielle estimée v = 4,74 × µ × d'],
-    ['decouvreurs / decouvreurs_noms', 'codes', 'Codes des bénévoles découvreurs et leurs noms'],
-    ['n_decouvreurs *', '—', "Nombre de bénévoles crédités (0 à 9)"],
-    ['mouvement_confirme *', 'booléen', 'Vrai si note ≠ 2 — mouvement ≥ 3σ selon la classification de l\'article (3 006 objets ; les 28 W2-only y figurent : 21 confirmées, 7 de faible significativité)'],
-    ['note', '—', 'Note de qualité : 1 = source du catalogue de rejets CatWISE2020 ; 2 = mouvement propre < 3σ'],
-]
-data_table(story, ['Colonne', 'Unité', 'Description'], dico,
-           [0.30, 0.10, 0.60],
-           caption="Dictionnaire des colonnes du fichier byw_candidates_LT_2026.csv "
-                   "(colonnes dérivées marquées *).",
-           aligns=['l', 'c', 'l'])
-para(story,
-     "Le fichier <b>byw_w2_only_candidates_Y_2026.csv</b> documente les 28 sources détectées "
-     "seulement en W2 : limites W1, magnitudes W2 et erreurs, limites de couleur W1−W2, et "
-     "indicateur de faible mouvement (les 7 sources à PM < 3σ — note 2 de la Table 1 ; "
-     "les 21 autres ont un mouvement confirmé, cf. § 10.3).")
-para(story,
-     "Le fichier <b>byw_parallaxes_classement_spt.csv</b> (120 lignes) documente le "
-     "croisement des parallaxes Gaia avec le classement spectroscopique : rang et score "
-     "avant/après substitution de la distance, magnitude absolue G et son erreur, M_W2, "
-     "vitesse tangentielle astrométrique, RUWE, et drapeaux « cinématique rapide » "
-     "(v_tan > 100 km/s) et « discordante » (rapport de distances < 0,4 ou > 2,5). Le "
-     "fichier <b>byw_y_jwst_cycle7_plan.csv</b> détaille, pour les 28 candidates Y, les "
-     "fenêtres d'observabilité du temps discrétionnaire 2027 et de la période GO du "
-     "cycle 7, les mouvements propres et significativités de la Table 1, la voie et le "
-     "rang dans chaque voie (A : 21 confirmées, B : 7 faibles) — score corrigé défini "
-     "séparément : voie A = 0,45 × couleur + 0,30 × brillance W2 + 0,25 × significativité "
-     "PM ; voie B = 0,40 × couleur + 0,30 × brillance + 0,30 × amplitude PM (plus aucun "
-     "crédit pour « mouvement non mesuré », tour 6) — et la stratégie recommandée par "
-     "cible ; l'ébauche de proposition "
-     "<b>proposition_jwst_cycle7_brouillon.pdf</b> la met en forme pour le dépôt.")
-para(story,
-     "Trois fichiers accompagnent la préparation JWST : <b>byw_y_jwst_etc_apt.csv</b> "
-     "(estimations photoniques pré-ETC par cible, avec voie et mouvement propre), "
-     "<b>cibles_apt_import.csv</b> (28 cibles au format d'import APT, mouvements propres "
-     "renseignés à l'époque CatWISE2020 MJD 57170 = 2015,40) et "
-     "<b>byw_metallicite_7_apt.csv</b> (file « métallicité » au sol, positions Gaia "
-     "propagées). Enfin, <b>byw_vtan_montecarlo.csv</b> livre, pour les 3 006 candidates "
-     "confirmées, la vitesse tangentielle nominale et ses percentiles p16/p50/p84 et la "
-     "probabilité de dépasser 200 km/s issus de 10 000 tirages Monte-Carlo (§ 10.6), "
-     "<b>byw_mast_ecran.csv</b> conserve la trace des 36 requêtes cône de l'écran de "
-     "duplication (rayons élargis selon les mouvements propres), et "
-     "<b>byw_y_rendement_modele.csv</b> (7ᵉ tour) chiffre par candidate la "
-     "probabilité estimée d'être une naine Y au modèle du tour 9 — le rendement "
-     "« 18 [12-23] » correspondant est retiré au 11ᵉ tour (miscalibration du "
-     "sigmoïde ; recalibré : 2 [0-6] à la limite, 4-12 en censure réaliste, "
-     "§ 10.3 et figure 15) ; le scénario de "
-     "biais systématique des distances est conservé dans <b>mc_biais_2026.json</b> "
-     "(§ 10.6). Deux livrables nouveaux du 11ᵉ tour : "
-     "<b>byw_honaker_2026b_recoupement.csv</b> (recoupement positionnel des 200 "
-     "spectroscopés de Honaker et al. 2026b contre le catalogue, le top 50, les 28 "
-     "Y, le top 3 DDT et les 15 chaudes) et <b>byw_etc_jdox_saisie.csv</b> (feuille "
-     "de saisie ETC officiel : 42 lignes, une par calcul JDox, S/N explicitement "
-     "planchers).")
+     "inscrite au journal</b> comme action à part entière ; les dépôts Zenodo "
+     "v12 (10.5281/zenodo.25254331) à v15 horodatent publiquement hypothèses "
+     "et code — un horodatage, pas un pré-enregistrement au sens strict : "
+     "l'archive ayant été déposée après examen des données et des produits "
+     "SPHEREx, le mot est retiré (17ᵉ tour ; le concept DOI "
+     "10.5281/zenodo.25227975 pointe toujours sur la dernière version).")
 
 # ================================================================ 10.11
 sous_titre(story, '10.11 Quatorzième session : les empilements « science gratuite » exécutés (suggestion P4)')
@@ -1726,6 +1644,243 @@ figure(story, "19_suites_veille.png",
        "l'empreinte Q1 — échantillons disjoints sur le ciel et dans les listes ; "
        "(B) elles minent la même fenêtre W2 × mouvement propre que nos 28 W2-only. "
        "Détails : journal_suites_empilements_2026-12-16.pdf.")
+
+# ================================================================ 10.13
+sous_titre(story, '10.13 Dix-septième session : corriger le faux, ajuster sans coupure, ancrer les T')
+t17_prog = json.load(open('/home/z/my-project/data/tour17_programme.json'))
+t17_h171 = json.load(open('/home/z/my-project/data/tour17_hierarchique_171.json'))
+t17_como = json.load(open('/home/z/my-project/data/tour17_comobiles.json'))
+t17_col = json.load(open('/home/z/my-project/data/tour17_spherex_couleur.json'))
+t17_comp = json.load(open('/home/z/my-project/data/tour17_spherex_completude.json'))
+t17_ifu = json.load(open('/home/z/my-project/data/tour17_ifu_alternative.json'))
+para(story,
+     "La cinquième évaluation indépendante (16 décembre 2026, corpus en cinq documents) "
+     "relevait un barème réglementaire périmé, sept dérives de version, deux "
+     "suraffirmations, un sens de classement invraisemblable et quatre analyses "
+     "absentes. Ce tour les exécute sur les générateurs — jamais sur les PDF — "
+     "chaque valeur étant recalculée depuis les CSV sources ou re-sourcée à l'URL "
+     "officielle, avec date de consultation.")
+para(story,
+     "<b>(1) Le barème JWST re-sourcé, la voie A rétablie.</b> La frontière "
+     "Medium/Large de 75 h utilisée depuis le 10ᵉ tour datait des cycles 1-3 ; "
+     "l'appel du cycle 6 (JDox « JWST General Observer (GO) Proposals », publié "
+     "le 20/07/2026, consulté le 16/12/2026) fixe les catégories GO à "
+     "Very Small ≤ 20 h, Small > 20–≤ 50 h, <b>Medium > 50–≤ 130 h</b> (accès "
+     "exclusif de 12 mois, 5 pages) et Large > 130 h. Le resserrement de la "
+     "liste de spectroscopie à 15 cibles (12ᵉ tour) sacrifiait donc six cibles "
+     "pour rien : <b>la voie A est rétablie à ses 21 candidates confirmées</b> "
+     "(<i>byw_cycle7_liste_tour17.csv</i>), pour un budget de "
+     f"<b>{t17_prog['budget_h']['total']:.1f} h</b> — A "
+     f"{t17_prog['budget_h']['A_spectroscopie'] + t17_prog['budget_h']['A_snapshots_acquisition']:.1f} h "
+     "(21 spectres + 21 snapshots) + B 16,8 h + C 7,5 h + 2,5 h de contingence — "
+     f"soit {t17_prog['budget_h']['total_avec_MIRI']:.1f} h avec l'option MIRI : "
+     "toujours Medium, toujours 12 mois d'accès exclusif. L'alternative IFU "
+     "chiffrée honnêtement clôt la question : la pénalité officielle de "
+     "l'IFU pour source ponctuelle (figures ETC v6.0, JDox NIRSpec "
+     "Sensitivity, 10/06/2026 : rapport de flux 2,09, soit 0,80 mag) "
+     "multiplie le temps par ≈ 4,4 à S/N égal, et le champ 3″×3″ n'absorbe "
+     "l'incertitude de position que pour σ ≲ 1″ (P dans le champ : 0,53-1,00, "
+     "médiane 0,80 — d'où ≈ 4,5 revisites attendues contre 1,5 en "
+     "fente+snapshot) : total ≈ 260 h contre 91,9. <b>La fente S200A1 + "
+     "snapshots reste la stratégie de référence</b> ; l'IFU devient le mode "
+     "de sauvetage ciblé des rares cibles à σ ≳ 1,3″.")
+para(story,
+     "<b>(2) Le classement corrigé (renvoi § 10.5).</b> Les chiffres du "
+     "croisement parallaxes × classement étaient des artefacts d'un bug "
+     "d'alignement d'index pandas — substitution désormais faite par nom ; "
+     "86/33/1 reculent/progressent/stables, écart médian 225 places, le "
+     "« 9,2σ » réattribué à J213116 (J011705 est à 20,1σ).")
+para(story,
+     "<b>(3) Le modèle hiérarchique ajusté sans coupure.</b> "
+     "La coupure à π/σ ≥ 3σ des tours précédents sélectionnait les fluctuations "
+     "vers le haut ; l'ajustement sans sélection s'entend des <b>133 "
+     "appariements à parallaxe mesurée</b> — 120 à ≥ 3σ plus les 13 mesures "
+     "non significatives que la coupure ignorait (12 entre 0 et 3σ, 1 "
+     "négative ; les 38 appariements restants sont sans mesure : aucune "
+     "vraisemblance possible, ils sont documentés, pas inventés) : le "
+     "facteur proche passe de "
+     f"{t17_h171['comparaison_120_vs_171']['facteur_proche']['120 (tour 12, coupure 3σ)']:.2f} "
+     f"à <b>{t17_h171['facteur_proche_171']['mediane']:.2f}</b> "
+     f"[{t17_h171['facteur_proche_171']['ic68'][0]:.2f}-{t17_h171['facteur_proche_171']['ic68'][1]:.2f}] "
+     f"(cassure {t17_h171['cassure_db_pc_171']['mediane']:.0f} pc, "
+     f"drapeautées ×{t17_h171['decalage_drapeaux_171']['rapport_x']:.2f}) — "
+     + ("l'écart est faible : la sélection à 3σ ne biaisait pas matériellement "
+        "le facteur proche, et la prescription ×1,12–1,28 reste la lecture "
+        "défendable."
+        if abs(t17_h171['facteur_proche_171']['mediane']
+               - t17_h171['comparaison_120_vs_171']['facteur_proche']['120 (tour 12, coupure 3σ)']) < 0.05
+        else "la sélection à 3σ biaisait le facteur : la prescription est mise à jour.")),
+para(story,
+     "<b>(4) Les comobiles ancrent enfin les T (parallaxe du primaire).</b> Les "
+     f"28 systèmes à primaire brillant portent tous une parallaxe DR4 ≥ 3σ "
+     f"(cohérence avec les distances littérature du catalogue : écart médian "
+     f"{t17_como['coherence_litterature']['ecart_median_pc']:.1f} pc) : leurs "
+     f"secondaires héritent d'une distance parallactique — "
+     f"{t17_como['n_nouvelles_ancres_3sigma']} nouvelles ancrages, dont "
+     f"<b>{t17_como['n_nouvelles_ancres_T']} naines T "
+     f"({t17_como['types_T_gagnes'].replace('.', ',').replace('23,5', 'T3,5').replace('27,5', 'T7,5')})</b> "
+     "que Gaia ne voit pas directement. La séquence M_W2(type) s'étend de "
+     "L0–L6 à <b>L0–T7,5</b> (pente "
+     f"{t17_como['sequence_MW2']['etendue_L_plus_T_comobiles']['pente']:.2f} "
+     "mag/sous-type, RMS "
+     f"{t17_como['sequence_MW2']['etendue_L_plus_T_comobiles']['rms']:.2f} mag "
+     "— <i>byw_comobiles_parallaxes.csv</i>) : le caveat « aucun ancrage "
+     "parallaxique pour les T » était auto-infligé et est levé. Les 9 binaires "
+     "rouge-rouge restent hors de portée de cette voie : 17 de leurs 18 "
+     "composantes n'ont pas de parallaxe Gaia (seule J182241A, 13,8σ, ancre "
+     "sa composante B) — résultat honnête, documenté.")
+para(story,
+     "<b>(5) Le terme de couleur F444W−W2 devient une mesure, le S/N de "
+     "typage un chiffre.</b> Sur les 123 spectres SPHEREx recoupés "
+     "(<i>byw_spherex_couleur_type.csv</i>), la photométrie synthétique "
+     "confirme la conversion W2 Vega→AB ("
+     f"{t17_col['zero_point_AB_Vega_W2']['median']:.2f} ± "
+     f"{t17_col['zero_point_AB_Vega_W2']['mad']:.2f} mag) et mesure la couleur "
+     "synthétique par groupe : "
+     + " ; ".join(
+        f"{k} {v['couleur_mediane']:+.2f} ± {v['couleur_scatter']:.2f}"
+        for k, v in t17_col['groupes'].items())
+     + " mag — le « ± 0,6 mag » de l'hypothèse F444W = W2 + 3,34 devient un "
+     "scatter mesuré de 0,32 mag. La profondeur CH₄ à 3,3 µm croît vers les "
+     "types froids (0,44 / 0,56 / 0,81 pour T0-T5 / T5-T9,5 / Y0-Y1) et la "
+     "bande est <b>noire</b> pour les Y (flux mesuré ≈ 0 au sol SPHEREx) : le "
+     "S/N par élément des 21 cibles de la voie A tombe de "
+     f"{t17_col['snr_typage']['snr_continuum_par_element_4um']['min']:.0f}-"
+     f"{t17_col['snr_typage']['snr_continuum_par_element_4um']['max']:.0f} "
+     "(continuum 4,0 µm) à ≈ 7-11 dans la bande qui type — une visite de 2 h "
+     "détecte la profondeur à "
+     f"{t17_col['snr_typage']['snr_typage_combine_scenario_T']['median']:.0f}-"
+     f"{t17_col['snr_typage']['snr_typage_combine_scenario_Y_bord']['median']:.0f}σ "
+     "combinés. C'est ce chiffre — pas le S/N ≈ 100 du continuum — qui "
+     "dimensionne le typage.")
+para(story,
+     "<b>(6) La non-détection SPHEREx devient une information.</b> Le domaine "
+     "de la recherche aveugle de Cepeda-Arroita & Rebolo 2026 (|b| > 10°, "
+     "W2 < 16,5) contient "
+     f"{t17_comp['effectifs']['dans_domaine']} des 28 candidates ; "
+     f"{t17_comp['effectifs']['dans_domaine_non_retrouvees']} n'y ont pas été "
+     "retrouvées — pas seulement les 5 citées par l'évaluation. La mise à "
+     "jour bayésienne (complétude 0,98 à W2 < 15, décroissant vers 0,60 au "
+     " bord ; scénario neutre) réduit la probabilité d'astre froid réel : "
+     "pour J194046 (cible n° 1 du DDT), P(Y) passe de 0,228 à "
+     "<b>0,160</b> et P(froid) de 0,768 à <b>0,539</b> — la non-détection "
+     "modère la cible sans la disqualifier (à W2 = 16,3 la complétude au bord "
+     "n'est que de ~65 %) ; le rendement attendu des 28 passe de 2,5 à 2,1 "
+     "naines Y (<i>byw_spherex_completude_PY.csv</i>). Limite assumée : le "
+     "critère formel de la sélection Cepeda exige des couleurs <i>mesurées</i>, "
+     "que nos W2-only (W1 non détecté) n'ont pas — la lecture « dans "
+     "l'esprit » est documentée, seule la spectroscopie tranche.")
+para(story,
+     "<b>(7) Suraffirmations retirées.</b> « Coordination engagée/initiée » "
+     "partout remplacé par l'état réel : courriel préparé, non envoyé "
+     "(§ 10.9, proposition EN, DDT, dossier de préparation) ; « "
+     "pré-enregistrement effectif » requalifié en horodatage public (§ 10.10). "
+     "Les journaux conservent les valeurs périmées avec leur provenance.")
+
+# ================================================================ 11. Conclusion
+chapter(story, '11. Conclusion et perspectives')
+para(story,
+     "Avec 3 006 candidates naines L et T à mouvement confirmé sur une seule publication, "
+     "le projet Backyard Worlds : Planet 9 signe le plus grand échantillon de découvertes "
+     "de naines brunes jamais rassemblé — plus que le double des 2 930 naines L, T et Y "
+     "recensées jusqu'ici dans l'UltracoolSheet, si l'ensemble se confirme par spectroscopie. "
+     "Le communiqué de la NASA parle d'une décennie d'efforts d'environ 200 000 volontaires, "
+     "ayant pour effet de doubler la population connue de naines brunes.")
+para(story,
+     "Le catalogue ouvre un programme de suivi considérable — désormais hiérarchisé, "
+     "planifié et éprouvé au chapitre 10 : confirmation spectroscopique "
+     "des types, distances parallactiques, caractérisation des 28 compagnons comobiles et "
+     "des 9 candidates binaires ultracools, suivi des outliers de couleur — jeunes, "
+     "sous-naines, fusions —, et étude des membres d'amas et de groupes mobiles. Les auteurs "
+     "identifient LSST (Rubin), les télescopes spatiaux Roman et Euclid, et SPHEREx comme "
+     "les instruments de la décennie à même de exploiter cet héritage, chaque objet étant "
+     "déjà positionné et daté pour ces relevés.")
+para(story,
+     "La leçon dépasse l'astronomie : des dizaines de milliers de regards humains, outillés "
+     "et crédités, détectent dans des images publiques ce que les traitements automatiques "
+     "manquent encore. Le projet poursuit son exploration sur backyardworlds.org, tandis "
+     "que de nouvelles données WISE et NEOWISE restent à trier.")
+
+# ================================================================ Annexe A
+chapter(story, 'Annexe A — Dictionnaire des données')
+para(story,
+     "Le fichier principal <b>byw_candidates_LT_2026.csv</b> (3 086 lignes) contient les "
+     "colonnes suivantes. Les magnitudes proviennent des catalogues indiqués au chapitre 3 ; "
+     "les colonnes dérivées portent un astérisque.")
+dico = [
+    ['nom', '—', 'Désignation CatWISE2020 (ex. J000002.09+443725.2)'],
+    ['ra_deg, dec_deg *', 'degrés', 'Coordonnées équatoriales ICRS décodées depuis la désignation'],
+    ['lon_gal_deg, lat_gal_deg *', 'degrés', 'Coordonnées galactiques correspondantes'],
+    ['lat_ecl_deg *', 'degrés', 'Latitude écliptique (sensibilité WISE)'],
+    ['pm_ra_mas_an, e_pm_ra', 'mas/an', 'Mouvement propre en ascension droite et son erreur'],
+    ['pm_dec_mas_an, e_pm_dec', 'mas/an', 'Mouvement propre en déclinaison et son erreur'],
+    ['pm_total_mas_an *', 'mas/an', 'Norme du mouvement propre'],
+    ['pm_signif_sigma *', 'σ', 'Signification quadratique du mouvement : √((µα/σα)² + (µδ/σδ)²) — formule de l\'article (tour 6) ; 3 004/3 006 confirmées à ≥ 3σ (2 artefacts d\'arrondi), 80/80 note 2 sous 3σ'],
+    ['source_pm', 'code', 'Origine du mouvement propre (1-11 : CatWISE2020, Gaia DR3, NSC DR2, UHS, mesures des auteurs...)'],
+    ['G_gaia, BP_gaia, RP_gaia (+ e_*)', 'mag', 'Photométrie Gaia DR3 (177 objets)'],
+    ['g, r, i, z, y (+ e_*)', 'mag', 'Photométrie optique (Pan-STARRS, DES, NSC DR2)'],
+    ['Y_nir, J, H, K (+ e_*)', 'mag', 'Photométrie proche infrarouge (UKIDSS/UHS, 2MASS, VHS, VIKING, VVV...)'],
+    ['source_opt / source_ir', 'code', 'Origine des photométries optique / proche infrarouge'],
+    ['W1, W2 (+ e_*)', 'mag', 'Photométrie CatWISE2020 (3,4 et 4,6 µm), W2 pour 100 % des objets'],
+    ['couleur_W1_W2, couleur_J_W2, couleur_J_K, couleur_z_J *', 'mag', 'Couleurs dérivées'],
+    ['type_spectral', '—', 'Type spectral photométrique estimé (L0 à T9,5)'],
+    ['spt_num *', '—', 'Type spectral numérique (L0 = 10, T0 = 20, demi-sous-types en 0,5)'],
+    ['dist_J_pc, dist_W2_pc', 'pc', 'Distances photométriques estimées (relations Kirkpatrick et al. 2021)'],
+    ['dist_est_pc *', 'pc', 'Meilleure estimation disponible (J, sinon W2)'],
+    ['v_tan_km_s *', 'km/s', 'Vitesse tangentielle estimée v = 4,74 × µ × d'],
+    ['decouvreurs / decouvreurs_noms', 'codes', 'Codes des bénévoles découvreurs et leurs noms'],
+    ['n_decouvreurs *', '—', "Nombre de bénévoles crédités (0 à 9)"],
+    ['mouvement_confirme *', 'booléen', 'Vrai si note ≠ 2 — mouvement ≥ 3σ selon la classification de l\'article (3 006 objets ; les 28 W2-only y figurent : 21 confirmées, 7 de faible significativité)'],
+    ['note', '—', 'Note de qualité : 1 = source du catalogue de rejets CatWISE2020 ; 2 = mouvement propre < 3σ'],
+]
+data_table(story, ['Colonne', 'Unité', 'Description'], dico,
+           [0.30, 0.10, 0.60],
+           caption="Dictionnaire des colonnes du fichier byw_candidates_LT_2026.csv "
+                   "(colonnes dérivées marquées *).",
+           aligns=['l', 'c', 'l'])
+para(story,
+     "Le fichier <b>byw_w2_only_candidates_Y_2026.csv</b> documente les 28 sources détectées "
+     "seulement en W2 : limites W1, magnitudes W2 et erreurs, limites de couleur W1−W2, et "
+     "indicateur de faible mouvement (les 7 sources à PM < 3σ — note 2 de la Table 1 ; "
+     "les 21 autres ont un mouvement confirmé, cf. § 10.3).")
+para(story,
+     "Le fichier <b>byw_parallaxes_classement_spt.csv</b> (120 lignes) documente le "
+     "croisement des parallaxes Gaia avec le classement spectroscopique : rang et score "
+     "avant/après substitution de la distance, magnitude absolue G et son erreur, M_W2, "
+     "vitesse tangentielle astrométrique, RUWE, et drapeaux « cinématique rapide » "
+     "(v_tan > 100 km/s) et « discordante » (rapport de distances < 0,4 ou > 2,5). Le "
+     "fichier <b>byw_y_jwst_cycle7_plan.csv</b> détaille, pour les 28 candidates Y, les "
+     "fenêtres d'observabilité du temps discrétionnaire 2027 et de la période GO du "
+     "cycle 7, les mouvements propres et significativités de la Table 1, la voie et le "
+     "rang dans chaque voie (A : 21 confirmées, B : 7 faibles) — score corrigé défini "
+     "séparément : voie A = 0,45 × couleur + 0,30 × brillance W2 + 0,25 × significativité "
+     "PM ; voie B = 0,40 × couleur + 0,30 × brillance + 0,30 × amplitude PM (plus aucun "
+     "crédit pour « mouvement non mesuré », tour 6) — et la stratégie recommandée par "
+     "cible ; l'ébauche de proposition "
+     "<b>proposition_jwst_cycle7_brouillon.pdf</b> la met en forme pour le dépôt.")
+para(story,
+     "Trois fichiers accompagnent la préparation JWST : <b>byw_y_jwst_etc_apt.csv</b> "
+     "(estimations photoniques pré-ETC par cible, avec voie et mouvement propre), "
+     "<b>cibles_apt_import.csv</b> (28 cibles au format d'import APT, mouvements propres "
+     "renseignés à l'époque CatWISE2020 MJD 57170 = 2015,40) et "
+     "<b>byw_metallicite_7_apt.csv</b> (file « métallicité » au sol, positions Gaia "
+     "propagées). Enfin, <b>byw_vtan_montecarlo.csv</b> livre, pour les 3 006 candidates "
+     "confirmées, la vitesse tangentielle nominale et ses percentiles p16/p50/p84 et la "
+     "probabilité de dépasser 200 km/s issus de 10 000 tirages Monte-Carlo (§ 10.6), "
+     "<b>byw_mast_ecran.csv</b> conserve la trace des 36 requêtes cône de l'écran de "
+     "duplication (rayons élargis selon les mouvements propres), et "
+     "<b>byw_y_rendement_modele.csv</b> (7ᵉ tour) chiffre par candidate la "
+     "probabilité estimée d'être une naine Y au modèle du tour 9 — le rendement "
+     "« 18 [12-23] » correspondant est retiré au 11ᵉ tour (miscalibration du "
+     "sigmoïde ; recalibré : 2 [0-6] à la limite, 4-12 en censure réaliste, "
+     "§ 10.3 et figure 15) ; le scénario de "
+     "biais systématique des distances est conservé dans <b>mc_biais_2026.json</b> "
+     "(§ 10.6). Deux livrables nouveaux du 11ᵉ tour : "
+     "<b>byw_honaker_2026b_recoupement.csv</b> (recoupement positionnel des 200 "
+     "spectroscopés de Honaker et al. 2026b contre le catalogue, le top 50, les 28 "
+     "Y, le top 3 DDT et les 15 chaudes) et <b>byw_etc_jdox_saisie.csv</b> (feuille "
+     "de saisie ETC officiel : 42 lignes, une par calcul JDox, S/N explicitement "
+     "planchers).")
 
 # ================================================================ References
 chapter(story, 'Références')

@@ -1,0 +1,92 @@
+{
+ "graine": 20261216,
+ "date": "2026-12-16",
+ "modele": "tour12_hierarchical.py étendu aux 133 appariements à parallaxe mesurée, sans la coupure 3σ (12 mesures 0-3σ et 1 négative incluses ; les 38 appariements sans mesure n'apportent aucune information et sont documentés) ; distances latentes marginalisées sur grille log-uniforme 96 pts [10, 1000] pc, emcee sur les 5 hyperparamètres",
+ "emcee": {
+  "marcheurs": 80,
+  "pas": 20000,
+  "burn_in": 4000,
+  "thin": 40,
+  "acceptation": 0.519,
+  "echantillons": 32000
+ },
+ "echantillon": {
+  "appariements_171": 171,
+  "avec_parallaxe_mesuree": 133,
+  "sigma3": 120,
+  "sous_3sigma_mesurees": 13,
+  "parallaxes_negatives": 1,
+  "sans_mesure_nan": 38,
+  "note": "38 des 171 appariements sont sans parallaxe mesurée (NaN) : aucune information de vraisemblance — le fit « sans coupure » s'entend des 133 mesures réelles, dont les 13 non significatives que la coupure à 3σ du tour 12 ignorait"
+ },
+ "facteur_proche_171": {
+  "mediane": 1.198,
+  "ic68": [
+   1.144,
+   1.254
+  ],
+  "ic95": [
+   1.093,
+   1.309
+  ]
+ },
+ "facteur_lointain_171": {
+  "mediane": 2.398,
+  "ic68": [
+   2.183,
+   2.675
+  ]
+ },
+ "cassure_db_pc_171": {
+  "mediane": 107.4,
+  "ic68": [
+   95.9,
+   117.9
+  ],
+  "ic95": [
+   89.5,
+   127.6
+  ]
+ },
+ "decalage_drapeaux_171": {
+  "rapport_x": 1.131,
+  "ic68": [
+   1.077,
+   1.186
+  ]
+ },
+ "dispersion_tau_171": {
+  "mediane": 0.202,
+  "ic68": [
+   0.186,
+   0.22
+  ]
+ },
+ "comparaison_120_vs_171": {
+  "facteur_proche": {
+   "120 (tour 12, coupure 3σ)": 1.246,
+   "171 (tour 17, sans coupure)": 1.198,
+   "ic68_171": [
+    1.144,
+    1.254
+   ]
+  },
+  "facteur_lointain": {
+   "120 (tour 12, coupure 3σ)": 2.157,
+   "171 (tour 17, sans coupure)": 2.398
+  },
+  "cassure_db_pc": {
+   "120 (tour 12)": 111.8,
+   "171 (tour 17)": 107.4
+  },
+  "decalage_drapeaux": {
+   "120 (tour 12)": 1.175,
+   "171 (tour 17)": 1.131
+  },
+  "dispersion_tau": {
+   "120 (tour 12)": 0.246,
+   "171 (tour 17)": 0.202
+  }
+ },
+ "interpretation": "Le facteur proche passe de 1.246 (120 ancrages, coupure 3σ) à 1.198 (171, sans coupure) : la sélection à 3σ biaiseait le facteur vers le haut, comme le prédisait l'évaluation — l'ampleur de la sous-estimation photométrique proche est réduite d'autant."
+}

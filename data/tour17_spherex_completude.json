@@ -1,0 +1,402 @@
+{
+ "date": "2026-12-16",
+ "action": "Tour 17 — complétude SPHEREx et mise à jour bayésienne de P(Y) (D5)",
+ "directive": "évaluation externe du 16/12/2026 : « mettre à jour P(Y) avec la complétude empirique de la recherche SPHEREx en fonction de W2, pour les candidates situées dans son domaine de sélection »",
+ "sources": {
+  "candidates": "download/donnees/byw_w2_only_candidates_Y_2026.csv (28 W2-only, W2 Vega)",
+  "priors": "download/donnees/byw_y_rendement_modele.csv (P_Y_estimee recalibré, tour 12-14)",
+  "spherex": "Cepeda-Arroita & Rebolo 2026, arXiv:2611.37777 — recherche aveugle SPHEREx ; 92 % des T5-Y connues retrouvées, 98 % à W2 < 15",
+  "recoupement_projet": "data/tour14_empilement_spherex.json — 123 spectres gratuits dont 3 des 28 W2-only (J010951 T8, J162509 Y0, J194325 Y0)"
+ },
+ "domaine_selection_cepeda": {
+  "criteres_publies": "W1−W2 mesuré ≥ 1,5 ; W2 < 16,5 ; |b| > 10°",
+  "applique_ici": "|b| > 10° et W2 ≤ 16,5 (aucune candidate à exactement 16,5) ; couleur : voir lecture_critere_couleur"
+ },
+ "lecture_critere_couleur": {
+  "lecture_formelle": "Le critère Cepeda exige une couleur MESURÉE W1−W2 ≥ 1,5. Nos 28 candidates sont « W2-only » par définition : W1 n'est pas détecté, la couleur n'est pas mesurée (limites ≥ 2,47 à 3,63). Lecture formelle : elles échouent le critère, n'étaient pas éligibles à la sélection, et leur absence du catalogue SPHEREx est attendue sous toutes les hypothèses — la non-détection ne serait alors PAS une information et toute mise à jour serait abusive.",
+  "lecture_esprit": "Les vraies couleurs sont supérieures ou égales aux limites (W1 non détecté) : ≥ 2,47 à ≥ 3,63, toutes au-dessus du seuil 1,5 et dans la plage des Y connues (2,6-3,8) ; une vraie naine Y/T tardive de W2 ≤ 16,5 au-dessus du plan galactique aurait vocation à entrer dans l'échantillon « cold dwarf », au risque de chute de complétude au bord faible près. Sous cette lecture, la non-détection PÈSE, corrigée de la complétude c(W2).",
+  "retenue": "Le dossier retient la lecture « dans l'esprit » (mise à jour prudente), MAIS la lecture formelle est signalée comme limite : la mise à jour doit être lue comme une révision prudente des P(Y), pas comme une réfutation des candidates."
+ },
+ "modele_bayesien": {
+  "hypotheses": [
+   "H1 = naine Y",
+   "H2 = naine T tardive",
+   "H3 = contaminant non-naine"
+  ],
+  "prior_P_Y": "P_Y_estimee du modèle recalibré",
+  "repartition_complement": {
+   "T tardive probable": "P(T) = 1 − P(Y) − 0.05 ; P(cont) = 0.05",
+   "autres_classes": "P(T) = (1−P(Y))×0.7 ; P(cont) = (1−P(Y))×0.3",
+   "justification": "hypothèse PRUDENTE et documentée : les contaminants (galaxies rouges, AGN, quasars rougis) ne peuvent être exclus que par imagerie de suivi — on ne peut les écraser à zéro ; la part contaminant est volontairement plus forte pour les classes non-T, plus faible pour les « T tardive probable »"
+  },
+  "completude_W2": {
+   "c_T": "0.98 à W2 < 15.0 ; décroissance linéaire jusqu'à 0.6 à W2 = 16.5 ; 0 au-delà de 17.0",
+   "documentation": "98 % publié à W2 < 15 ; la complétude « chute au bord faible » ; la pente 15→16,5 est une extrapolation prudente entre points publiés (98 % à W2<15, 92 % global), pas une mesure",
+   "c_Y_neutre": "c_Y = c_T (les Y connues proches sont brillantes, 92 % retrouvées)",
+   "c_Y_dur": "c_Y = 0.7 × c_T (les Y plus froides/rouges plus dures au bord faible)",
+   "c_contaminant": "0 — un contaminant n'entre pas dans l'échantillon « cold dwarf »"
+  },
+  "regle": "dans le domaine ET non retrouvée : P(H_k|¬det) ∝ P(H_k)·(1−c_k) ; retrouvée : pas de mise à jour (information déjà au dossier, tour 14) ; hors domaine : pas de mise à jour"
+ },
+ "effectifs": {
+  "candidates": 28,
+  "dans_domaine": 15,
+  "retrouvees_spherex": 3,
+  "retrouvees_liste": {
+   "J010951.45+061301.3": "T8 (T8-T9)",
+   "J162509.38-102829.6": "Y0",
+   "J194325.28-212243.1": "Y0"
+  },
+  "dans_domaine_non_retrouvees": 12,
+  "hors_domaine": 13,
+  "note": "le dossier citait 5 candidates non retrouvées dans le domaine ; le recalcul des critères |b| > 10° et W2 ≤ 16,5 en identifie 12 (dont les 5 citées) — la mise à jour est appliquée aux 12, les 5 citées sont mises en avant"
+ },
+ "cinq_non_retrouvees_dans_domaine": [
+  {
+   "nom": "J194046.45+804155.2",
+   "b_deg": 24.79,
+   "W2": 16.311,
+   "dans_domaine": true,
+   "retrouvee_spherex": false,
+   "mise_a_jour": true,
+   "classe_probable": "rouge extrême (Y possible sous censure)",
+   "c_T_W2": 0.648,
+   "P_Y_avant": 0.228,
+   "P_Y_apres_neutre": 0.16,
+   "P_Y_apres_Y_dur": 0.228,
+   "P_froid_avant": 0.768,
+   "P_froid_apres_neutre": 0.539,
+   "P_froid_apres_Y_dur": 0.576,
+   "facteur_P_Y_neutre": 0.702,
+   "sensibilite_bornes_90": {
+    "prior_bornes_90": [
+     0.102,
+     0.383
+    ],
+    "P_Y_apres_neutre_bornes_90": [
+     0.068,
+     0.286
+    ],
+    "note": "propagation de la mise à jour aux bornes 90 % du prior (sensibilité, pas un intervalle de confiance postérieur)"
+   }
+  },
+  {
+   "nom": "J095307.80+171807.1",
+   "b_deg": 47.81,
+   "W2": 16.301,
+   "dans_domaine": true,
+   "retrouvee_spherex": false,
+   "mise_a_jour": true,
+   "classe_probable": "rouge (à trancher par spectroscopie)",
+   "c_T_W2": 0.65,
+   "P_Y_avant": 0.1,
+   "P_Y_apres_neutre": 0.067,
+   "P_Y_apres_Y_dur": 0.1,
+   "P_froid_avant": 0.73,
+   "P_froid_apres_neutre": 0.486,
+   "P_froid_apres_Y_dur": 0.504,
+   "facteur_P_Y_neutre": 0.67,
+   "sensibilite_bornes_90": {
+    "prior_bornes_90": [
+     0.034,
+     0.201
+    ],
+    "P_Y_apres_neutre_bornes_90": [
+     0.022,
+     0.139
+    ],
+    "note": "propagation de la mise à jour aux bornes 90 % du prior (sensibilité, pas un intervalle de confiance postérieur)"
+   }
+  },
+  {
+   "nom": "J031957.40+121222.7",
+   "b_deg": -36.66,
+   "W2": 16.173,
+   "dans_domaine": true,
+   "retrouvee_spherex": false,
+   "mise_a_jour": true,
+   "classe_probable": "rouge (à trancher par spectroscopie)",
+   "c_T_W2": 0.683,
+   "P_Y_avant": 0.115,
+   "P_Y_apres_neutre": 0.073,
+   "P_Y_apres_Y_dur": 0.115,
+   "P_froid_avant": 0.734,
+   "P_froid_apres_neutre": 0.467,
+   "P_froid_apres_Y_dur": 0.491,
+   "facteur_P_Y_neutre": 0.635,
+   "sensibilite_bornes_90": {
+    "prior_bornes_90": [
+     0.041,
+     0.224
+    ],
+    "P_Y_apres_neutre_bornes_90": [
+     0.025,
+     0.149
+    ],
+    "note": "propagation de la mise à jour aux bornes 90 % du prior (sensibilité, pas un intervalle de confiance postérieur)"
+   }
+  },
+  {
+   "nom": "J141727.53-021328.8",
+   "b_deg": 54.07,
+   "W2": 16.14,
+   "dans_domaine": true,
+   "retrouvee_spherex": false,
+   "mise_a_jour": true,
+   "classe_probable": "rouge (à trancher par spectroscopie)",
+   "c_T_W2": 0.691,
+   "P_Y_avant": 0.088,
+   "P_Y_apres_neutre": 0.055,
+   "P_Y_apres_Y_dur": 0.088,
+   "P_froid_avant": 0.726,
+   "P_froid_apres_neutre": 0.451,
+   "P_froid_apres_Y_dur": 0.47,
+   "facteur_P_Y_neutre": 0.625,
+   "sensibilite_bornes_90": {
+    "prior_bornes_90": [
+     0.028,
+     0.181
+    ],
+    "P_Y_apres_neutre_bornes_90": [
+     0.017,
+     0.117
+    ],
+    "note": "propagation de la mise à jour aux bornes 90 % du prior (sensibilité, pas un intervalle de confiance postérieur)"
+   }
+  },
+  {
+   "nom": "J102420.32-045647.7",
+   "b_deg": 42.14,
+   "W2": 16.321,
+   "dans_domaine": true,
+   "retrouvee_spherex": false,
+   "mise_a_jour": true,
+   "classe_probable": "rouge (à trancher par spectroscopie)",
+   "c_T_W2": 0.645,
+   "P_Y_avant": 0.098,
+   "P_Y_apres_neutre": 0.066,
+   "P_Y_apres_Y_dur": 0.098,
+   "P_froid_avant": 0.729,
+   "P_froid_apres_neutre": 0.489,
+   "P_froid_apres_Y_dur": 0.506,
+   "facteur_P_Y_neutre": 0.673,
+   "sensibilite_bornes_90": {
+    "prior_bornes_90": [
+     0.033,
+     0.198
+    ],
+    "P_Y_apres_neutre_bornes_90": [
+     0.022,
+     0.138
+    ],
+    "note": "propagation de la mise à jour aux bornes 90 % du prior (sensibilité, pas un intervalle de confiance postérieur)"
+   }
+  }
+ ],
+ "autres_dans_domaine_non_retrouvees": [
+  {
+   "nom": "J011840.00-385342.5",
+   "b_deg": -76.93,
+   "W2": 16.312,
+   "dans_domaine": true,
+   "retrouvee_spherex": false,
+   "mise_a_jour": true,
+   "classe_probable": "rouge extrême (Y possible sous censure)",
+   "c_T_W2": 0.648,
+   "P_Y_avant": 0.196,
+   "P_Y_apres_neutre": 0.136,
+   "P_Y_apres_Y_dur": 0.196,
+   "P_froid_avant": 0.759,
+   "P_froid_apres_neutre": 0.526,
+   "P_froid_apres_Y_dur": 0.559,
+   "facteur_P_Y_neutre": 0.694
+  },
+  {
+   "nom": "J002622.96-163129.7",
+   "b_deg": -77.91,
+   "W2": 16.349,
+   "dans_domaine": true,
+   "retrouvee_spherex": false,
+   "mise_a_jour": true,
+   "classe_probable": "rouge (à trancher par spectroscopie)",
+   "c_T_W2": 0.638,
+   "P_Y_avant": 0.095,
+   "P_Y_apres_neutre": 0.064,
+   "P_Y_apres_Y_dur": 0.095,
+   "P_froid_avant": 0.728,
+   "P_froid_apres_neutre": 0.493,
+   "P_froid_apres_Y_dur": 0.509,
+   "facteur_P_Y_neutre": 0.674
+  },
+  {
+   "nom": "J112404.78+264109.3",
+   "b_deg": 70.54,
+   "W2": 16.4,
+   "dans_domaine": true,
+   "retrouvee_spherex": false,
+   "mise_a_jour": true,
+   "classe_probable": "rouge (à trancher par spectroscopie)",
+   "c_T_W2": 0.625,
+   "P_Y_avant": 0.093,
+   "P_Y_apres_neutre": 0.064,
+   "P_Y_apres_Y_dur": 0.093,
+   "P_froid_avant": 0.728,
+   "P_froid_apres_neutre": 0.501,
+   "P_froid_apres_Y_dur": 0.516,
+   "facteur_P_Y_neutre": 0.688
+  },
+  {
+   "nom": "J040434.09+252747.0",
+   "b_deg": -19.8,
+   "W2": 16.126,
+   "dans_domaine": true,
+   "retrouvee_spherex": false,
+   "mise_a_jour": true,
+   "classe_probable": "rouge (à trancher par spectroscopie)",
+   "c_T_W2": 0.695,
+   "P_Y_avant": 0.059,
+   "P_Y_apres_neutre": 0.036,
+   "P_Y_apres_Y_dur": 0.059,
+   "P_froid_avant": 0.718,
+   "P_froid_apres_neutre": 0.437,
+   "P_froid_apres_Y_dur": 0.45,
+   "facteur_P_Y_neutre": 0.61
+  },
+  {
+   "nom": "J180008.29-472225.2",
+   "b_deg": -11.64,
+   "W2": 15.888,
+   "dans_domaine": true,
+   "retrouvee_spherex": false,
+   "mise_a_jour": true,
+   "classe_probable": "rouge (à trancher par spectroscopie)",
+   "c_T_W2": 0.755,
+   "P_Y_avant": 0.04,
+   "P_Y_apres_neutre": 0.021,
+   "P_Y_apres_Y_dur": 0.04,
+   "P_froid_avant": 0.712,
+   "P_froid_apres_neutre": 0.377,
+   "P_froid_apres_Y_dur": 0.389,
+   "facteur_P_Y_neutre": 0.525
+  },
+  {
+   "nom": "J133303.32+195354.2",
+   "b_deg": 78.04,
+   "W2": 16.407,
+   "dans_domaine": true,
+   "retrouvee_spherex": false,
+   "mise_a_jour": true,
+   "classe_probable": "T tardive probable",
+   "c_T_W2": 0.624,
+   "P_Y_avant": 0.032,
+   "P_Y_apres_neutre": 0.03,
+   "P_Y_apres_Y_dur": 0.044,
+   "P_froid_avant": 0.95,
+   "P_froid_apres_neutre": 0.877,
+   "P_froid_apres_Y_dur": 0.879,
+   "facteur_P_Y_neutre": 0.938
+  },
+  {
+   "nom": "J014622.57+040639.2",
+   "b_deg": -56.06,
+   "W2": 16.279,
+   "dans_domaine": true,
+   "retrouvee_spherex": false,
+   "mise_a_jour": true,
+   "classe_probable": "T tardive probable",
+   "c_T_W2": 0.656,
+   "P_Y_avant": 0.029,
+   "P_Y_apres_neutre": 0.026,
+   "P_Y_apres_Y_dur": 0.041,
+   "P_froid_avant": 0.95,
+   "P_froid_apres_neutre": 0.867,
+   "P_froid_apres_Y_dur": 0.869,
+   "facteur_P_Y_neutre": 0.897
+  }
+ ],
+ "trio_ddt": [
+  {
+   "nom": "J194046.45+804155.2",
+   "b_deg": 24.79,
+   "W2": 16.311,
+   "dans_domaine": true,
+   "retrouvee_spherex": false,
+   "mise_a_jour": true,
+   "classe_probable": "rouge extrême (Y possible sous censure)",
+   "c_T_W2": 0.648,
+   "P_Y_avant": 0.228,
+   "P_Y_apres_neutre": 0.16,
+   "P_Y_apres_Y_dur": 0.228,
+   "P_froid_avant": 0.768,
+   "P_froid_apres_neutre": 0.539,
+   "P_froid_apres_Y_dur": 0.576,
+   "facteur_P_Y_neutre": 0.702,
+   "sensibilite_bornes_90": {
+    "prior_bornes_90": [
+     0.102,
+     0.383
+    ],
+    "P_Y_apres_neutre_bornes_90": [
+     0.068,
+     0.286
+    ],
+    "note": "propagation de la mise à jour aux bornes 90 % du prior (sensibilité, pas un intervalle de confiance postérieur)"
+   }
+  },
+  {
+   "nom": "J181011.19+654319.0",
+   "b_deg": 28.76,
+   "W2": 16.924,
+   "dans_domaine": false,
+   "retrouvee_spherex": false,
+   "mise_a_jour": false,
+   "classe_probable": "rouge extrême (Y possible sous censure)",
+   "c_T_W2": 0.091,
+   "P_Y_avant": 0.222,
+   "P_Y_apres_neutre": 0.222,
+   "P_Y_apres_Y_dur": 0.222,
+   "P_froid_avant": 0.767,
+   "P_froid_apres_neutre": 0.767,
+   "P_froid_apres_Y_dur": 0.767,
+   "facteur_P_Y_neutre": 1.0
+  },
+  {
+   "nom": "J195303.00+770413.4",
+   "b_deg": 23.05,
+   "W2": 16.649,
+   "dans_domaine": false,
+   "retrouvee_spherex": false,
+   "mise_a_jour": false,
+   "classe_probable": "rouge extrême (Y possible sous censure)",
+   "c_T_W2": 0.421,
+   "P_Y_avant": 0.126,
+   "P_Y_apres_neutre": 0.126,
+   "P_Y_apres_Y_dur": 0.126,
+   "P_froid_avant": 0.738,
+   "P_froid_apres_neutre": 0.738,
+   "P_froid_apres_Y_dur": 0.738,
+   "facteur_P_Y_neutre": 1.0
+  }
+ ],
+ "rendement_somme_28": {
+  "P_Y_avant": 2.504,
+  "P_Y_apres_neutre": 2.129,
+  "P_Y_apres_Y_dur": 2.528,
+  "P_froid_avant": 22.049,
+  "P_froid_apres_neutre": 19.327,
+  "P_froid_apres_Y_dur": 19.535
+ },
+ "interpretation": "La non-détection SPHEREx pèse d'abord sur P(astre froid réel) : un contaminant (c = 0) n'est jamais détecté par construction, donc seule la part naine de chaque candidate est pénalisée — c'est l'information bayésienne que le dossier ignorait. Pour la cible n° 1 du DDT J194046 (b = +24,8°, W2 = 16,31), P(Y) passe de 0,228 à 0,160 (scénario neutre, −30 %) et P(astre froid) de 0,768 à 0,539 ; dans le scénario « Y-dur » P(Y) reste ~0,23 mais P(froid) tombe à 0,58 : la non-détection MODÈRE la candidate sans la disqualifier — à W2 = 16,31 la complétude au bord faible n'est que de ~65 %, la non-détection reste vraisemblable pour une vraie Y. Hiérarchie du trio DDT : en scénario neutre J194046 (0,160) passe derrière J181011 (0,222, hors domaine — aucune mise à jour, donc aucune information, pas une promotion) ; en scénario Y-dur elle garde la tête (0,228 vs 0,222). Parmi les candidates du domaine NON TRANCHÉES (les 12 non retrouvées ; les 3 retrouvées ont déjà un type SPHEREx), J194046 reste n° 1 dans les deux scénarios. Les deux autres cibles du trio DDT (J181011 W2 = 16,92, J195303 W2 = 16,65) sont hors domaine (trop faibles pour la sélection) : aucune mise à jour, leurs P(Y) restent 0,222 et 0,126. Somme sur 28 : le rendement attendu en naines Y passe de 2,50 à 2,13 (neutre) / 2,53 (Y-dur), et P(froid) de 22,0 à 19,3 / 19,5 — la perte se concentre sur les 12 candidates du domaine. Limite honnête : le critère formel Cepeda exige des couleurs MESURÉES, or nos candidates W2-only n'ont que des limites — la mise à jour repose sur la lecture « dans l'esprit » et doit être lue comme une révision prudente ; seule la spectroscopie (le programme proposé) tranche.",
+ "note_structurelle_y_dur": "Propriété structurelle : pour les classes rouges (P(T) = 0,7·(1−P(Y))) et c_Y = 0,7·c_T, le rapport Y:T est presque inchangé par la non-détection — P(Y) a posteriori ≈ prior (J194046 : 0,228). Pour les « T tardive probable » (P(T) forte), la non-détection pénalise T plus que Y et P(Y) remonte légèrement (J133303 : 0,032 → 0,044). Le scénario neutre (c_Y = c_T) est donc le conservateur pour P(Y) ; les deux scénarios s'accordent en revanche sur la baisse de P(astre froid).",
+ "limites": [
+  "critère formel Cepeda = couleur mesurée ; nos candidates n'ont que des bornes inférieures",
+  "c_T(W2) entre 15 et 16,5 : interpolation prudente entre points publiés, pas une mesure",
+  "répartition P(T)/P(contaminant) : hypothèse documentée, non contrainte par les données",
+  "scénario Y-dur = exploration de sensibilité, pas une prédiction"
+ ],
+ "sorties": {
+  "csv": "download/donnees/byw_spherex_completude_PY.csv",
+  "json": "data/tour17_spherex_completude.json",
+  "script": "scripts/tour17_spherex_completude.py"
+ }
+}

@@ -94,6 +94,17 @@ II/388, Zerjal+ 2026, Mohandasan+ 2026, AllWISE II/328).
    co-signature de la note, demande d'état des spectres non publiés,
    proposition de coordination du suivi (sol + JWST + DDT).
 
+MISE A JOUR DU 16/12/2026 (17e session, reponse a la 5e evaluation) : les
+cinq documents ci-dessus ont ete REGENERES apres execution des directives
+de la 5e evaluation (barème JWST Cycle 6 re-sourcé : Medium = > 50-130 h,
+voie A rétablie à 21 cibles / 91,9 h ; bug d'alignement du classement § 10.5
+corrigé — 86 reculent / 33 progressent, ancien 94/23 = artefact documenté ;
+« coordination engagée » requalifiée ; analyses D1-D5 + chiffrage IFU
+exécutés et intégrées au rapport § 10.13). La réponse complète — avec le
+tableau « affirmation -> preuve -> statut » et la liste du NON vérifié —
+est reponse_evaluation_2026-12-16_tour17.pdf (4 p.). QA : verify_stats.py,
+pdf_qa.py, cohérence croisée 43 contrôles, parité FR/EN — PASS.
+
 Correspondance avec les fichiers d'origine (tous conservés) :
   reponse_evaluation_externe.pdf, reponse_evaluation_2026-12-14_tour9.pdf,
   reponse_evaluation_2026-12-15_tour10.pdf,

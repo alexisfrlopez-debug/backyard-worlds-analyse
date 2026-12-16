@@ -1,0 +1,376 @@
+{
+ "date": "2026-12-16",
+ "objet": "Chiffrage de l'alternative IFU NIRSpec (évaluation externe du 16/12/2026, point P4) — 21 candidates naines Y voie A",
+ "sensibilite_ifu_vs_fente": {
+  "source": {
+   "page": "https://jwst-docs.stsci.edu/jwst-near-infrared-spectrograph/nirspec-performance/nirspec-sensitivity",
+   "mise_a_jour": "10/06/2026 (figures ETC v6.0)",
+   "figures": [
+    "https://jwst-docs.stsci.edu/files/216455730/253465931/2/1784215813122/nirspec_ifu_sensitivity_v60.png",
+    "https://jwst-docs.stsci.edu/files/216455730/253465929/2/1784215813175/nirspec_fs_s200a1_sensitivity_v60.png"
+   ],
+   "benchmark": "source ponctuelle, continuum Fnu, zodiacal min ×1,2 ; fente S200A1 : 10×1035,8 s, fond séparé, single spectral pixel ; IFU : 4×2509 s, 2-point nod, boîte 3×3 spaxels, single spectral pixel ; S/N = 10",
+   "numerisation": "courbe F290LP/G395H (magenta pleine) lue pixel par pixel, axe log calé sur 10^-2/10^-3/10^-4 mJy, ±0,05 dex ; identification confirmée par les trous spectraux (IFU 4,10-4,17 µm = Table 1 de « NIRSpec IFU Wavelength Ranges and Gaps » ; fente 3,70-3,78 µm = gap nominal G395H)"
+  },
+  "tableau_uJy": {
+   "3.0": {
+    "ifu_uJy": 4.02,
+    "fente_uJy": 1.95
+   },
+   "3.5": {
+    "ifu_uJy": 3.75,
+    "fente_uJy": 1.73
+   },
+   "4.0": {
+    "ifu_uJy": 4.67,
+    "fente_uJy": 2.23
+   },
+   "4.5": {
+    "ifu_uJy": 7.28,
+    "fente_uJy": 3.48
+   },
+   "5.0": {
+    "ifu_uJy": 10.96,
+    "fente_uJy": 5.48
+   }
+  },
+  "rapport_IFU_fente": {
+   "3.0": 2.06,
+   "3.5": 2.17,
+   "4.0": 2.09,
+   "4.5": 2.09,
+   "5.0": 2.0
+  },
+  "rapport_median": 2.09,
+  "penalie_mag_officielle": 0.8,
+  "penalie_mag_hypothese_basse": 0.4,
+  "facteur_temps_officiel": 4.38,
+  "facteur_temps_hypothese_basse": 2.09,
+  "note": "pénalité officielle = figures ETC v6.0 (extraction 3×3 spaxels) ; une extraction IFU resserrée pour source ponctuelle pourrait la réduire (variantes chiffrées ci-dessous), pas l'annuler"
+ },
+ "probabilite_champ_ifu": {
+  "formule": "sigma_pos_2028 = hypot(300 mas, (pm_total/pm_signif)×(2028,5-2015,396)) ; sigma_aveugle = hypot(sigma_pos, 67 mas) ; gaussienne 2D isotrope : sigma_axe = sigma_aveugle/√2 ; P(|dx|<1,5\" ET |dy|<1,5\") = [erf(1500/sigma_aveugle)]²",
+  "champ": "3\"×3\" contigu, 30 tranches de 0,1\", spaxels 0,1\"×0,1\" (JDox NIRSpec IFU Spectroscopy)",
+  "P_dans_champ_min": 0.5345,
+  "P_dans_champ_mediane": 0.7956,
+  "P_dans_champ_max": 0.9997,
+  "P_dans_champ_moyenne": 0.7853,
+  "sigma_pos_2028_mas": {
+   "min": 558.0,
+   "mediane": 1318.0,
+   "max": 1918.0
+  },
+  "n_cibles_absorbees_comme_fente": 5,
+  "revisites_attendues_IFU": 4.51,
+  "revisites_attendues_fente_snapshot": 1.5,
+  "cibles": [
+   {
+    "nom_catwise": "J095307.80+171807.1",
+    "W2_mag": 16.301,
+    "pm_total_mas_an": 916.2734,
+    "pm_signif_sigma": 7.3387,
+    "sigma_pos_2028_mas": 1663.0,
+    "sigma_aveugle_mas": 1665.0,
+    "P_dans_champ_3x3": 0.6359,
+    "P_capture_fente_avec_snapshot": 0.928,
+    "P_capture_fente_aveugle_sans_snapshot": 0.068
+   },
+   {
+    "nom_catwise": "J031957.40+121222.7",
+    "W2_mag": 16.173,
+    "pm_total_mas_an": 424.3718,
+    "pm_signif_sigma": 4.5383,
+    "sigma_pos_2028_mas": 1262.0,
+    "sigma_aveugle_mas": 1263.0,
+    "P_dans_champ_3x3": 0.8224,
+    "P_capture_fente_avec_snapshot": 0.929,
+    "P_capture_fente_aveugle_sans_snapshot": 0.089
+   },
+   {
+    "nom_catwise": "J194046.45+804155.2",
+    "W2_mag": 16.311,
+    "pm_total_mas_an": 224.4771,
+    "pm_signif_sigma": 3.0374,
+    "sigma_pos_2028_mas": 1014.0,
+    "sigma_aveugle_mas": 1016.0,
+    "P_dans_champ_3x3": 0.9277,
+    "P_capture_fente_avec_snapshot": 0.929,
+    "P_capture_fente_aveugle_sans_snapshot": 0.111
+   },
+   {
+    "nom_catwise": "J181011.19+654319.0",
+    "W2_mag": 16.924,
+    "pm_total_mas_an": 259.5687,
+    "pm_signif_sigma": 7.2304,
+    "sigma_pos_2028_mas": 558.0,
+    "sigma_aveugle_mas": 562.0,
+    "P_dans_champ_3x3": 0.9997,
+    "P_capture_fente_avec_snapshot": 0.93,
+    "P_capture_fente_aveugle_sans_snapshot": 0.199
+   },
+   {
+    "nom_catwise": "J141727.53-021328.8",
+    "W2_mag": 16.14,
+    "pm_total_mas_an": 411.6003,
+    "pm_signif_sigma": 5.0003,
+    "sigma_pos_2028_mas": 1120.0,
+    "sigma_aveugle_mas": 1122.0,
+    "P_dans_champ_3x3": 0.8863,
+    "P_capture_fente_avec_snapshot": 0.929,
+    "P_capture_fente_aveugle_sans_snapshot": 0.1
+   },
+   {
+    "nom_catwise": "J195303.00+770413.4",
+    "W2_mag": 16.649,
+    "pm_total_mas_an": 422.936,
+    "pm_signif_sigma": 4.0776,
+    "sigma_pos_2028_mas": 1392.0,
+    "sigma_aveugle_mas": 1393.0,
+    "P_dans_champ_3x3": 0.7605,
+    "P_capture_fente_avec_snapshot": 0.928,
+    "P_capture_fente_aveugle_sans_snapshot": 0.081
+   },
+   {
+    "nom_catwise": "J102420.32-045647.7",
+    "W2_mag": 16.321,
+    "pm_total_mas_an": 605.0195,
+    "pm_signif_sigma": 4.8351,
+    "sigma_pos_2028_mas": 1667.0,
+    "sigma_aveugle_mas": 1668.0,
+    "P_dans_champ_3x3": 0.6344,
+    "P_capture_fente_avec_snapshot": 0.928,
+    "P_capture_fente_aveugle_sans_snapshot": 0.068
+   },
+   {
+    "nom_catwise": "J162509.38-102829.6",
+    "W2_mag": 15.638,
+    "pm_total_mas_an": 495.4092,
+    "pm_signif_sigma": 7.6347,
+    "sigma_pos_2028_mas": 902.0,
+    "sigma_aveugle_mas": 904.0,
+    "P_dans_champ_3x3": 0.9624,
+    "P_capture_fente_avec_snapshot": 0.929,
+    "P_capture_fente_aveugle_sans_snapshot": 0.124
+   },
+   {
+    "nom_catwise": "J180008.29-472225.2",
+    "W2_mag": 15.888,
+    "pm_total_mas_an": 463.1102,
+    "pm_signif_sigma": 6.4191,
+    "sigma_pos_2028_mas": 992.0,
+    "sigma_aveugle_mas": 994.0,
+    "P_dans_champ_3x3": 0.9354,
+    "P_capture_fente_avec_snapshot": 0.929,
+    "P_capture_fente_aveugle_sans_snapshot": 0.113
+   },
+   {
+    "nom_catwise": "J024615.03-462648.5",
+    "W2_mag": 16.59,
+    "pm_total_mas_an": 412.6142,
+    "pm_signif_sigma": 3.7596,
+    "sigma_pos_2028_mas": 1469.0,
+    "sigma_aveugle_mas": 1471.0,
+    "P_dans_champ_3x3": 0.7239,
+    "P_capture_fente_avec_snapshot": 0.928,
+    "P_capture_fente_aveugle_sans_snapshot": 0.077
+   },
+   {
+    "nom_catwise": "J130529.87+754856.7",
+    "W2_mag": 16.758,
+    "pm_total_mas_an": 601.9615,
+    "pm_signif_sigma": 6.2703,
+    "sigma_pos_2028_mas": 1293.0,
+    "sigma_aveugle_mas": 1295.0,
+    "P_dans_champ_3x3": 0.8075,
+    "P_capture_fente_avec_snapshot": 0.929,
+    "P_capture_fente_aveugle_sans_snapshot": 0.087
+   },
+   {
+    "nom_catwise": "J031917.56+522109.2",
+    "W2_mag": 16.333,
+    "pm_total_mas_an": 649.0493,
+    "pm_signif_sigma": 10.7047,
+    "sigma_pos_2028_mas": 849.0,
+    "sigma_aveugle_mas": 852.0,
+    "P_dans_champ_3x3": 0.9746,
+    "P_capture_fente_avec_snapshot": 0.929,
+    "P_capture_fente_aveugle_sans_snapshot": 0.132
+   },
+   {
+    "nom_catwise": "J112404.78+264109.3",
+    "W2_mag": 16.4,
+    "pm_total_mas_an": 520.2636,
+    "pm_signif_sigma": 3.9393,
+    "sigma_pos_2028_mas": 1756.0,
+    "sigma_aveugle_mas": 1758.0,
+    "P_dans_champ_3x3": 0.5968,
+    "P_capture_fente_avec_snapshot": 0.927,
+    "P_capture_fente_aveugle_sans_snapshot": 0.064
+   },
+   {
+    "nom_catwise": "J194325.28-212243.1",
+    "W2_mag": 16.23,
+    "pm_total_mas_an": 507.9104,
+    "pm_signif_sigma": 3.8147,
+    "sigma_pos_2028_mas": 1770.0,
+    "sigma_aveugle_mas": 1772.0,
+    "P_dans_champ_3x3": 0.5911,
+    "P_capture_fente_avec_snapshot": 0.927,
+    "P_capture_fente_aveugle_sans_snapshot": 0.064
+   },
+   {
+    "nom_catwise": "J002032.37+872303.7",
+    "W2_mag": 16.723,
+    "pm_total_mas_an": 257.7106,
+    "pm_signif_sigma": 3.8217,
+    "sigma_pos_2028_mas": 933.0,
+    "sigma_aveugle_mas": 936.0,
+    "P_dans_champ_3x3": 0.9538,
+    "P_capture_fente_avec_snapshot": 0.929,
+    "P_capture_fente_aveugle_sans_snapshot": 0.12
+   },
+   {
+    "nom_catwise": "J002622.96-163129.7",
+    "W2_mag": 16.349,
+    "pm_total_mas_an": 373.2954,
+    "pm_signif_sigma": 3.2112,
+    "sigma_pos_2028_mas": 1553.0,
+    "sigma_aveugle_mas": 1554.0,
+    "P_dans_champ_3x3": 0.6852,
+    "P_capture_fente_avec_snapshot": 0.928,
+    "P_capture_fente_aveugle_sans_snapshot": 0.073
+   },
+   {
+    "nom_catwise": "J205435.40+582143.6",
+    "W2_mag": 16.837,
+    "pm_total_mas_an": 1201.609,
+    "pm_signif_sigma": 12.5903,
+    "sigma_pos_2028_mas": 1286.0,
+    "sigma_aveugle_mas": 1288.0,
+    "P_dans_champ_3x3": 0.8109,
+    "P_capture_fente_avec_snapshot": 0.929,
+    "P_capture_fente_aveugle_sans_snapshot": 0.087
+   },
+   {
+    "nom_catwise": "J232218.67-790754.9",
+    "W2_mag": 16.744,
+    "pm_total_mas_an": 561.4296,
+    "pm_signif_sigma": 5.7313,
+    "sigma_pos_2028_mas": 1318.0,
+    "sigma_aveugle_mas": 1320.0,
+    "P_dans_champ_3x3": 0.7956,
+    "P_capture_fente_avec_snapshot": 0.929,
+    "P_capture_fente_aveugle_sans_snapshot": 0.085
+   },
+   {
+    "nom_catwise": "J045533.14+024658.8",
+    "W2_mag": 16.606,
+    "pm_total_mas_an": 717.9955,
+    "pm_signif_sigma": 4.9674,
+    "sigma_pos_2028_mas": 1918.0,
+    "sigma_aveugle_mas": 1919.0,
+    "P_dans_champ_3x3": 0.5345,
+    "P_capture_fente_avec_snapshot": 0.927,
+    "P_capture_fente_aveugle_sans_snapshot": 0.059
+   },
+   {
+    "nom_catwise": "J133303.32+195354.2",
+    "W2_mag": 16.407,
+    "pm_total_mas_an": 340.6519,
+    "pm_signif_sigma": 3.134,
+    "sigma_pos_2028_mas": 1456.0,
+    "sigma_aveugle_mas": 1457.0,
+    "P_dans_champ_3x3": 0.7303,
+    "P_capture_fente_avec_snapshot": 0.928,
+    "P_capture_fente_aveugle_sans_snapshot": 0.077
+   },
+   {
+    "nom_catwise": "J232053.14-820932.7",
+    "W2_mag": 16.663,
+    "pm_total_mas_an": 335.9532,
+    "pm_signif_sigma": 3.0565,
+    "sigma_pos_2028_mas": 1471.0,
+    "sigma_aveugle_mas": 1473.0,
+    "P_dans_champ_3x3": 0.7229,
+    "P_capture_fente_avec_snapshot": 0.928,
+    "P_capture_fente_aveugle_sans_snapshot": 0.076
+   }
+  ]
+ },
+ "budgets_h": {
+  "fente_plus_snapshots_reference": {
+   "A_spectroscopie_21_x_2,5h": 52.5,
+   "A_snapshots_acquisition_21_x_0,6h": 12.6,
+   "B_imagerie_4epoques": 16.8,
+   "C_suivi_nirspec": 7.5,
+   "contingence_1_visite": 2.5,
+   "total": 91.9
+  },
+  "IFU_penalite_officielle": {
+   "A_spectroscopie_IFU_21_cibles": 194.3,
+   "A_snapshots_acquisition": 0.0,
+   "B_imagerie_4epoques": 16.8,
+   "C_suivi_nirspec": 7.5,
+   "contingence_revisites_attendues_IFU": 41.7,
+   "total": 260.3
+  },
+  "IFU_penalite_hypothese_basse_0,40mag": {
+   "A_spectroscopie_IFU_21_cibles": 98.3,
+   "A_snapshots_acquisition": 0.0,
+   "B_imagerie_4epoques": 16.8,
+   "C_suivi_nirspec": 7.5,
+   "contingence_revisites_attendues_IFU": 21.1,
+   "total": 143.7
+  },
+  "IFU_penalite_officielle_plus_surcout_dither_0,5h": {
+   "A_spectroscopie_IFU_21_cibles": 204.8,
+   "A_snapshots_acquisition": 0.0,
+   "B_imagerie_4epoques": 16.8,
+   "C_suivi_nirspec": 7.5,
+   "contingence_revisites_attendues_IFU": 44.0,
+   "total": 273.1
+  },
+  "IFU_penalite_officielle_revisite_secours_fente": {
+   "A_spectroscopie_IFU_21_cibles": 194.3,
+   "A_snapshots_acquisition": 0.0,
+   "B_imagerie_4epoques": 16.8,
+   "C_suivi_nirspec": 7.5,
+   "contingence_revisites_attendues_IFU": 14.0,
+   "total": 232.6
+  },
+  "IFU_penalite_officielle_SNR50": {
+   "A_spectroscopie_IFU_21_cibles_SNR50": 56.5,
+   "A_snapshots_acquisition": 0.0,
+   "B_imagerie_4epoques": 16.8,
+   "C_suivi_nirspec": 7.5,
+   "contingence_revisites_attendues_IFU": 12.1,
+   "total": 92.9
+  },
+  "visite_IFU_h": {
+   "penalite_officielle": 9.25,
+   "penalite_hypothese_basse": 4.68,
+   "decomposition": "2 h × 4.38 + 0.5 h d'overheads (pas de snapshot, pas de TA)"
+  },
+  "economie_brute_snapshots_supprimes": 12.6,
+  "surcout_spectro_IFU_vs_fente_h": 129.2,
+  "delta_total_officiel_h": 168.4,
+  "delta_total_hypothese_basse_h": 51.8,
+  "option_MIRI_3,6h": "hors demande dans les deux scénarios"
+ },
+ "pertes_qualitatives": [
+  "Fond plus élevé : extraction 3×3 spaxels (0,09 arcsec²) contre ~0,04-0,05 arcsec² en fente + rendement optique IFU plus faible — c'est l'origine chiffrée du facteur 2,09 en flux (0,80 mag).",
+  "Pas de photométrie F444W « gratuite » : le snapshot NIRCam mesurait la brillance à 4,4 µm (S/N 300 en ~76 s) utilisée pour caler/normaliser le spectre ; en IFU il faudrait tirer ce point du cube lui-même (possible mais non indépendant, et impossible si la source tombe hors champ).",
+  "Matrice de dithers IFU : le benchmark officiel utilise 4 expositions (2-point nod) ; les patterns JDox vont du 2-POINT-NOD (~1,6\") au CYCLING 60 points (0,25-1,0\") — surcoût réel surtout en slews (variante +0,5 h/visite chiffrée) ; ATTENTION un nod de 1,6\" peut éjecter hors champ une source déjà excentrée de >1\".",
+  "Trous spectraux différents : l'IFU G395H perd 3,98-4,20 µm (selon la tranche, JDox IFU Wavelength Ranges and Gaps) contre 3,72-3,82 µm pour la fente — les diagnostics naines Y (CH4 3,3 µm, CO 4,6 µm) restent couverts dans les deux cas, mais la plage perdue est plus large en IFU.",
+  "Gains honnêtes de l'IFU : aucun besoin de WATA ni de snapshot, aucune perte de fente si la source est dans le champ, et la position est mesurable DANS le cube (revisite autonome possible).",
+  "Contamination MSA : les shutters « failed open » traversent le spectre IFU (JDox) — sans incidence majeure sur champ vide, mais à vérifier par cible ; une exposition leakcal éventuelle n'est pas budgétée.",
+  "Anomalie de calibration absolue (note transverse) : le modèle photonique interne (suivi10_etc_apt.py) est ~1,3-1,4 mag plus optimiste que le benchmark ETC v6.0 pour la fente (S/N 10/élément vers AB ≈ 24,9 internes contre AB ≈ 23,6 benchmark à 4 µm, après conversion pixel → élément de résolution) ; à revalider dans l'ETC officiel — le RAPPORT IFU/fente utilisé ici est insensible à cette anomalie (même ETC, mêmes hypothèses)."
+ ],
+ "contingence": {
+  "regle": "revisites attendues = Σ(1 - P_dans_champ) ; si < 0,5 visite la contingence disparaît, sinon elle est gardée au prix d'une visite IFU",
+  "revisites_attendues_IFU": 4.51,
+  "decision": ">= 0,5 -> contingence GARDÉE (et budgétée)",
+  "note_fente": "la référence fente budgete 1 revisite alors que 1.5 sont attendues (21 cibles × ~7 % d'échec) — la comparaison est donc FAVORABLE à la fente ; l'écart réel est encore plus grand"
+ },
+ "verdict": "Non : l'IFU n'économise aucune heure. À la pénalité de sensibilité OFFICIELLE (JDox « NIRSpec Sensitivity », ETC v6.0 : rapport IFU/fente = 2.09 en flux pour G395H/F290LP source ponctuelle, soit Δm = 0.80 mag et un facteur temps ×4.4 à S/N égal), la spectro passe de 52.5 h à 194.3 h — très au-delà des 12.6 h de snapshots supprimés : total IFU ≈ 260 h contre 91.9 h, soit +168 h. Surtout, la prémisse « absorbe intégralement l'incertitude 0,6-1,8\" » est fausse pour notre échantillon : le champ 3\"×3\" ne garantit P ≥ 0,93 que pour σ_pos ≲ 1\" (5/21 cibles) ; P(dans champ) = 0.53-1.000 (médiane 0.80), d'où ~4.5 revisites attendues contre ~1.5 pour fente+snapshot (P capture 0,93 uniforme) : la contingence n'est pas supprimée, elle est multipliée par trois. Le vrai compromis est clair : l'IFU élimine le risque d'acquisition WATA/fente mais paie une pénalité photonique systématique (extraction 3×3 spaxels ≈ 0,09 arcsec², rendement optique moindre) ET perd la photométrie F444W gratuite du snapshot, et elle ne devient compétitive en heures qu'en divisant le S/N visé par deux (≈ 93 h à S/N 50/élément). Recommandation pour le dépôt Cycle 7 : conserver la fente S200A1 + snapshots (91.9 h), en gardant l'IFU G395H comme mode de sauvetage ciblé pour la minorité de cibles à σ_pos ≳ 1,3\" ; le chiffrage est robuste car même à Δm = 0,40 mag (hypothèse basse de la directive), l'IFU total ≈ 144 h reste supérieur de ~50 h au budget fente."
+}

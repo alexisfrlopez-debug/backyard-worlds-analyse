@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-16",
+ "motif": "barème Cycle 1-5 « Medium > 25-75 h » périmé ; Cycle 6 (JDox, 20/07/2026) : Medium > 50-130 h — la voie A revient à 21 cibles, les 6 sacrifiées au 12e tour réintégrées pour rien qu'elles n'avaient été exclues",
+ "categorie_jwst_cycle6": {
+  "very_small": "≤ 20 h",
+  "small": "> 20–≤ 50 h",
+  "medium": "> 50–≤ 130 h (12 mois d'accès exclusif, 5 pages)",
+  "large": "> 130 h",
+  "source": "JDox « JWST General Observer (GO) Proposals », publié 20/07/2026, consulté le 16/12/2026 : jwst-docs.stsci.edu/jwst-opportunities-and-policies/jwst-call-for-proposals-for-cycle-6/jwst-proposal-types-and-categories/jwst-general-observer-go-proposals"
+ },
+ "liste_A_21": [
+  "J194046.45+804155.2",
+  "J181011.19+654319.0",
+  "J195303.00+770413.4",
+  "J024615.03-462648.5",
+  "J031957.40+121222.7",
+  "J130529.87+754856.7",
+  "J002032.37+872303.7",
+  "J095307.80+171807.1",
+  "J102420.32-045647.7",
+  "J002622.96-163129.7",
+  "J112404.78+264109.3",
+  "J141727.53-021328.8",
+  "J232218.67-790754.9",
+  "J194325.28-212243.1",
+  "J205435.40+582143.6",
+  "J031917.56+522109.2",
+  "J180008.29-472225.2",
+  "J133303.32+195354.2",
+  "J162509.38-102829.6",
+  "J045533.14+024658.8",
+  "J232053.14-820932.7"
+ ],
+ "P_Y_attendu_liste_A21": 1.91,
+ "budget_h": {
+  "A_spectroscopie": 52.5,
+  "A_snapshots_acquisition": 12.6,
+  "B_imagerie_4epoques": 16.8,
+  "C_suivi_nirspec": 7.5,
+  "contingence_1_visite": 2.5,
+  "total": 91.9,
+  "option_MIRI_D": 3.6,
+  "total_avec_MIRI": 95.5
+ },
+ "hypotheses": {
+  "visite_nirspec_h": 2.5,
+  "snapshot_nircam_h": 0.6,
+  "epochs_voie_B": 4,
+  "pointage_aveugle_nirspec_mas": 67.0,
+  "registration_gaia_mas": 40.0,
+  "sigma_catwise_mas": 300.0,
+  "sources": "Sohn 2026, JWST-STScI-009458 (JDox Pointing Accuracy, 18/06/2026) : 67 mas 1-sigma radial NIRSpec sans TA ; fente S200A1 : 0,2 × 3,2 arcsec"
+ },
+ "acquisition": {
+  "p_capture_min": 0.927,
+  "p_capture_mediane": 0.93,
+  "visites_contingence": 1
+ }
+}

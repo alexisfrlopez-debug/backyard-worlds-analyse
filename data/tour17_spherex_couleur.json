@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-16",
+ "n_spectres": 123,
+ "n_couleurs": 123,
+ "bandes_top_hat": {
+  "F444W": [
+   3.93,
+   4.93
+  ],
+  "W2": [
+   4.26,
+   4.94
+  ],
+  "note": "hypothèses top-hat documentées ; la couleur synthétique est indépendante du zéro-point"
+ },
+ "zero_point_AB_Vega_W2": {
+  "median": 3.4319924613231336,
+  "mad": 0.31997908942114733,
+  "n": 123
+ },
+ "couleur_F444W_W2_vs_W2Vega_plus_zp": {
+  "note": "l'ancienne prescription F444W(AB) = W2(Vega)+3,34 suppose une couleur F444W−W2 nulle en AB-Vega ; la couleur synthétique mesurée ici la remplace par type",
+  "ancienne": 3.34,
+  "ancienne_incertitude": 0.6
+ },
+ "groupes": {
+  "T0–T5": {
+   "n": 3,
+   "couleur_mediane": -0.3430574759790126,
+   "couleur_scatter": 0.11318699193651163,
+   "prof_CH4_mediane": 0.4406520631686195,
+   "prof_CH4_scatter": 0.1775473613410901,
+   "f33_sur_f40_median": 0.18330550918196997
+  },
+  "T5–T9.5": {
+   "n": 94,
+   "couleur_mediane": -0.2050185210756439,
+   "couleur_scatter": 0.17854097781473002,
+   "prof_CH4_mediane": 0.5603452816771577,
+   "prof_CH4_scatter": 0.6658595896262842,
+   "f33_sur_f40_median": 0.07000418351694325
+  },
+  "Y0–Y1": {
+   "n": 11,
+   "couleur_mediane": 0.04436757578132955,
+   "couleur_scatter": 0.1618486508664406,
+   "prof_CH4_mediane": 0.8103574033552152,
+   "prof_CH4_scatter": 1.092305393994143,
+   "f33_sur_f40_median": -0.041732283464566935
+  }
+ },
+ "snr_typage": {
+  "snr_continuum_par_element_4um": {
+   "min": 79.6,
+   "median": 101.6,
+   "max": 144.7,
+   "n": 21
+  },
+  "lecture_physique": "à 3,3 µm les Y0-Y1 ont un flux mesuré ≈ 0 (bande noire : médiane négative au sol SPHEREx) ; le typage Y/T se joue (i) sur la profondeur au centre (scénario T) et (ii) sur le flux au bord 3,55-3,70 µm (scénario Y, noir sous 3,7 µm)",
+  "rapports_mesures": {
+   "f33_sur_f40_T5T95": 0.07000418351694325,
+   "f35_sur_f40_Y0Y1": 0.10916815672617543,
+   "f35_sur_f40_T5T95": 0.2136041571725601
+  },
+  "prof_CH4_T5T95": 0.5603452816771577,
+  "prof_CH4_Y0Y1": 0.8103574033552152,
+  "snr_par_element_CH4_centre_scenario_T": {
+   "median": 7.112425045321434
+  },
+  "snr_par_element_bord_scenario_Y": {
+   "median": 11.091484723379423
+  },
+  "snr_typage_combine_scenario_T": {
+   "min": 8.084694867934152,
+   "median": 10.319158273644595
+  },
+  "snr_typage_combine_scenario_Y_bord": {
+   "min": 24.578424381171484,
+   "median": 31.371456245314356
+  },
+  "formule": "S/N/élément dans la bande = S/N(4,0 µm) × f_bande/f(4,0) ; combiné : profondeur × S/N_élément × √8 / sqrt(1+(1−prof)²) (centre) ; bord : S/N × √8"
+ },
+ "interpretation": "Sur 123 spectres, la couleur synthétique F444W−W2 est mesurable ; par groupe elle va de T0–T5 -0.34 ; T5–T9.5 -0.21 ; Y0–Y1 +0.04 mag (AB). Le zéro-point AB−Vega empirique (3.43 ± 0.32 mag) confirme la conversion W2 ≈ +3,3 et le terme de couleur par type remplace le guess ± 0,6 mag (scatter mesuré ≤ 0,32). La profondeur CH₄ à 3,3 µm croît vers les types froids (T0–T5 0.44 ; T5–T9.5 0.56 ; Y0–Y1 0.81). Pour les 21 cibles de la voie A (S/N continuum 80-145 par élément à 4,0 µm), le S/N par élément tombe à 7 (centre de bande, scénario T) et 11 (bord de bande, scénario Y) : la bande CH₄ — celle qui type — est 5-15× plus faible que le continuum, et la visite de 2 h type au combined 10-31σ, pas au S/N ≈ 100 du continuum : c'est ce chiffre qu'un referee demandera."
+}
