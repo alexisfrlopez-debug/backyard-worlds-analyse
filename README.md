@@ -148,6 +148,15 @@ python3 scripts/verify_stats.py     # contrôle des chiffres clés (§4)
 - **v9** : DOI `10.5281/zenodo.25224683` (archive 8,9 Mo, md5 fdab9e3c…) ; son DOI de concept `10.5281/zenodo.25224682` est **supprimé côté instance (410)** — record concret vivant. **Corrigé au 11ᵉ tour par le canal d'édition** : version « 9.0 », identifiants liés (isSupplementTo arXiv:2604.01323, cites Burgasser 2025, **isPreviousVersionOf → 10.5281/zenodo.25227977**) ; licence/mots-clés ignorés par l'API d'édition → courriel d'assistance (`message_zenodo_assistance_v9_v10.txt`) + interface.
 - **v10** : DOI `10.5281/zenodo.25227977` (12,9 Mo, 155 fichiers), concept `10.5281/zenodo.25227975` — publié le 15/12 au matin comme dépôt indépendant (le concept v9 étant 410, l'action « nouvelle version » était impossible) : origine du doublon.
 - **v11** : DOI `10.5281/zenodo.25239335`, **première VRAIE nouvelle version** du concept `10.5281/zenodo.25227975` (POST /api/records/25227977/versions). À partir d'ici, chaque tour versionne ce concept ; **citer le DOI de concept** (il résout toujours la dernière version). L'ancienne API `/api/deposits` est retirée (404) : dépôts via /api/records (métadonnées RDM natives : relation_type en minuscules `issupplementto`, keywords `[{'subject': …}]` ignoré au passage, licence acceptée à la création seulement, `publisher: Zenodo` requis à la publication).
+- **v16 (tour 17) — DÉPÔT PRÉPARÉ, ENVOI BLOQUÉ PAR LE RÉSEAU** : l'archive
+  `backyard_worlds_analyse_tour17.zip` (20,6 Mo, 408 entrées — download/ sans
+  archives + scripts/ + JSON tour17 + REPRISE + LISEZMOI) est construite et le
+  script `scripts/tour17_zenodo_depot.py` est prêt (métadonnées v16.0 complètes,
+  même protocole que v15) ; l'API Zenodo répond **403 « unusual traffic from
+  your network »** depuis l'environnement d'analyse ce 16/12 après-midi
+  (blocage IP, y compris accès public sans jeton) — l'envoi se fait en une
+  commande depuis un réseau non filtré : `python3 scripts/tour17_zenodo_depot.py`
+  (l'archive existante est réutilisée ; `--rebuild` pour la reconstruire).
 - **Citation** : `CITATION.cff` livré à la racine de l'archive ; `zenodo.json` contient les métadonnées du tour.
 
 ### GitHub — <https://github.com/alexisfrlopez-debug/backyard-worlds-analyse>
