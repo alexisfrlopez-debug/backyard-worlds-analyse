@@ -1,0 +1,56 @@
+{
+ "graine": 20261215,
+ "n_tirages": 20000,
+ "plancher": {
+  "median": 18.0,
+  "ic90": [
+   12.0,
+   23.0
+  ]
+ },
+ "decalage_plus_0.2": {
+  "median": 21.0,
+  "ic90": [
+   15.0,
+   25.0
+  ]
+ },
+ "decalage_plus_0.4": {
+  "median": 23.0,
+  "ic90": [
+   18.0,
+   27.0
+  ]
+ },
+ "exces_exponentiel_0.3": {
+  "median": 21.0,
+  "ic90": [
+   16.0,
+   25.0
+  ]
+ },
+ "validation_spherex": {
+  "source": "Cepeda-Arroita & Rebolo 2026 (arXiv:2611.37777)",
+  "detail": {
+   "J010951.45+061301.3": {
+    "type": "T8 (T8-T9)",
+    "est_Y": false,
+    "P_modele": 0.825
+   },
+   "J194325.28-212243.1": {
+    "type": "Y0",
+    "est_Y": true,
+    "P_modele": 0.63
+   },
+   "J162509.38-102829.6": {
+    "type": "Y0",
+    "est_Y": true,
+    "P_modele": 0.437
+   }
+  },
+  "attendu_Y_sur_3": 1.89,
+  "reel_Y_sur_3": 2,
+  "lecture": "Sur les 3 candidates W2-only déjà typées : 1 surestimée (T8 prédite Y à 83 %), 1 sous-estimée (Y0 prédite T à 44 %), 1 dans l'intervalle (Y0 à 63 %). Le rendement agrégé tient (1,89 Y attendu vs 2 réel), mais la couleur limite ne type pas individuellement : le modèle est une aide au rendement et à la priorisation, pas un typage."
+ },
+ "conclusion": "Le rendement 18 [12-23] est un plancher (couleur = borne inférieure). Sous scénarios de censure plausibles (+0,2 à +0,4 mag, ou excès exponentiel d'échelle 0,3), le rendement médian monte à 21-21 : l'estimation prudente du tour 9 est conservée, et la spectroscopie demandée reste le seul typage."
+}

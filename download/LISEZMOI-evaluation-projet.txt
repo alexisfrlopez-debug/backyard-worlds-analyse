@@ -1,0 +1,119 @@
+LISEZMOI - PDF pour l'évaluation du projet
+Dossier créé le 15/12/2026 dans "Backyard Worlds Planet 9 - Analyse".
+Il regroupe les documents PDF du projet, dans l'ordre de lecture conseillé.
+Mise à jour du 13e tour (16/12/2026, réponse à la 4e évaluation
+indépendante du 16/12/2026 — corpus examiné dans son état du 10e tour,
+d'où son décompte « dix tours » ; l'évaluation relevait 11 faiblesses et
+6 suggestions, dont 7 déjà traitées par les 11e-12e tours).
+NOTE : les corrections du 13e tour (RUWE médian, erreur DR3 de J192402,
+direction du biais W2, graduation de la figure 1) sont prises à la
+source : recalculs depuis les CSV et requête à l'archive Gaia ESA.
+
+0. reponse_evaluation_2026-12-16_tour13.pdf
+   Réponse officielle à la 4e évaluation du 16/12/2026 : journal des
+   corrections du 13e tour. Les quatre faiblesses restées ouvertes sont
+   corrigées avec preuve (avant/après et recalcul), les sept déjà traitées
+   par les tours 11-12 sont rappelées avec leur référence. À lire en
+   premier si vous êtes l'évaluateur. Ce dossier ne retient que les deux
+   bornes de la chaîne des journaux (la réponse t9, corrigée de la même
+   erreur J192402, et la présente) ; le dossier parent du projet conserve
+   la chaîne complète : reponse_evaluation_2026-12-14_tour9.pdf,
+   ..._tour10.pdf, ..._tour11.pdf, ..._tour12.pdf et ..._tour13.pdf,
+   toutes incluses dans l'archive Zenodo du 13e tour.
+
+1. draft_note_rnaas_gaia_dr4_en.pdf
+   Note RNAAS sur le recoupement Gaia DR4 (anglais, 3 p., ~1 470-1 500
+   mots selon compteur, résumé 146) : 120 parallaxes significatives,
+   modèle HIÉRARCHIQUE BAYÉSIEN (erreurs de parallaxe propagées, cassure
+   AJUSTÉE à 112 pc [100-124] — le seuil fixe de 120 pc est validé a
+   posteriori), amplitude publiée en INTERVALLE x1,12-1,28 (hiérarchique
+   x1,25 [1,19-1,31], drapeautées décalées de x1,18), sélection Malmquist
+   pour le régime lointain, anecdote Honaker (J110428 : L3 au spectre
+   contre L6 en phototype), et soumission CONDITIONNELLE à un spectre
+   test (GNIRS 2027B sur J011705/J213116 ou archives de l'équipe BYW).
+   13e tour : l'erreur de parallaxe DR3 de J192402 (± 3,36 mas, archive
+   Gaia) est distinguée de l'erreur DR4 (± 2,72 mas).
+
+2. rapport_backyard_worlds_analyse.pdf
+   Rapport principal (34 p.) : statistiques unifiées, cinématique,
+   distances, priorités, binaires/sous-naines, DR4 durci (S 10.4-10.5),
+   Monte-Carlo (S 10.6), relais des relevés (S 10.7), note RNAAS
+   (S 10.8), S 10.9 (12e tour : modèle hiérarchique et figure 16,
+   acquisition par snapshot + pointage aveugle référencé, voie B à
+   4 époques phasées parallaxe, ancre ETC réparée, calibration du
+   rendement publiée et figure 17, P(Y) régénérés, coordination BYW,
+   DDT refondue) et NOUVEAU S 10.10 (13e tour : chiffres vérifiés à la
+   source — J192402 DR3 ±3,36 mas confirmé à l'archive, direction du
+   biais W2 redressée, cohérence croisée 23 contrôles, Zenodo v12 en
+   ligne). 16 figures (figure 1 et 4 graduées jusqu'à T9,5, la limite du
+   dictionnaire), 29 CSV.
+
+3. proposition_jwst_cycle7_brouillon.pdf
+   Proposition GO Cycle 7 (référence, français, 11 p.) : voie A
+   resserrée aux 15 premières du modèle de couleur recalibré (exception
+   documentée : J162509, Y0 indiquée SPHEREx ; symétrique : J010951,
+   T8 au spectre, exclue), chaque cible spectroscopique précédée d'un
+   SNAPSHOT NIRCam F444W d'acquisition (pointage aveugle référencé,
+   >= 93 % de capture), voie B à QUATRE époques phasées sur le facteur
+   de la parallaxe (sigma_pi = 8 mas, 5 degrés de liberté), suivi C (3
+   cibles, positions connues), contingence 2,5 h : budget HONNÊTE de
+   73,3 h (catégorie Medium <= 75 h) ; plan de réduction et retrieval
+   (S 8) ; protocole d'anonymisation renvoyé au dossier de préparation.
+
+4. proposition_jwst_cycle7_en_draft.pdf
+   Même proposition en anglais (version draft en vue de la soumission,
+   12 p.), corrections miroir complètes de la version française.
+
+5. demande_ddt_2027_top3_en.pdf
+   Demande DDT 2027 REFONDÉE (anglais, 4 p., ~12 h charges comprises
+   avec snapshots d'acquisition) : "pilote de test du modèle de
+   rendement qui dimensionne Cycle 7" — 1 [0-3] Y attendues sur le trio
+   le plus rouge (P(Y) recalibrées 0,13-0,23 strict, 0,30-0,47
+   censurées) ; l'argument "course à la priorité" est retiré ;
+   chiffres corrigés (28,5-50,1 uJy, S/N 80-106) ; option de repli
+   dans Cycle 7 explicite ; coordination BYW offerte.
+
+6. plan_suivi_sol_metallicite_gnirs.pdf
+   Plan de suivi au sol (7 p.) : 15 candidates chaudes = noyau 2027B
+   (7) + extension 2028A (8) ; J011705 (187 km/s) et J213116 (L6 à
+   224 pc) cibles n. 1 — LE CHEMIN DU SPECTRE TEST qui conditionne la
+   note RNAAS ; calendrier ESO corrigé (cycles annuels, FTC 118A
+   février 2027). 13e tour : RUWE médian du noyau corrigé en 1,04
+   (recalculé depuis byw_gaia_dr4_parallaxes.csv ; annoncé à tort 1,07).
+
+7. preparation_phase1_etc_apt_mast.pdf
+   Préparation de la phase 1 (7 p.) : ancre ETC RÉPARÉE (le modèle
+   atteint S/N = 10 à AB 24,5 en 10 ks, CONFORME au repère JDox —
+   l'énoncé "2 mag en dessous" du tour 10 était une erreur de mise à
+   l'échelle), budget de bruit par cible publié
+   (byw_bruit_par_cible.csv), époques phasées parallaxe
+   (byw_voieB_epoques_parallaxe.csv), champs de référence Gaia vérifiés
+   (byw_champs_references_gaia.csv, 28/28 champs OK), stratégie
+   d'acquisition complète, feuille de saisie JDox étendue (73 lignes
+   dont tests WATA-CLEAR), écran MAST unifié (36 requêtes, 34/35
+   criblées, 1 en attente : J065229), protocole d'anonymisation,
+   checklist de dépôt. 13e tour : direction du biais W2 corrigée —
+   l'ancien décalage +3,0 SURESTIMAIT les flux de ~37 % (la correction
+   +3,34 les réduit de 27 %), et non l'inverse.
+
+8. courriel_byw_equipe_en.txt
+   Courriel de coordination PRÊT À ENVOYER à l'équipe Backyard Worlds
+   (Schneider, Faherty, Kirkpatrick, Meisner) : présentation du
+   travail, offre de co-signature de la note, demande d'état des
+   spectres non publiés (ancres discordantes et 28 candidates),
+   proposition de coordination du suivi (sol + JWST + DDT).
+
+Les originaux, CSV et preuves restent dans le dossier parent du projet :
+29 CSV, scripts reproductibles (scripts_byw.zip — le 13e tour ajoute
+tour13_coherence.py : passe de cohérence croisée 23 contrôles sur les
+7 PDF, tour13_reponse.py : journal des corrections, tour13_zenodo_v12_finish.py
+: finalisation de la publication après l'incident de service, et les scripts
+de dépôt/synchro tour 13), 16 graphiques (figures 1 et 4 graduées jusqu'à
+T9,5), évaluations (texte intégral), GitHub public (commit « Tour 13 »),
+dossier Drive resynchronisé. Dépôt Zenodo : v12 EN LIGNE depuis le 16/12/2026
+(10.5281/zenodo.25254331, md5 818cbc75fe6613a2767d57bb20291cb9 — la
+publication, bloquée hier par l'incident de service, est reprise et
+finalisée ; métadonnées du tour 12 posées puis version publiée) ; v13
+(dépôt du 13e tour) déposée comme nouvelle version du même concept.
+À citer : concept 10.5281/zenodo.25227975 (pointe toujours sur la
+dernière version).

@@ -1,0 +1,31 @@
+{
+  "n_candidates_gaia": 177,
+  "n_apparies": 171,
+  "n_sans_contrepartie": 6,
+  "n_appariements_suspects": 0,
+  "n_3sigma": 120,
+  "n_5sigma": 102,
+  "n_sous_3sigma": 51,
+  "ruwe_median": 1.07701595,
+  "n_ruwe_sup_1_4": 8,
+  "n_unreliable_astrometry": 89,
+  "n_vtan_sup_100": 15,
+  "proches": {
+    "n": 102,
+    "rapport_med": 0.8932759099010432,
+    "p16": 0.8753985743539383,
+    "p84": 0.9411921055427577
+  },
+  "lointains": {
+    "n": 18,
+    "rapport_med": 0.5002186964461793,
+    "p16": 0.4834782436880836,
+    "p84": 0.5474722652002553
+  },
+  "ancrages_dr3_retrouves": 21,
+  "n_ancrages_dr3": 22,
+  "delta_parallax_median_mas": 0.04487802508609118,
+  "graine": 20261215,
+  "epoch_catalogue": 2015.4,
+  "epoch_dr4": 2016.0
+}

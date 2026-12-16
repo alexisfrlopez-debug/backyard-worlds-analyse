@@ -1,0 +1,66 @@
+{
+ "graine": 20261216,
+ "emcee": {
+  "marcheurs": 320,
+  "pas": 4000,
+  "burn_in": 1000,
+  "acceptation": 0.101,
+  "echantillons": 4480
+ },
+ "facteur_proche_hierarchique": {
+  "mediane": 1.246,
+  "ic68": [
+   1.185,
+   1.309
+  ],
+  "ic95": [
+   1.124,
+   1.368
+  ]
+ },
+ "facteur_lointain_hierarchique": {
+  "mediane": 2.157,
+  "ic68": [
+   1.978,
+   2.346
+  ]
+ },
+ "cassure_db_pc": {
+  "mediane": 111.8,
+  "ic68": [
+   100.1,
+   123.5
+  ],
+  "ic95": [
+   90.0,
+   133.7
+  ],
+  "p_dans_ic95_de_120": 0.841,
+  "p_120_dans_ic95": 0.919
+ },
+ "decalage_drapeaux": {
+  "rapport_x": 1.175,
+  "ic68": [
+   1.12,
+   1.241
+  ],
+  "lecture": "les ancrages drapeautes ont des rapports multiplies par ce facteur par rapport a la population propre (tire vers 1 : parallaxes non fiables biasées hautes)"
+ },
+ "dispersion_tau": {
+  "mediane": 0.246,
+  "ic68": [
+   0.225,
+   0.269
+  ]
+ },
+ "estimateurs_reconcilies": {
+  "plein_echantillon_proche": 1.12,
+  "propres_proche": 1.273,
+  "lutz_kelker_proche": 1.28,
+  "hierarchique": 1.246,
+  "intervalle_publie": [
+   1.12,
+   1.28
+  ]
+ }
+}

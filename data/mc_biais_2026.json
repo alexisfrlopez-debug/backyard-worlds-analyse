@@ -1,0 +1,25 @@
+{
+ "n_sous_naines": 18,
+ "n_au_dela_120pc": 3,
+ "n_en_deca_120pc": 15,
+ "seuil_vtan_km_s": 200.0,
+ "facteur_biais_applique": 2.0,
+ "nominal": {
+  "n_vtan_sup_200": 18,
+  "v_tan_min": 202.6,
+  "v_tan_max": 910.0
+ },
+ "biais_corrige": {
+  "description": "d x 2,25 pour d > 120 pc (biais documenté § 10.4-10.5)",
+  "n_vtan_sup_200": 18,
+  "v_tan_min": 202.6,
+  "v_tan_max": 910.0
+ },
+ "stress_inverse": {
+  "description": "d x 0,5 (pire cas pessimiste, non documenté)",
+  "n_vtan_sup_200": 2,
+  "v_tan_min": 101.3,
+  "v_tan_max": 455.0
+ },
+ "conclusion": "Sous la correction du biais documenté (× 2,0 au-delà de 120 pc), les 18/18 candidates restent au-dessus de 200 km/s : le biais systématique, dans le sens documenté, RENFORCE la sélection. À l'inverse, le pire cas extrême (toutes distances divisées par deux — scénario non documenté) ne laisse que 2/18 au-dessus du seuil : le statut « sous-naine » dépend donc bien de l'échelle des distances, et c'est l'ancrage Gaia (§ 10.5) et la spectroscopie au sol (plan sol) qui en constituent l'arbitre, non le Monte-Carlo seul. Circularité partielle assumée : 3/18 candidates sont sélectionnées au-delà de 120 pc, dans le régime du biais ; 15/18 sont proches et insensibles à la correction."
+}

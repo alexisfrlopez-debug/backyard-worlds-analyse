@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-16",
+ "liste_A_15": [
+  "J194046.45+804155.2",
+  "J181011.19+654319.0",
+  "J195303.00+770413.4",
+  "J024615.03-462648.5",
+  "J031957.40+121222.7",
+  "J130529.87+754856.7",
+  "J002032.37+872303.7",
+  "J095307.80+171807.1",
+  "J102420.32-045647.7",
+  "J002622.96-163129.7",
+  "J112404.78+264109.3",
+  "J141727.53-021328.8",
+  "J232218.67-790754.9",
+  "J194325.28-212243.1",
+  "J162509.38-102829.6"
+ ],
+ "exclues_de_la_voie_A": [
+  "J205435.40+582143.6",
+  "J031917.56+522109.2",
+  "J180008.29-472225.2",
+  "J133303.32+195354.2",
+  "J045533.14+024658.8",
+  "J232053.14-820932.7"
+ ],
+ "P_Y_attendu_liste_A15": 1.7,
+ "P_Y_attendu_voie_A_21": 1.9,
+ "budget_h": {
+  "A_spectroscopie": 37.5,
+  "A_snapshots_acquisition": 9.0,
+  "B_imagerie_4epoques": 16.8,
+  "C_suivi_nirspec": 7.5,
+  "contingence_1_visite": 2.5,
+  "total": 73.3
+ },
+ "hypotheses": {
+  "visite_nirspec_h": 2.5,
+  "snapshot_nircam_h": 0.6,
+  "epochs_voie_B": 4,
+  "pointage_aveugle_nirspec_mas": 67.0,
+  "registration_gaia_mas": 40.0,
+  "sigma_catwise_mas": 300.0,
+  "sources": "Sohn 2026, JWST-STScI-009458 (JDox Pointing Accuracy, 18/06/2026) : 67 mas 1-sigma radial NIRSpec sans TA ; fente S200A1 : 0,2 x 3,2 arcsec"
+ },
+ "acquisition": {
+  "probleme": "28 sources W2-only sans contrepartie optique/proche-IR : WATA (F110W/F140X) impossible ; positions CatWISE 2015,40 + PM -> incertitude prédictive 2028,5 de 558-1770 mas, à comparer à la demi-largeur de fente de 100 mas",
+  "solution": "snapshot NIRCam F444W -> position mesurée (S/N 300 en ~76 s) référencée Gaia DR4 -> NIRSpec en pointage aveugle à la position propagée ; erreur résiduelle 78-79 mas (quadrature télélescope + rappel + propagation PM 1 mois)",
+  "p_capture_par_cible": [
+   0.93,
+   0.93,
+   0.927,
+   0.927,
+   0.93,
+   0.93,
+   0.93,
+   0.927,
+   0.927,
+   0.927,
+   0.927,
+   0.93,
+   0.93,
+   0.927,
+   0.93
+  ],
+  "p_capture_min": 0.927,
+  "visites_contingence": 1,
+  "option_wata_clear": "WATA avec filtre CLEAR sur la source : précédent WISE 0855 (Luhman et al. 2024, GTO 1230 : CLEAR, NRSRAPID, SUB2048) — à tester par cible dans l'ETC officiel ; nos cibles sont ~2-3 mag plus faibles que WISE 0855 à 4,5 µm"
+ }
+}

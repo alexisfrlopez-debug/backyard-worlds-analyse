@@ -1,0 +1,64 @@
+{
+ "n_ancrages": 120,
+ "n_proches": 102,
+ "n_lointaines": 18,
+ "rapport_proches": {
+  "mediane": 0.8932500000000001,
+  "p16": 0.8754,
+  "p84": 0.9412
+ },
+ "rapport_lointaines": {
+  "mediane": 0.5002,
+  "p16": 0.48345,
+  "p84": 0.54745
+ },
+ "facteur_lointain": 1.9992003198720512,
+ "facteur_lointain_p16": 1.8266508356927573,
+ "facteur_lointain_p84": 2.068466232288758,
+ "facteur_proche": 1.27,
+ "facteur_proche_p16": 1.19,
+ "facteur_proche_p84": 1.3,
+ "sequence_MG_proches": {
+  "pente_mag_par_sous_type": 0.3448225649770687,
+  "intercept_MG": 12.784534970280417,
+  "rms_mag": 0.5692436236605448,
+  "n_fit": 81,
+  "types": "L0-L2.5 (spt_num 10-12.5)"
+ },
+ "residus_MG_lointaines": {
+  "mediane": -1.6380057500052416,
+  "min": -4.803596009913516,
+  "max": -0.7499719025396381
+ },
+ "population_affectee": {
+  "confirmes": 3006,
+  "dist_sup_120pc": 225,
+  "pourcent": 7.485029940119761
+ },
+ "ancrages_lointains_chauds": 11,
+ "ancrages_lointains_snr5": 0,
+ "graine": 20261215,
+ "n_boot": 10000,
+ "tour9_archive": {
+  "facteur_proche_echantillon_complet": 1.1195074167366357,
+  "facteur_proche_p16": 1.062473438164046,
+  "facteur_proche_p84": 1.142334932602239,
+  "note": "x1,12 calculé sur les 102 ancrages proches complets (74 % drapeautés)"
+ },
+ "facteur_proche_origine": "médiane de 1/rapport sur le sous-échantillon propre (1.27), 1/Lutz-Kelker (1.28), 1/postérieur propre (1.27)",
+ "facteur_proche_restriction": "types calibrés L0-L3 à d phot. < 120 pc uniquement",
+ "rapport_proches_propres": {
+  "mediane": 0.786,
+  "ic68": [
+   0.772,
+   0.838
+  ],
+  "n": 23
+ },
+ "rapport_proches_drapeles": {
+  "mediane": 0.95,
+  "n": 79
+ },
+ "facteur_lointain_statut": "retire au 11e tour : la selection Gaia G <= 21 reproduit seule le rapport 0,50 observe (simulation : 0.59 [0,44-0,77] sans decalage intrinseque ; posterior prior+selection : 0.59). Aucune distance n est rescalee au-dela de 120 pc ; la spectroscopie seule tranche la nature des 18 ancrees lointaines.",
+ "tour11_selection_ref": "data/tour11_selection.json"
+}

@@ -1,0 +1,37 @@
+{
+ "ancre_reparee": {
+  "flux_S/N10_10ks_uJy": 0.581,
+  "AB_S/N10_10ks": 24.49,
+  "repere_jdox_AB": "24-24,5",
+  "conclusion": "le modèle interne atteint S/N = 10 par élément à AB 24,5 en 10 ks : CONFORME au repère JDox — l'ancienne ancre « AB 22,4 » (tour 10) provenait d'une loi d'échelle S/N ∝ F·√t appliquée hors du domaine limité par la source ; l'énoncé « S/N = planchers, ~2 mag sous JDox » est retiré",
+  "erreur_tour10_AB": 22.07,
+  "cause_erreur": "S/N ∝ F·√t n'est valable qu'en régime limité par le fond ; à 47 µJy/2 h le modèle est limité par la source (n_s ≈ 107 n_b) : S/N ≈ √n_s"
+ },
+ "regime": "les 28 cibles sont toutes en régime limité par la source à 2 h (n_s/n_b ≈ 100) : S/N ∝ √F·√t",
+ "budget_bruit_median": {
+  "SNR_2h": 102.8,
+  "SNR_2h_min": 79.7,
+  "SNR_2h_max": 144.5,
+  "t_SNR25_min_median": 7,
+  "incertitude_flux": "± 0,6 mag sur F444W = W2+3,34 -> S/N × 0,57-1,74 (facteur 10^(-0,6/2,5) à 10^(0,6/2,5))"
+ },
+ "ddt_top3_corrige": {
+  "ancien_enonce_faux": "39-69 µJy -> S/N 93-124 (ancien décalage +3,0)",
+  "flux_uJy": [
+   50.1,
+   28.5,
+   36.7
+  ],
+  "SNR_2h": [
+   105.9,
+   79.7,
+   90.4
+  ],
+  "enonce_corrige": "28.5-50.1 µJy -> S/N 80-106 par élément en 2 h sur source"
+ },
+ "enchainement_imagerie": {
+  "ancre_nircam": "S/N = 10 à 23,6 nJy en 10 ks (JWST Pocket Guide, reproduite exactement par le modèle)",
+  "S/N_300_median_s": 76
+ },
+ "action_etc_officiel": "l'ETC JDox exige un compte STScI : la feuille de saisie (tour 11, 42 calculs) est étendue au tour 12 (calculs TA WATA-CLEAR ajoutés) ; le budget de bruit par cible est publié dans byw_bruit_par_cible.csv"
+}

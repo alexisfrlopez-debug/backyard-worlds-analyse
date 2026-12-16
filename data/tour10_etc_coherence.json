@@ -1,0 +1,20 @@
+{
+ "modele_interne": {
+  "S/N_2h_a_47uJy": 103.0,
+  "flux_median_uJy": 47.2,
+  "AB_median": 19.72,
+  "temps_S/N25_min": 7.1
+ },
+ "implication_du_modele": {
+  "flux_S/N10_10ks_uJy": 5.401,
+  "AB_S/N10_10ks": 22.07,
+  "S/N_a_AB24.5_10ks": 1.48,
+  "S/N_a_AB24.0_10ks": 2.35
+ },
+ "repere_publie_jdox": {
+  "AB_pour_S/N10_10ks": "≈ 24-24,5",
+  "origine": "JDox NIRSpec sensibilité"
+ },
+ "ecart_mag": 1.93,
+ "lecture": "Le modèle interne est ~2 mag plus conservateur que le repère JDox (S/N = 10 à AB 22,4 en 10 ks contre AB ≈ 24 publié ; à AB 24,5 il donne S/N ≈ 1,5). L'ancienne phrase « conforme aux sensibilités publiées » est retirée : les S/N du tableau sont des estimations prudentes (planchers), pas des mesures ; l'ETC officiel du STScI tranchera à l'ouverture de l'appel. Le budget (2 h sur source par spectre) est construit sur le modèle conservateur : il ne peut qu'être validé ou amélioré par l'ETC officiel."
+}

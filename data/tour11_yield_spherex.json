@@ -1,0 +1,185 @@
+{
+ "source": "Cepeda-Arroita & Rebolo 2026 (arXiv:2611.37777 ; DOI 10.5281/zenodo.24527431)",
+ "graine": 20261215,
+ "etalon_or": {
+  "n": 556,
+  "n_Y": 22,
+  "n_T": 534,
+  "couleur_Y_median": 3.66,
+  "couleur_T_median": 2.17,
+  "mle": {
+   "centre": 4.072,
+   "largeur": 0.361
+  },
+  "bootstrap": {
+   "n": 500,
+   "sigma_centre": 0.162,
+   "sigma_largeur": 0.057,
+   "centre_q16_q84": [
+    3.95,
+    4.25
+   ],
+   "largeur_q16_q84": [
+    0.31,
+    0.42
+   ]
+  },
+  "auc_modele_original": 0.922,
+  "auc_modele_recale": 0.922
+ },
+ "type_spherex": {
+  "n": 650,
+  "n_Y": 25,
+  "mle": {
+   "centre": 5.108,
+   "largeur": 0.878
+  },
+  "auc_modele_original": 0.675,
+  "auc_modele_ajuste": 0.675,
+  "cave": "le typage basse résolution SPHEREx surestime les Y : les auteurs n'attendent que ~6 vraies naines Y parmi les 15 candidates nouvelles ; les 46 classes Y des Detections ne sont PAS un étalon."
+ },
+ "calibration_par_bande": [
+  {
+   "bande_w1_w2": [
+    1.0,
+    2.0
+   ],
+   "n": 192,
+   "fraction_Y_observee": 0.0,
+   "p_modele_original": 0.059,
+   "p_recale": 0.002
+  },
+  {
+   "bande_w1_w2": [
+    2.0,
+    2.5
+   ],
+   "n": 169,
+   "fraction_Y_observee": 0.006,
+   "p_modele_original": 0.159,
+   "p_recale": 0.006
+  },
+  {
+   "bande_w1_w2": [
+    2.5,
+    2.9
+   ],
+   "n": 85,
+   "fraction_Y_observee": 0.0,
+   "p_modele_original": 0.369,
+   "p_recale": 0.022
+  },
+  {
+   "bande_w1_w2": [
+    2.9,
+    3.3
+   ],
+   "n": 53,
+   "fraction_Y_observee": 0.113,
+   "p_modele_original": 0.601,
+   "p_recale": 0.06
+  },
+  {
+   "bande_w1_w2": [
+    3.3,
+    3.7
+   ],
+   "n": 32,
+   "fraction_Y_observee": 0.125,
+   "p_modele_original": 0.794,
+   "p_recale": 0.156
+  },
+  {
+   "bande_w1_w2": [
+    3.7,
+    5.0
+   ],
+   "n": 25,
+   "fraction_Y_observee": 0.44,
+   "p_modele_original": 0.927,
+   "p_recale": 0.421
+  }
+ ],
+ "rendement_28": {
+  "modele_original": {
+   "median": 18,
+   "ic90": [
+    12,
+    23
+   ]
+  },
+  "modele_recale": {
+   "median": 2,
+   "ic90": [
+    0,
+    6
+   ]
+  },
+  "grille_exces": {
+   "+0.2": {
+    "median": 4,
+    "ic90": [
+     1,
+     9
+    ]
+   },
+   "+0.4": {
+    "median": 6,
+    "ic90": [
+     2,
+     11
+    ]
+   },
+   "+0.6": {
+    "median": 9,
+    "ic90": [
+     4,
+     15
+    ]
+   },
+   "+0.8": {
+    "median": 12,
+    "ic90": [
+     6,
+     18
+    ]
+   },
+   "+1.0": {
+    "median": 15,
+    "ic90": [
+     9,
+     21
+    ]
+   },
+   "+1.5": {
+    "median": 23,
+    "ic90": [
+     17,
+     26
+    ]
+   }
+  },
+  "limite_mediane_w1w2": 3.23
+ },
+ "trois_candidates_touchees": {
+  "J010951.45+061301.3": {
+   "type_spherex": "T8 (T8-T9)",
+   "limite_w1_w2": 3.53,
+   "p_recale": 0.182,
+   "p_original": 0.828
+  },
+  "J194325.28-212243.1": {
+   "type_spherex": "Y0",
+   "limite_w1_w2": 3.114,
+   "p_recale": 0.066,
+   "p_original": 0.631
+  },
+  "J162509.38-102829.6": {
+   "type_spherex": "Y0",
+   "limite_w1_w2": 2.8,
+   "p_recale": 0.029,
+   "p_original": 0.438
+  }
+ },
+ "lecture": "Sur l'étalon-or (22 Y littérature, 534 T5-T9.5), la couleur W1-W2 discrimine bien (AUC 0.92 — identique pour tout modèle monotone), mais le modèle original était mal CALIBRÉ : centre 2,9 contre 4.07 au MLE ; à W1-W2 = 2,5-3,7 il surtestimait P(Y) d'un facteur 3-6 (0-13 % observés contre 37-79 % prédits). Le rendement des 28 candidates W2-only passe de 18 [12-23] à 2 [0-6] à la limite stricte, 9-15 pour des excès W1 réalistes (+0,6 à +1,0 : W1 non détecté à ~19,8 pour des W2 >= 16), 23 à +1,5. L'ancien « plancher 18 » n'était pas un plancher : il est retiré. Le rendement honnête est 2-10 (jusqu'à ~23 en censure extrême) ; l'argument fort des W2-only n'est plus leur rendement mais leur extrême rougeur (W1 non détecté à ~19,8), et seule la spectroscopie type."
+}

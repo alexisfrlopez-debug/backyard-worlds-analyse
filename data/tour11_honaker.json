@@ -1,0 +1,36 @@
+{
+ "source": "Honaker et al. 2026b (arXiv:2612.08216), tableau 1 (MRT)",
+ "n_honaker": 200,
+ "n_match_catalogue": 1,
+ "n_honaker_hors_catalogue": 199,
+ "honaker_dans_top50": [],
+ "honaker_dans_28Y": [],
+ "honaker_dans_15_metallicite": [],
+ "honaker_dans_top3_DDT": [],
+ "honaker_dans_120_ancrages": [],
+ "ucs": {
+  "version_main": "v2.0, 03/07/2025 (zenodo 15802304) — pas de version plus recente",
+  "n_main": 3890,
+  "n_in_progress": 3957,
+  "catalogue_3006_dans_main": 1,
+  "catalogue_3006_dans_inprogress_seulement": 0,
+  "top50_dans_main": {
+   "main": [],
+   "in_progress": []
+  },
+  "28Y": {
+   "main": [],
+   "in_progress": []
+  },
+  "15_metallicite": {
+   "main": [],
+   "in_progress": []
+  },
+  "top3_DDT": {
+   "main": [],
+   "in_progress": []
+  }
+ },
+ "esdL5_J225146_dans_catalogue": false,
+ "lecture_honaker": "1 des 200 objets Honaker 2026b tombent dans le catalogue Schneider et al. 2026 (rayon 5 arcsec) ; le top 50, les 28 Y W2-only, le top 3 DDT et les 120 ancrages sont aucun touchés."
+}

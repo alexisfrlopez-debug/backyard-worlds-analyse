@@ -1,0 +1,207 @@
+{
+ "rayon_cone_arcmin": 2.2,
+ "G_max": 21.5,
+ "n_champs_ok": 28,
+ "n_echecs": 0,
+ "n_refs_median": 32,
+ "n_refs_min": 10,
+ "lecture": "28/28 champs interrogés ; médiane 32 étoiles de référence G <= 21,5 par champ LW ; minimum 10 — tous les champs ont assez d'étoiles pour une solution TweakReg (>= 3 requises)",
+ "detail": {
+  "J095307.80+171807.1": {
+   "etat": "OK",
+   "n_references_G21.5": 21,
+   "G_median": 19.88,
+   "separation_plus_proche_arcsec": 37.7,
+   "n_avec_PM": 19
+  },
+  "J031957.40+121222.7": {
+   "etat": "OK",
+   "n_references_G21.5": 13,
+   "G_median": 19.57,
+   "separation_plus_proche_arcsec": 34.0,
+   "n_avec_PM": 12
+  },
+  "J194046.45+804155.2": {
+   "etat": "OK",
+   "n_references_G21.5": 48,
+   "G_median": 19.67,
+   "separation_plus_proche_arcsec": 11.4,
+   "n_avec_PM": 48
+  },
+  "J181011.19+654319.0": {
+   "etat": "OK",
+   "n_references_G21.5": 38,
+   "G_median": 19.58,
+   "separation_plus_proche_arcsec": 20.1,
+   "n_avec_PM": 38
+  },
+  "J141727.53-021328.8": {
+   "etat": "OK",
+   "n_references_G21.5": 25,
+   "G_median": 19.56,
+   "separation_plus_proche_arcsec": 21.3,
+   "n_avec_PM": 22
+  },
+  "J195303.00+770413.4": {
+   "etat": "OK",
+   "n_references_G21.5": 60,
+   "G_median": 19.4,
+   "separation_plus_proche_arcsec": 9.7,
+   "n_avec_PM": 59
+  },
+  "J102420.32-045647.7": {
+   "etat": "OK",
+   "n_references_G21.5": 24,
+   "G_median": 19.74,
+   "separation_plus_proche_arcsec": 22.3,
+   "n_avec_PM": 21
+  },
+  "J162509.38-102829.6": {
+   "etat": "OK",
+   "n_references_G21.5": 100,
+   "G_median": 19.6,
+   "separation_plus_proche_arcsec": 6.0,
+   "n_avec_PM": 94
+  },
+  "J180008.29-472225.2": {
+   "etat": "OK",
+   "n_references_G21.5": 826,
+   "G_median": 19.77,
+   "separation_plus_proche_arcsec": 3.2,
+   "n_avec_PM": 776
+  },
+  "J024615.03-462648.5": {
+   "etat": "OK",
+   "n_references_G21.5": 14,
+   "G_median": 19.46,
+   "separation_plus_proche_arcsec": 50.7,
+   "n_avec_PM": 14
+  },
+  "J130529.87+754856.7": {
+   "etat": "OK",
+   "n_references_G21.5": 21,
+   "G_median": 18.82,
+   "separation_plus_proche_arcsec": 51.1,
+   "n_avec_PM": 18
+  },
+  "J031917.56+522109.2": {
+   "etat": "OK",
+   "n_references_G21.5": 178,
+   "G_median": 19.73,
+   "separation_plus_proche_arcsec": 8.0,
+   "n_avec_PM": 173
+  },
+  "J112404.78+264109.3": {
+   "etat": "OK",
+   "n_references_G21.5": 17,
+   "G_median": 20.19,
+   "separation_plus_proche_arcsec": 45.7,
+   "n_avec_PM": 15
+  },
+  "J194325.28-212243.1": {
+   "etat": "OK",
+   "n_references_G21.5": 197,
+   "G_median": 19.99,
+   "separation_plus_proche_arcsec": 9.2,
+   "n_avec_PM": 181
+  },
+  "J002032.37+872303.7": {
+   "etat": "OK",
+   "n_references_G21.5": 32,
+   "G_median": 19.97,
+   "separation_plus_proche_arcsec": 39.6,
+   "n_avec_PM": 31
+  },
+  "J002622.96-163129.7": {
+   "etat": "OK",
+   "n_references_G21.5": 10,
+   "G_median": 20.12,
+   "separation_plus_proche_arcsec": 45.0,
+   "n_avec_PM": 9
+  },
+  "J205435.40+582143.6": {
+   "etat": "OK",
+   "n_references_G21.5": 252,
+   "G_median": 19.74,
+   "separation_plus_proche_arcsec": 8.9,
+   "n_avec_PM": 244
+  },
+  "J232218.67-790754.9": {
+   "etat": "OK",
+   "n_references_G21.5": 36,
+   "G_median": 19.04,
+   "separation_plus_proche_arcsec": 18.1,
+   "n_avec_PM": 35
+  },
+  "J045533.14+024658.8": {
+   "etat": "OK",
+   "n_references_G21.5": 47,
+   "G_median": 19.91,
+   "separation_plus_proche_arcsec": 10.6,
+   "n_avec_PM": 42
+  },
+  "J133303.32+195354.2": {
+   "etat": "OK",
+   "n_references_G21.5": 18,
+   "G_median": 20.59,
+   "separation_plus_proche_arcsec": 52.2,
+   "n_avec_PM": 17
+  },
+  "J232053.14-820932.7": {
+   "etat": "OK",
+   "n_references_G21.5": 48,
+   "G_median": 19.05,
+   "separation_plus_proche_arcsec": 12.5,
+   "n_avec_PM": 46
+  },
+  "J010951.45+061301.3": {
+   "etat": "OK",
+   "n_references_G21.5": 10,
+   "G_median": 20.54,
+   "separation_plus_proche_arcsec": 58.4,
+   "n_avec_PM": 6
+  },
+  "J040434.09+252747.0": {
+   "etat": "OK",
+   "n_references_G21.5": 63,
+   "G_median": 19.0,
+   "separation_plus_proche_arcsec": 8.3,
+   "n_avec_PM": 59
+  },
+  "J011840.00-385342.5": {
+   "etat": "OK",
+   "n_references_G21.5": 11,
+   "G_median": 19.67,
+   "separation_plus_proche_arcsec": 40.2,
+   "n_avec_PM": 10
+  },
+  "J014622.57+040639.2": {
+   "etat": "OK",
+   "n_references_G21.5": 10,
+   "G_median": 19.62,
+   "separation_plus_proche_arcsec": 26.2,
+   "n_avec_PM": 8
+  },
+  "J165935.77+753821.4": {
+   "etat": "OK",
+   "n_references_G21.5": 31,
+   "G_median": 19.26,
+   "separation_plus_proche_arcsec": 23.8,
+   "n_avec_PM": 31
+  },
+  "J135606.62+262609.1": {
+   "etat": "OK",
+   "n_references_G21.5": 15,
+   "G_median": 20.62,
+   "separation_plus_proche_arcsec": 27.3,
+   "n_avec_PM": 15
+  },
+  "J065229.89-595729.9": {
+   "etat": "OK",
+   "n_references_G21.5": 39,
+   "G_median": 19.54,
+   "separation_plus_proche_arcsec": 13.5,
+   "n_avec_PM": 35
+  }
+ }
+}

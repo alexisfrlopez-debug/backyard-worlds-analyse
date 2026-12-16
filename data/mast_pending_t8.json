@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-14T11:19:06.278830+00:00",
+  "api": "Mast.Caom.Cone",
+  "radius_deg": 0.005,
+  "epoch_positions": "CatWISE 2015.40",
+  "champs": {
+    "J065229.89-595729.9": {
+      "verdict": "TIMEOUT",
+      "note": "requete >280 s x2 — a passer au portail MAST"
+    },
+    "J181011.19+654319.0": {
+      "matches_total": 89,
+      "jwst": 0,
+      "autres": {
+        "TESS": 39,
+        "SDSS": 2,
+        "ROMAN": 8,
+        "PS1": 10,
+        "HLSP": 28,
+        "GALEX": 2
+      },
+      "jwst_obs_ids": [],
+      "verdict": "PROPRE"
+    },
+    "J182341.71+631525.0": {
+      "matches_total": 92,
+      "jwst": 0,
+      "autres": {
+        "TESS": 43,
+        "SDSS": 2,
+        "PS1": 10,
+        "HLSP": 30,
+        "GALEX": 7
+      },
+      "jwst_obs_ids": [],
+      "verdict": "PROPRE"
+    }
+  }
+}

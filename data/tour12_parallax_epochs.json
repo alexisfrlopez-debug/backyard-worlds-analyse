@@ -1,0 +1,121 @@
+{
+ "J010951.45+061301.3": {
+  "lat_ecl_deg": -1.1,
+  "dates_visibles": 8,
+  "epoques_optimales": [
+   "2028-07-15",
+   "2028-08-12",
+   "2028-12-16",
+   "2029-01-13"
+  ],
+  "sigma_pi_4ep_mas": 8.76,
+  "sigma_pi_5ep_mas": 7.95,
+  "gain_5e_epoque_pct": 9.2,
+  "balancement_p2p_mas_pour_pi100": 199.4,
+  "signif_pi_d20pc": 5.7,
+  "signif_pi_d30pc": 3.8
+ },
+ "J040434.09+252747.0": {
+  "lat_ecl_deg": 4.6,
+  "dates_visibles": 8,
+  "epoques_optimales": [
+   "2028-08-26",
+   "2028-09-23",
+   "2029-01-27",
+   "2029-02-24"
+  ],
+  "sigma_pi_4ep_mas": 8.6,
+  "sigma_pi_5ep_mas": 7.8,
+  "gain_5e_epoque_pct": 9.3,
+  "balancement_p2p_mas_pour_pi100": 200.3,
+  "signif_pi_d20pc": 5.8,
+  "signif_pi_d30pc": 3.9
+ },
+ "J011840.00-385342.5": {
+  "lat_ecl_deg": -42.9,
+  "dates_visibles": 12,
+  "epoques_optimales": [
+   "2028-07-01",
+   "2028-11-18",
+   "2028-12-16",
+   "2029-06-16"
+  ],
+  "sigma_pi_4ep_mas": 7.74,
+  "sigma_pi_5ep_mas": 7.03,
+  "gain_5e_epoque_pct": 9.1,
+  "balancement_p2p_mas_pour_pi100": 217.0,
+  "signif_pi_d20pc": 6.5,
+  "signif_pi_d30pc": 4.3
+ },
+ "J014622.57+040639.2": {
+  "lat_ecl_deg": -6.4,
+  "dates_visibles": 7,
+  "epoques_optimales": [
+   "2028-07-15",
+   "2028-08-12",
+   "2028-12-16",
+   "2029-01-13"
+  ],
+  "sigma_pi_4ep_mas": 8.72,
+  "sigma_pi_5ep_mas": 7.89,
+  "gain_5e_epoque_pct": 9.6,
+  "balancement_p2p_mas_pour_pi100": 199.7,
+  "signif_pi_d20pc": 5.7,
+  "signif_pi_d30pc": 3.8
+ },
+ "J165935.77+753821.4": {
+  "lat_ecl_deg": 79.8,
+  "dates_visibles": 17,
+  "epoques_optimales": [
+   "2028-09-23",
+   "2028-11-18",
+   "2029-02-24",
+   "2029-05-05"
+  ],
+  "sigma_pi_4ep_mas": 8.04,
+  "sigma_pi_5ep_mas": 7.29,
+  "gain_5e_epoque_pct": 9.3,
+  "balancement_p2p_mas_pour_pi100": 263.2,
+  "signif_pi_d20pc": 6.2,
+  "signif_pi_d30pc": 4.1
+ },
+ "J135606.62+262609.1": {
+  "lat_ecl_deg": 35.5,
+  "dates_visibles": 9,
+  "epoques_optimales": [
+   "2028-07-01",
+   "2029-01-13",
+   "2029-02-10",
+   "2029-06-30"
+  ],
+  "sigma_pi_4ep_mas": 7.85,
+  "sigma_pi_5ep_mas": 7.06,
+  "gain_5e_epoque_pct": 10.0,
+  "balancement_p2p_mas_pour_pi100": 199.1,
+  "signif_pi_d20pc": 6.4,
+  "signif_pi_d30pc": 4.2
+ },
+ "J065229.89-595729.9": {
+  "lat_ecl_deg": -81.2,
+  "dates_visibles": 18,
+  "epoques_optimales": [
+   "2028-10-07",
+   "2028-12-16",
+   "2029-03-10",
+   "2029-06-02"
+  ],
+  "sigma_pi_4ep_mas": 7.95,
+  "sigma_pi_5ep_mas": 7.2,
+  "gain_5e_epoque_pct": 9.4,
+  "balancement_p2p_mas_pour_pi100": 263.0,
+  "signif_pi_d20pc": 6.3,
+  "signif_pi_d30pc": 4.2
+ },
+ "_meta": {
+  "sigma_nircam_mas": 15.0,
+  "sigma_ancre_catwise_mas": 200.0,
+  "epoque_ancre": 2015.396,
+  "hypotheses": "4 époques NIRCam F444W à sigma 15 mas (référence Gaia DR4, distorsion TweakReg) + ancre CatWISE 2015,40 à 200 mas ; fit 5 paramètres (position, PM, parallaxe) ; grille bimensuelle contrainte par l'élongation 85-135 deg ; sigma_pi minimisé par choix exhaustif.",
+  "dof": "10 mesures (4 époques x 2 + ancre x 2) - 5 paramètres = 5 ddl"
+ }
+}

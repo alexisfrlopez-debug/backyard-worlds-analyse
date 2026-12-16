@@ -1,0 +1,65 @@
+To: adam.schneider@[...]; jfaherty@[...]; james.kirkpatrick@[...]; ameisner@[...]
+Subject: Independent analysis of the Backyard Worlds 2026 catalog — DR4 distance
+         anchors, Y-dwarf candidates, and a request to coordinate follow-up
+
+Dear Dr. Schneider, Dr. Faherty, Dr. Kirkpatrick, and Dr. Meisner,
+
+I am an independent analyst who has spent the past week working through the public
+data of your remarkable 2026 catalog ("Three Thousand Motion-Confirmed L and T Dwarf
+Candidates from Backyard Worlds: Planet 9", arXiv:2604.01323). All of my work is
+released and reproducible (GitHub: alexisfrlopez-debug/backyard-worlds-analyse;
+Zenodo concept DOI 10.5281/zenodo.25227975), and I am writing to (1) share results
+that may be useful to the team, (2) ask about the status of unpublished spectra, and
+(3) propose coordination on follow-up — including co-signature, if you are
+interested.
+
+1. A distance-scale check of the catalog, anchored on Gaia DR4.
+   Cross-matching the 3,006 confirmed candidates against Gaia DR4 (released
+   2 December), I recover 171 of the 177 Gaia-detected sources and isolate 120
+   parallaxes at >= 3 sigma — 5.5 times the DR3 yield. Two regimes emerge: within a
+   break fitted at ~112 pc, the photometric distances are short by a factor 1.12-1.28
+   (a hierarchical Bayesian model propagating the DR4 parallax errors gives
+   x1.25 [1.19-1.31] on the clean anchors; DR4's "unreliable astrometry" flags are
+   themselves informative — flagged anchors behave as if their parallaxes were biased
+   high by ~18%); beyond, the apparent factor-2 shortfall is reproduced by Gaia's
+   G <= 21 selection alone (Malmquist), so the Gaia distances stand. The distant
+   anchors are overbright in M_G by ~1.6 mag for their L0-L2.5 types and
+   kinematically hot (11/18 above 100 km/s): the subdwarf reading of Burgasser et
+   al. (2025), seen astrometrically. The 18 anchors most affected, plus a 15-object
+   "metallicity queue" with ephemerides, are in the released files.
+
+2. One question: the status of unpublished spectra.
+   My candidates for early spectroscopy are the obvious ones — the reddest W2-only
+   sources and the fast, overbright DR4 anchors. If the team (or the community
+   around it) already holds spectra of any of these, I would gladly withdraw them
+   from my requests and credit them; conversely, one spectrum of either
+   CWISE J011705.60-482856.9 (L1.5, 187 km/s, Gaia 174 pc against 69 pc
+   photometric) or CWISE J213116.50-125010.1 (L6, 224 pc) would immediately test the
+   subdwarf reading and is the one result my analysis cannot produce on its own.
+
+3. Proposed coordination on follow-up.
+   I have prepared (as anonymous, not-submitted working drafts): a JWST Cycle 7
+   proposal for the 28 W2-only candidates (15 NIRSpec G395H targets prioritized by a
+   yield model recalibrated on the Cepeda-Arroita & Rebolo 2026 SPHEREx sample,
+   NIRCam astrometry with parallax-phased epochs; 73.3 h), a small 2027 DDT pilot on
+   the three reddest, and a Gemini/ESO ground plan for the metallicity queue
+   (GNIRS 2027B first). None of this is submitted anywhere. If the team is pursuing
+   similar follow-up, I would be glad to step back, merge efforts, or join as
+   co-investigator; if the drafts are useful as a starting point, they are yours.
+   Either way, I would welcome a letter of coordination rather than a race.
+
+The volunteer discoverers are credited in every product I have released (the
+catalog's 61 volunteer co-authors are the discovery story), and nothing in my
+analysis challenges the catalog itself — the DR4 result is a property of the
+photometric distance scale, not of the discoveries.
+
+I am of course happy to share any intermediate file (the 120-anchor table, the
+ranking with Gaia distances, the yield-model calibration) in whatever format is
+most useful.
+
+With respect and admiration for what the Backyard Worlds community has built,
+
+Alexis Lopez
+Independent analyst — contact: [à compléter par l'auteur]
+Analysis produced with AI assistance (Z.ai/GLM) under my direction; all numbers
+recomputable from the released files.

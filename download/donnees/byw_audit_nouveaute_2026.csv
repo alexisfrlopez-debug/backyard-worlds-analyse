@@ -1,0 +1,62 @@
+﻿nom,file,source,designation,sep_min_arcsec,match_designation,incertain,type_publie,statut,reference,spectre_existant,pm_externe_manquant,self_catalogue
+J002032.37+872303.7,W2-only,MOCAdb/SPIFF,CWISE J002032.37+872303.7,1.37,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J002622.96-163129.7,W2-only,MOCAdb/SPIFF,CWISE J002622.96-163129.7,2.14,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J010951.45+061301.3,W2-only,Cepeda2026/catalogue,CWISE J010951.45+061301.3,0.1,True,False,T8 (T8-T9),published_candidate,S26,True,False,False
+J010951.45+061301.3,W2-only,MOCAdb/SPIFF,CWISE J010951.45+061301.3,0.08,True,False,T8,typé Cepe26,Cepe26,False,False,False
+J014622.57+040639.2,W2-only,MOCAdb/SPIFF,CWISE J014622.57+040639.2,0.12,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J024615.03-462648.5,W2-only,MOCAdb/SPIFF,CWISE J024615.03-462648.5,2.24,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J031917.56+522109.2,W2-only,MOCAdb/SPIFF,CWISE J031917.56+522109.2,3.49,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J031957.40+121222.7,W2-only,MOCAdb/SPIFF,CWISE J031957.40+121222.7,2.24,True,False,T5,typé Gagn26,Gagn26,False,False,False
+J040434.09+252747.0,W2-only,MOCAdb/SPIFF,CWISE J040434.09+252747.0,1.42,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J045533.14+024658.8,W2-only,MOCAdb/SPIFF,CWISE J045533.14+024658.8,0.14,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,True,True
+J065229.89-595729.9,W2-only,MOCAdb/SPIFF,CWISE J065229.89-595729.9,0.96,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J095307.80+171807.1,W2-only,MOCAdb/SPIFF,CWISE J095307.80+171807.1,0.14,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,True,True
+J102420.32-045647.7,W2-only,MOCAdb/SPIFF,CWISE J102420.32-045647.7,3.37,True,False,T8,typé Gagn26,Gagn26,False,False,False
+J112404.78+264109.3,W2-only,MOCAdb/SPIFF,CWISE J112404.78+264109.3,0.12,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,True,True
+J130529.87+754856.7,W2-only,MOCAdb/SPIFF,CWISE J130529.87+754856.7,3.23,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J133303.32+195354.2,W2-only,MOCAdb/SPIFF,CWISE J133303.32+195354.2,1.88,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J135606.62+262609.1,W2-only,MOCAdb/SPIFF,CWISE J135606.62+262609.1,2.1,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J141727.53-021328.8,W2-only,MOCAdb/SPIFF,CWISE J141727.53-021328.8,2.12,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J162509.38-102829.6,W2-only,Cepeda2026/catalogue,CWISE J162509.38-102829.6,0.12,True,False,Y0,published_candidate,S26,True,False,False
+J162509.38-102829.6,W2-only,MOCAdb/SPIFF,CWISE J162509.38-102829.6,2.2,True,False,Y0,typé Cepe26,Cepe26,False,False,False
+J165935.77+753821.4,W2-only,MOCAdb/SPIFF,CWISE J165935.77+753821.4,0.05,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,True,True
+J180008.29-472225.2,W2-only,MOCAdb/SPIFF,CWISE J180008.29-472225.2,0.06,True,False,,présent MOCAdb,nan,False,False,False
+J181011.19+654319.0,W2-only,MOCAdb/SPIFF,CWISE J181011.19+654319.0,1.37,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J194046.45+804155.2,W2-only,MOCAdb/SPIFF,CWISE J194046.45+804155.2,1.14,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J194325.28-212243.1,W2-only,Cepeda2026/catalogue,CWISE J194325.28-212243.1,0.23,True,False,Y0,published_candidate,S26,True,False,False
+J194325.28-212243.1,W2-only,MOCAdb/SPIFF,CWISE J194325.28-212243.1,2.39,True,False,Y0,typé Cepe26,Cepe26,False,False,False
+J195303.00+770413.4,W2-only,MOCAdb/SPIFF,CWISE J195303.00+770413.4,0.06,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,True,True
+J205435.40+582143.6,W2-only,MOCAdb/SPIFF,CWISE J205435.40+582143.6,6.35,True,True,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J205435.40+582143.6,W2-only,MOCAdb/SPIFF,CWISE J205435.40+582143.6,6.35,True,True,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J232053.14-820932.7,W2-only,MOCAdb/SPIFF,CWISE J232053.14-820932.7,0.01,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,True,True
+J232218.67-790754.9,W2-only,MOCAdb/SPIFF,CWISE J232218.67-790754.9,2.98,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J232218.67-790754.9,W2-only,MOCAdb/SPIFF,CWISE J232218.67-790754.9,2.98,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J133928.30-513546.8,sous-naine,MOCAdb/SPIFF,CWISE J133928.30-513546.8,0.28,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,True,True
+J123908.72+073226.1,sous-naine,MOCAdb/SPIFF,CWISE J123908.72+073226.1,5.62,True,True,T1,typé Gagn26,Gagn26,False,False,False
+J232218.67-790754.9,sous-naine,MOCAdb/SPIFF,CWISE J232218.67-790754.9,2.98,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J232218.67-790754.9,sous-naine,MOCAdb/SPIFF,CWISE J232218.67-790754.9,2.98,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J084405.60-105250.4,sous-naine,MOCAdb/SPIFF,CWISE J084405.60-105250.4,0.15,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,True,True
+J022605.11-682322.9,sous-naine,MOCAdb/SPIFF,CWISE J022605.11-682322.9,5.11,True,True,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J204626.36-223819.5,sous-naine,MOCAdb/SPIFF,CWISE J204626.36-223819.5,2.78,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J172525.98-195138.5,sous-naine,MOCAdb/SPIFF,CWISE J172525.98-195138.5,0.08,True,False,,présent MOCAdb,nan,False,False,False
+J122256.16+571056.5,sous-naine,MOCAdb/SPIFF,CWISE J122256.16+571056.5,0.28,True,False,L3,typé Gagn26,Gagn26,False,False,False
+J104541.60-782218.2,sous-naine,MOCAdb/SPIFF,CWISE J104541.60-782218.2,2.86,True,False,T2,typé Gagn26,Gagn26,False,False,False
+J054428.93-614042.4,sous-naine,MOCAdb/SPIFF,CWISE J054428.93-614042.4,3.02,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J093846.80+310519.2,sous-naine,MOCAdb/SPIFF,CWISE J093846.80+310519.2,0.02,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,True,True
+J205435.40+582143.6,sous-naine,MOCAdb/SPIFF,CWISE J205435.40+582143.6,6.35,True,True,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J205435.40+582143.6,sous-naine,MOCAdb/SPIFF,CWISE J205435.40+582143.6,6.35,True,True,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J043407.35-233132.9,sous-naine,MOCAdb/SPIFF,CWISE J043407.35-233132.9,0.06,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,True,True
+J154649.28-791912.2,sous-naine,MOCAdb/SPIFF,CWISE J154649.28-791912.2,3.3,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J122333.00-735335.3,sous-naine,MOCAdb/SPIFF,CWISE J122333.00-735335.3,3.37,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J101655.24-302846.1,sous-naine,Cepeda2026/catalogue,CWISE J101655.24-302846.1,0.2,True,False,T8,published_candidate,S26,True,False,False
+J101655.24-302846.1,sous-naine,MOCAdb/SPIFF,CWISE J101655.24-302846.1,2.16,True,False,T8,typé Cepe26,Cepe26,False,False,False
+J123812.44-443326.9,sous-naine,MOCAdb/SPIFF,CWISE J123812.44-443326.9,1.94,True,False,L5,typé Gagn26,Gagn26,False,False,False
+J210510.74+193510.4,sous-naine,MOCAdb/SPIFF,CWISE J210510.74+193510.4,3.26,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,False,True
+J011705.60-482856.9,métallicité,MOCAdb/SPIFF,CWISE J011705.60-482856.9,0.13,True,False,,présent MOCAdb,nan,False,False,False
+J001137.13+373036.2,métallicité,MOCAdb/SPIFF,CWISE J001137.13+373036.2,0.09,True,False,,présent MOCAdb,nan,False,False,False
+J060710.36+234210.9,métallicité,MOCAdb/SPIFF,CWISE J060710.36+234210.9,0.06,True,False,,"self Schn26 (notre catalogue, pas un tiers)",nan,False,True,True
+J182341.71+631525.0,métallicité,MOCAdb/SPIFF,CWISE J182341.71+631525.0,0.1,True,False,,présent MOCAdb,nan,False,False,False
+J192528.53-883931.7,métallicité,MOCAdb/SPIFF,CWISE J192528.53-883931.7,0.08,True,False,,présent MOCAdb,nan,False,False,False
+J144531.27+304107.3,métallicité,MOCAdb/SPIFF,CWISE J144531.27+304107.3,0.14,True,False,,présent MOCAdb,nan,False,False,False
+J144531.27+304107.3,métallicité,MOCAdb/SPIFF,Gaia DR3 1282869627093730304,4.39,False,False,,présent MOCAdb,nan,False,False,False
+J213116.50-125010.1,métallicité,MOCAdb/SPIFF,CWISE J213116.50-125010.1,0.08,True,False,,présent MOCAdb,nan,False,False,False

@@ -1,0 +1,150 @@
+{
+ "graine": 20261215,
+ "n_ancres": 120,
+ "proche": {
+  "n": 102,
+  "median": 0.8932500000000001,
+  "ci68": [
+   0.8754,
+   0.9412
+  ],
+  "ic90": [
+   0.8680000000000001,
+   0.9519
+  ],
+  "deciles": [
+   0.66194,
+   0.781525,
+   0.8932500000000001,
+   1.051275,
+   1.25219
+  ]
+ },
+ "lointain": {
+  "n": 18,
+  "median": 0.5002,
+  "ci68": [
+   0.48345,
+   0.54745
+  ],
+  "ic90": [
+   0.46615,
+   0.5877
+  ]
+ },
+ "propre": {
+  "n": 31,
+  "n_proche": 23,
+  "n_lointain": 8,
+  "toutes_lointaines_drapelees": false,
+  "proche_median": 0.7855,
+  "proche_ci68": [
+   0.7717,
+   0.838
+  ],
+  "proche_ic90": [
+   0.7232,
+   0.8655
+  ],
+  "exclut_1": true,
+  "proches_chaudes": {
+   "n": 2,
+   "median": 0.69705,
+   "ci68": [
+    0.6709,
+    0.7232
+   ],
+   "ic90": [
+    0.6709,
+    0.7232
+   ],
+   "exclut_1": true
+  },
+  "proches_froides": {
+   "n": 21,
+   "median": 0.8008,
+   "ci68": [
+    0.7802,
+    0.8535
+   ],
+   "ic90": [
+    0.7651,
+    0.8705
+   ],
+   "exclut_1": true
+  },
+  "lointain_median": 0.47545000000000004,
+  "lointain_ci68": [
+   0.42635,
+   0.5681499999999999
+  ],
+  "lointain_ic90": [
+   0.39985000000000004,
+   0.6283
+  ],
+  "lointain_exclut_1": true,
+  "lointain_noms": [
+   "J192528.53-883931.7",
+   "J011705.60-482856.9",
+   "J060710.36+234210.9",
+   "J182341.71+631525.0",
+   "J213116.50-125010.1",
+   "J144531.27+304107.3",
+   "J170301.91+701203.5",
+   "J150527.61-005516.9"
+  ]
+ },
+ "lutz_kelker": {
+  "n": 23,
+  "median": 1.2833793553705473,
+  "ci68": [
+   1.2003052098169824,
+   1.3088149314461957
+  ],
+  "ic90": [
+   1.1869019974614095,
+   1.419163809609756
+  ],
+  "note": "p(d) ∝ d² (densité uniforme), parallaxe DR4 corrigée du biais"
+ },
+ "lutz_kelker_toutes_proches": {
+  "n": 102,
+  "median": 1.187381850469018,
+  "ci68": [
+   1.166840422027304,
+   1.2095658102556004
+  ],
+  "ic90": [
+   1.13534493110971,
+   1.2286796184077398
+  ]
+ },
+ "zp_plus": {
+  "proche_median": 0.8943345,
+  "delta_vs_nominal": 0.0010844999999999327,
+  "zp_mas": 0.02
+ },
+ "zp_moins": {
+  "proche_median": 0.8922145000000001,
+  "delta_vs_nominal": -0.001035499999999967,
+  "zp_mas": -0.02
+ },
+ "selection": {
+  "n_catalogue": 3086,
+  "types_ancres_l0_l3": 105,
+  "pct_ancres_l0_l3": 87.5,
+  "pct_catalogue_l0_l3": 32.7,
+  "G_min": 19.17,
+  "G_max": 21.201,
+  "note": "ancres = sous-ensemble L précoces optiquement brillants détectés par Gaia ; les T/Y du catalogue ne sont pas testées"
+ },
+ "lutz_kelker_lointaines_propres": {
+  "n": 8,
+  "ratio_dphot_dLK_median": 0.41412142091615306,
+  "ci68_ratio": [
+   0.39213665485838267,
+   0.49993916438428276
+  ],
+  "ratio_dLK_dphot_median": 2.4147507216306723
+ }
+}

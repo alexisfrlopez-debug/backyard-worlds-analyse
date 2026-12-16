@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-16",
+ "modele": {
+  "centre": 4.072,
+  "largeur": 0.361,
+  "source": "tour 11, étalon-or Cepeda-Arroita & Rebolo 2026"
+ },
+ "derive_corrigee": "l'ancien CSV portait les P(Y) du modèle tour 9 (centre 2,9) : J194046 0,86 -> 0,23 à la limite stricte ; le classement (monotone en couleur) est inchangé, les valeurs non",
+ "rendement_28": {
+  "strict": {
+   "median": 2,
+   "ic90": [
+    0,
+    6
+   ]
+  },
+  "exces+0.2": {
+   "median": 4,
+   "ic90": [
+    1,
+    9
+   ]
+  },
+  "exces+0.4": {
+   "median": 6,
+   "ic90": [
+    2,
+    11
+   ]
+  },
+  "exces+0.8": {
+   "median": 12,
+   "ic90": [
+    6,
+    18
+   ]
+  }
+ },
+ "rendement_liste_A15": {
+  "strict": {
+   "median": 2,
+   "ic90": [
+    0,
+    4
+   ]
+  },
+  "exces+0.4": {
+   "median": 4,
+   "ic90": [
+    1,
+    8
+   ]
+  }
+ },
+ "rendement_ddt_top3": {
+  "strict": {
+   "median": 0,
+   "ic90": [
+    0,
+    2
+   ]
+  },
+  "exces+0.4": {
+   "median": 1,
+   "ic90": [
+    0,
+    3
+   ]
+  }
+ },
+ "P_Y_top3_ddt": {
+  "J194046.45+804155.2": {
+   "strict": 0.228,
+   "exces+0.4": 0.472
+  },
+  "J181011.19+654319.0": {
+   "strict": 0.222,
+   "exces+0.4": 0.463
+  },
+  "J195303.00+770413.4": {
+   "strict": 0.126,
+   "exces+0.4": 0.303
+  }
+ },
+ "somme_P_Y_28_strict": 2.5,
+ "somme_P_Y_28_exces04": 6.1,
+ "lecture": "à la limite stricte, 2 [0-6] Y attendus parmi les 28 ; sous censure W1 réaliste (+0,4), 6 [2-11] ; la liste A-15 capte l'essentiel du rendement attendu ; les énoncés « P(Y) >= 0,75 » (couverture DDT, modèle tour 9) sont retirés et remplacés par les fourchettes ci-dessus"
+}
