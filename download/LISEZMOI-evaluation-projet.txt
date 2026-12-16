@@ -146,6 +146,7 @@ dossier Drive resynchronisé. Dépôt Zenodo : v12 EN LIGNE depuis le 16/12/2026
 (10.5281/zenodo.25254331, md5 818cbc75fe6613a2767d57bb20291cb9 — la
 publication, bloquée hier par l'incident de service, est reprise et
 finalisée ; métadonnées du tour 12 posées puis version publiée) ; v13
-(dépôt du 13e tour) déposée comme nouvelle version du même concept.
-À citer : concept 10.5281/zenodo.25227975 (pointe toujours sur la
-dernière version).
+(dépôt du 13e tour) puis v14 (14e session — empilements « science
+gratuite », archive 363 fichiers, 12,0 Mo, md5 02b35ef5e75564add2ceef1801af1471)
+EN LIGNE : 10.5281/zenodo.25265099. À citer : concept
+10.5281/zenodo.25227975 (pointe toujours sur la dernière version).
