@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-16",
+ "but": "acces aux donnees des 3 empilements",
+ "irsa_tap": {
+  "status": 0,
+  "note": "porte officielle SPHEREx DR1 + NEOWISE — MUET (confirme § 10.4)"
+ },
+ "vizier_cfa": {
+  "ok": true,
+  "requetes": {
+   "SPHEREx": {
+    "J/A+A/712/A183": "Hidden Monsters with SPHEREx. I. (Stepney+, 2026)"
+   },
+   "Euclid": {
+    "II/388": "Euclid final merged catalog. Q1 data release (Euclid Coll., 2025)",
+    "J/A+A/703/A184": "GCs of dwarf galaxies in Perseus cluster (Saifollahi+, 2025)",
+    "J/A+A/711/A10": "Euclid (Q1). Census of dwarf galaxies (Euclid Coll., 2026)",
+    "J/A+A/711/A16": "X-ray point-like sources of Euclid (Q1) (Euclid Coll.+, 2026)",
+    "J/A+A/711/A20": "Galaxies of Euclid (Q1) (Euclid Coll.+, 2026)",
+    "J/A+A/711/A24": "Euclid Q1. Little red dots properties (Euclid Coll., 2026)",
+    "J/A+A/711/A38": "Euclid Q1. Photometric studies of known transients (Duffy+, 2026)"
+   },
+   "Euclid ultracool": {
+    "II/388": "Euclid final merged catalog. Q1 data release (Euclid Coll., 2025)",
+    "J/A+A/703/A184": "GCs of dwarf galaxies in Perseus cluster (Saifollahi+, 2025)",
+    "J/A+A/711/A10": "Euclid (Q1). Census of dwarf galaxies (Euclid Coll., 2026)",
+    "J/A+A/711/A16": "X-ray point-like sources of Euclid (Q1) (Euclid Coll.+, 2026)",
+    "J/A+A/711/A20": "Galaxies of Euclid (Q1) (Euclid Coll.+, 2026)",
+    "J/A+A/711/A24": "Euclid Q1. Little red dots properties (Euclid Coll., 2026)",
+    "J/A+A/711/A38": "Euclid Q1. Photometric studies of known transients (Duffy+, 2026)"
+   },
+   "cold brown dwarfs": {
+    "J/ApJ/710/1627": "Mid-IR photometry of cold brown dwarfs (Leggett+, 2010)",
+    "J/ApJ/899/123": "Spitzer follow up of 95 brown dwarfs (Meisner+, 2020)"
+   },
+   "ultracool dwarfs spectra": {
+    "J/ApJ/883/205": "Ultracool SpeXtroscopic survey. I. M7-L5 sample (Bardalez+, 2019)",
+    "J/ApJ/920/99": "Ultracool Dwarfs with Spitzer IR Spectrograph. I. (Suarez+, 2021)",
+    "J/ApJ/924/114": "Beyond the local volume. I. HST ultracool dwarfs (Aganze+, 2022)",
+    "J/ApJ/934/36": "IR-faint WDs from Gaia, NIR phot. and opt. sp. (Bergeron+, 2022)",
+    "J/ApJS/274/40": "The BDKP. VI. Radial & rot. vel. from APOGEE (Hsu+, 2024)",
+    "J/A+A/416/655": "Atomic lines in IR spectra for ultracool dwarfs (Lyubchik+, 2004)",
+    "J/A+A/546/L3": "Spectrum of LSR J0745+2627 (Catalan+, 2012)",
+    "J/A+A/660/A38": "Ultracool dwarfs with spectra in LAMOST DR7 (Wang+, 2022)",
+    "J/A+A/686/A171": "Ultracool dwarfs in Euclid Deep Fields (Zhang+, 2024)",
+    "J/AJ/160/19": "827 ultracool dwarfs with K2 (Sagear+, 2020)",
+    "J/MNRAS/465/4723": "Log of SALT-RSS observations (Koen+, 2017)",
+    "J/MNRAS/513/5701": "Silicate clouds in ultracool dwarfs (Suarez+, 2022)",
+    "J/MNRAS/538/3144": "GUCDS VI. 51 Gaia UCDs (Cheng+, 2025)"
+   }
+  }
+ },
+ "euclid_esa": {
+  "status": 404
+ },
+ "unwise_unwise.me": {
+  "status": 0,
+  "octets": 25
+ },
+ "unwise_neo": {
+  "status": 0,
+  "octets": 25
+ },
+ "zenodo_api": {
+  "ok": true,
+  "hits_spherex": 3
+ },
+ "mast": {
+  "status": 404
+ },
+ "lecture": "IRSA muet = SPHEREx DR1 et la base NEOWISE single-exposure inaccessibles en direct (contrainte connue, rapport § 10.4). Les empilements passent donc par : VizieR CfA (miroirs eventuels SPHEREx/Euclid), Zenodo (jeux derives Cepeda/SUDA/Rustamkulov), l'archive Euclid ESA si elle repond, et unwise.me pour les coadds epochaux NEOWISE."
+}

@@ -12,6 +12,9 @@ FILES = [
     "download/draft_note_rnaas_gaia_dr4_en.pdf",
     "download/demande_ddt_2027_top3_en.pdf",
     "download/reponse_evaluation_2026-12-15_tour10.pdf",
+    "download/reponse_evaluation_2026-12-16_tour12.pdf",
+    "download/reponse_evaluation_2026-12-16_tour13.pdf",
+    "download/journal_empilements_science_gratuite_2026-12-16.pdf",
 ]
 
 BAD = ["NaN", "undefined", "XXX", "TODO", "à compléter"]

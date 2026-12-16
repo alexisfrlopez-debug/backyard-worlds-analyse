@@ -1,0 +1,82 @@
+{
+ "date": "2026-12-16",
+ "action": "P4 différée au 13e tour — empilement Euclid (base Q1, DR1-Foundation non servie)",
+ "acces": "Archive Euclid ESA muette ; VizieR (miroir CfA) héberge de la Q1 le catalogue fusionné EDF-N uniquement (II/388/mer1), les 5 306 candidates UCD de Zerjal+ 2026 (EDF-N+S) et les 201 UCD analysés de Mohandasan+ 2026 (EDF-N). Dominguez-Tagle+ 2026 (DR1 spectroscopique, >760 UCD) : catalogue non déposé — à surveiller.",
+ "empreinte": {
+  "dans_q1": 62,
+  "EDF-N": 3,
+  "EDF-S": 49,
+  "EDF-F": 10,
+  "w2_only": 1
+ },
+ "recoupements": {
+  "zerjal_5306": 0,
+  "mohandasan_201": 0,
+  "ii388_mer1_edfn": 1
+ },
+ "couverture_edfn": "des 3 candidates EDF-N, seule J181011 tombe dans la couverture effective de II/388/mer1 ; J172403 et J182341 : cônes vides à 30\" (hors emprise réelle du champ Q1 — bords)",
+ "j181011": {
+  "nom": "J181011.19+654319.0",
+  "champ": "EDF-N",
+  "type_projet": "T9.5",
+  "w2_only": "oui",
+  "pm_total_mas_an": 259.6,
+  "ra_2024": 272.546301,
+  "dec_2024": 65.72255,
+  "mohandasan_sep": "",
+  "zerjal_sep": "",
+  "detecte": "oui",
+  "note": NaN,
+  "object_id": "2725458463657224567",
+  "sep_arcsec": 0.76,
+  "perp_trajectoire_arcsec": 0.73,
+  "epoch_impliquee": 2023.29,
+  "vis_mag_ab": 27.18,
+  "y_mag_ab": 24.33,
+  "j_mag_ab": 22.96,
+  "h_mag_ab": 23.58,
+  "nir_mag_ab": 23.53,
+  "visdet": 0.0,
+  "diffmu": -1.31,
+  "ell": 0.123,
+  "amaj_pix": 2.46,
+  "gaia": "",
+  "densite_locale_src_par_arcsec2": 0.04,
+  "p_alignement_moins_de_sep": 0.073
+ },
+ "j181011_test_sed": {
+  "w2_ab_j181011": 20.264,
+  "euclid_observe": {
+   "Y": 24.33,
+   "J": 22.96,
+   "H": 23.58
+  },
+  "note_gabarit_J162509": "écarté : canaux Y/J/H au niveau du bruit (objet W2-only : err ~24 µJy vs flux 4-11 µJy)",
+  "gabarit_T9": {
+   "magnitudes_AB_predit": {
+    "Y": 22.82,
+    "J": 22.34,
+    "H": 22.96
+   },
+   "ecarts_observe_moins_predit": {
+    "Y": 1.51,
+    "J": 0.62,
+    "H": 0.62
+   }
+  },
+  "gabarit_Y0-Y1": {
+   "magnitudes_AB_predit": {
+    "Y": 24.25,
+    "J": 23.84,
+    "H": 24.33
+   },
+   "ecarts_observe_moins_predit": {
+    "Y": 0.08,
+    "J": -0.88,
+    "H": -0.75
+   }
+  },
+  "lecture": "Contrepartie Euclid de J181011 : Y correspond au gabarit Y0-Y1 mis à l'échelle du W2 CatWISE à +0,1 mag près ; J et H sont 0,7-0,9 mag plus brillants que ce gabarit (excès facteur ~2, compatible avec la dispersion individuelle, un type plus précoce (T9 : écarts réduits) ou une contamination). Morphologie ponctuelle (Diffmu -1,31), non détectée VIS (> ~27 AB), pas de contrepartie Gaia ; résidu hors trajectoire PM 0,73 arcsec (≈ 1,8σ des erreurs CatWISE×Euclid), époque implicite 2023,3 sur la trajectoire — celle des visites Q1 EDF-N ; alignement fortuit ~7 % sous 0,75 arcsec. Compatible avec le mover Y, sans l'établir : l'hypothèse d'un dropout de fond à grand z n'est pas exclue par les seules couleurs — seule la spectroscopie tranche (cap maintenu)."
+ },
+ "lecture": "L'empreinte Q1 couvre 62 candidates (49 EDF-S, 10 EDF-F, 3 EDF-N), dont J181011 — la W2-only du trio DDT. Zerjal+ 2026 et Mohandasan+ 2026 ne recoupent AUCUNE de nos 62 (0/62) : les recherches photométriques UCD d'Euclid sont aveugles à nos movers — l'argument de la fenêtre de nouveauté (relais des relevés, § 10.7) en sort renforcé. La contrepartie Euclid de J181011 (0,76\" de la position prédite 2024, ponctuelle, Y conforme au gabarit Y0-Y1, J/H en excès ~0,8 mag) est consignée comme PISTE sans statut de confirmation — seule la spectroscopie tranche (cap maintenu)."
+}

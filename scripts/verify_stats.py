@@ -531,3 +531,62 @@ for _k in ("Schneider", "Faherty", "Kirkpatrick", "Meisner", "co-signature"):
 print("[tour 12] courriel BYW (EN) présent : 4 destinataires, offre de "
       "co-signature — OK")
 print("[tour 12] vérifications terminées — OK")
+
+# ================================================================ tour 14
+# Empilements « science gratuite » (action P4 différée, exécutée le 16/12/2026)
+print()
+import csv as _csv
+import json as _json14
+
+SP14 = "/home/z/my-project/data/tour14_empilement_spherex.json"
+sp = _json14.load(open(SP14, encoding="utf-8"))
+assert sp["recoupements"]["cepeda_catalogue"] == 123
+assert sp["recoupements"]["naines_connues"] == 127
+assert sp["recoupements"]["suda"] == 1
+assert sp["cibles"]["L/T 3086 (3006 confirmées + 80 sans mouvement)"]["recoupees"] == 251
+assert sp["analyse"]["phototype_vs_spherex"]["n"] == 123
+assert sp["analyse"]["phototype_vs_spherex"]["dans_2_soustypes"] == 108
+assert len(sp["analyse"]["candidates_y_typ"]) == 12
+print("[tour 14] SPHEREx : 251/3 086 recoupées (123 + 127 + 1), 12 Y0/Y1, "
+      "écarts phototype n=123 (80/108 dans ±1/±2) — OK")
+
+# CSV : les 123 recoupées catalogue ont toutes un spectre livré
+import os as _os14
+SPEC14 = "/home/z/my-project/download/donnees/byw_spherex_spectres_recoupes"
+_nspec = len([f for f in _os14.listdir(SPEC14) if f.endswith(".csv")])
+assert _nspec == 123, _nspec
+_rows14, _ = read_rows("/home/z/my-project/download/donnees/byw_spherex_dr1_empilement.csv")
+_ce = [r for r in _rows14 if r.get("recoupee") == "oui"
+       and "Cepeda-Arroita" in (r.get("source") or "")]
+assert len(_ce) == 123, len(_ce)
+_y = [r for r in _ce if (r.get("type_spherex") or "").startswith("Y")]
+assert len(_y) == 12, len(_y)
+_voieA = [r for r in _rows14 if r.get("recoupee") == "oui" and r.get("voie_A_cycle7") == "oui"]
+assert {r["nom"] for r in _voieA} == {"J162509.38-102829.6", "J194325.28-212243.1"}
+print("[tour 14] spectres SPHEREx livrés : %d/123 ; voie A recoupée : J162509 + "
+      "J194325 (l'exception documentée et sa jumelle) — OK" % _nspec)
+
+EU14 = "/home/z/my-project/data/tour14_empilement_euclid.json"
+eu = _json14.load(open(EU14, encoding="utf-8"))
+assert eu["empreinte"]["dans_q1"] == 62
+assert eu["empreinte"]["EDF-S"] == 49 and eu["empreinte"]["EDF-F"] == 10 and eu["empreinte"]["EDF-N"] == 3
+assert eu["recoupements"]["zerjal_5306"] == 0 and eu["recoupements"]["mohandasan_201"] == 0
+assert eu["recoupements"]["ii388_mer1_edfn"] == 1
+j181 = eu["j181011"]
+assert abs(j181["sep_arcsec"] - 0.76) < 0.05 and j181["detecte"] == "oui"
+assert j181["perp_trajectoire_arcsec"] == 0.73 and abs(j181["epoch_impliquee"] - 2023.3) < 0.05
+assert eu["j181011_test_sed"]["gabarit_Y0-Y1"]["ecarts_observe_moins_predit"]["Y"] == 0.08
+print("[tour 14] Euclid : 62 dans l'empreinte (49+10+3), 0/62 Žerjal+Mohandasan, "
+      "contrepartie J181011 à 0,76\" (perp 0,73\", époque 2023,3, Y à +0,08 mag "
+      "du gabarit Y0-Y1) — piste sans preuve — OK")
+
+NE14 = "/home/z/my-project/data/tour14_empilement_neowise.json"
+ne = _json14.load(open(NE14, encoding="utf-8"))
+assert ne["resultats"]["detectees_allwise_fiables_le_2.5s"] == 129
+assert ne["resultats"]["voisins_de_fond_exclus"] == 22
+assert ne["resultats"]["w2_only_detectees"] == 8
+assert "J181011.19+654319.0" in ne["resultats"]["w2_only_detectees_liste"]
+assert abs(ne["resultats"]["delta_w2_median"] - (-0.03)) < 0.001
+print("[tour 14] NEOWISE : 129 matches fiables / 163, 8 W2-only ancrées à "
+      "2010,66 (dont J181011), ΔW2 médiane −0,03 — OK")
+print("[tour 14] vérifications terminées — OK")

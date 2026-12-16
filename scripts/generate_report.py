@@ -330,7 +330,7 @@ DISC_LINES = [
     "2026 et des sources en ligne citées en références. L'intégralité de la "
     "chaîne de traitement est reproductible (scripts et données diffusés avec "
     "le rapport, dépôt Zenodo et GitHub publics). Le présent tour de révision "
-    "(n° 12) intègre le recoupement Gaia DR4 (§ 10.4-10.5), les évaluations "
+    "(n° 14) intègre le recoupement Gaia DR4 (§ 10.4-10.5), les évaluations "
     "externes des 14 et 15 décembre et leurs corrections : qualification "
     "Medium/Large du budget JWST (75 h n'est pas un plafond mais une frontière "
     "de catégorie), contrôle de cohérence ETC reprisé (§ préparation), nature "
@@ -1563,6 +1563,94 @@ para(story,
      "de saisie ETC officiel : 42 lignes, une par calcul JDox, S/N explicitement "
      "planchers).")
 
+# ================================================================ 10.11
+sous_titre(story, '10.11 Quatorzième session : les empilements « science gratuite » exécutés (suggestion P4)')
+para(story,
+     "La suggestion P4 de la quatrième évaluation — « science gratuite avant le TAC : "
+     "empilements SPHEREx DR1, NEOWISE, Euclid DR1 » — avait été différée sur décision "
+     "de l'auteur et inscrite au journal comme chantier séparé (13ᵉ tour) ; elle est "
+     "exécutée ce 16 décembre 2026. Les portes d'entrée officielles restent muettes "
+     "depuis l'environnement d'analyse (IRSA pour SPHEREx DR1 et la base NEOWISE "
+     "single-exposure ; l'archive Euclid ESA pour DR1-Foundation, § 10.4) : l'empilement "
+     "passe donc par les produits dérivés publics — le jeu de données Cepeda-Arroita & "
+     "Rebolo (2026 ; DOI 10.5281/zenodo.24527431), l'atlas SUDA (Tu et al. 2026 ; DOI "
+     "10.5281/zenodo.20659257) — et par le miroir VizieR de CfA-Harvard (catalogue "
+     "fusionné Euclid Q1 du champ EDF-N, II/388 ; candidates UCD de Žerjal et al. 2026 "
+     "et Mohandasan et al. 2026 ; catalogue AllWISE II/328). Chaque association est "
+     "consciente du mouvement propre : les positions sont propagées entre époques avec "
+     "les PM de la Table 1, et le recoupement Cepeda contrôle les désignations nom à "
+     "nom.")
+para(story,
+     "<b>SPHEREx DR1 (produits dérivés).</b> Sur les 3 086 candidates de la table "
+     "(3 006 confirmées + 80 sans mouvement), <b>251</b> sont recoupées : 123 dans le "
+     "catalogue de recherche de Cepeda-Arroita & Rebolo (2026) — autant de types "
+     "spectraux basse résolution GRATUITS, de T4 à Y1, dont <b>12 candidates typées "
+     "Y0/Y1</b> (J025232, J062038, J094402, J113556, J114242, J164910, J181134, "
+     "J205339, J212520, J221713 et les deux déjà documentées J162509, J194325) — deux "
+     "d'entre elles gagnent au passage une confirmation de mouvement indépendante "
+     "(J114242 : pm_sig 5,3 ; J113556 : 2,3) — 127 récupérations de nos propres objets "
+     "dans leur liste de naines « connues » (toutes à désignation BYW26/CWISE : zéro "
+     "doublon externe, l'écran de duplication tient), et 1 dans SUDA. Les écarts type "
+     "SPHEREx − phototype du projet (n = 123) valident systématiquement le phototypage "
+     "W2 : médiane +0,5 sous-type, 80/123 dans ±1, 108/123 dans ±2 — l'anecdote "
+     "Honaker (J110428, L3 contre L6) cesse d'être un cas isolé et devient une "
+     "statistique de bord T/Y ; <b>123 spectres SPHEREx à 102 canaux sont livrés</b> "
+     "(byw_spherex_spectres_recoupes/). La voie A du Cycle 7 reste intacte : les "
+     "seules cibles spectroscopiques recoupées (J162509, J194325) sont l'exception "
+     "documentée et sa jumelle, et le trio DDT n'a pas de spectre gratuit — personne "
+     "n'a préempté la science JWST.")
+para(story,
+     "<b>Euclid (base Q1).</b> L'empreinte Q1 couvre <b>62 candidates</b> (49 EDF-S, "
+     "10 EDF-F, 3 EDF-N), dont J181011 — la W2-only du trio DDT. Résultat négatif "
+     "décisif : <b>0/62</b> dans les 5 306 candidates UCD photométriques de Žerjal "
+     "et al. (2026) comme dans les 201 UCD analysés de Mohandasan et al. (2026) — les "
+     "recherches UCD d'Euclid sont aveugles à nos mobiles, même brillants : la "
+     "fenêtre de nouveauté défendue au § 10.7 en sort renforcée. Dans le catalogue "
+     "fusionné EDF-N (II/388/mer1), J181011 présente une contrepartie à 0,76 seconde "
+     "d'arc de la position propagée à 2024 : source <b>ponctuelle</b> (Diffmu −1,31), "
+     "non détectée en VIS (> ~27 AB), Y = 24,33 / J = 22,96 / H = 23,58 AB ; Y est "
+     "conforme au gabarit moyen Y0-Y1 de Cepeda-Arroita & Rebolo mis à l'échelle du "
+     "W2 CatWISE à +0,08 mag près, J et H en excès de 0,7-0,9 mag ; le résidu à la "
+     "trajectoire PM est de 0,73 seconde d'arc (≈ 1,8σ des erreurs CatWISE × Euclid) "
+     "et l'époque impliquée par la position le long de la trajectoire (2023,3) est "
+     "celle des visites Q1 ; l'alignement fortuit reste ~7 %. Cette contrepartie est "
+     "consignée comme <b>piste, sans statut de preuve</b> — l'hypothèse d'un objet de "
+     "fond n'est pas exclue par les seules couleurs, et seule la spectroscopie tranche "
+     "(cap maintenu). Les deux autres candidates EDF-N tombent hors couverture "
+     "effective du champ servi (cônes vides à 30 secondes d'arc), et EDF-S/EDF-F "
+     "attendent une archive accessible.")
+para(story,
+     "<b>NEOWISE (deux époques WISE).</b> La pile single-exposure 2014-2024 reste à "
+     "faire quand IRSA répondra ; l'empilement exécutable empile AllWISE (II/328, "
+     "époque 2010,66) sur CatWISE2020 (2015,40) pour les 163 cibles prioritaires (28 "
+     "W2-only, 15 métallicité, top-120 spectroscopique) : <b>129 matches fiables</b> "
+     "à moins de 2,5 secondes d'arc de la position reculée par PM (22 voisins de fond "
+     "exclus, 12 non-détectées à l'époque précoce). Huit W2-only gagnent une ancre "
+     "2010,66 — dont J181011 (0,56 seconde d'arc, W2 17,15 contre 16,92 : ΔW2 "
+     "+0,23), une confirmation précoce indépendante du mobile — tandis que J194046 et "
+     "J195303, près de la limite AllWISE, n'y sont pas détectées (cohérent). La "
+     "distribution des ΔW2 (médiane −0,03, MAD 0,04) montre des <b>flux stables "
+     "entre époques</b> : les budgets ETC et DDT reposent sur des sources calmes ; "
+     "deux cas à |ΔW2| > 0,5 (J004151, −0,65 ; J162600, +1,16) sont consignés pour "
+     "vérification (variabilité ou confusion), pas comme résultats. Les colonnes "
+     "pmRA/pmDE d'AllWISE sont non fiables pour ces sources faibles et mobiles (PSF "
+     "étalée) : le test valable est la cohérence position/PM, qui passe.")
+figure(story, "18_empilements_science_gratuite.png",
+       "Figure 18 — Les trois empilements « science gratuite » du 16/12/2026 : (A) les "
+       "123 types SPHEREx gratuits contre les phototypes du projet ; (B) la contrepartie "
+       "Euclid Q1 de J181011 face aux gabarits T9 et Y0-Y1 ; (C) la stabilité ΔW2 des deux "
+       "époques WISE. Détails et méthodes : journal_empilements_science_gratuite_2026-12-16.pdf.")
+para(story,
+     "Conséquences pour les dossiers d'observation : le cap « seule la spectroscopie "
+     "type » sort renforcé (aucune de nos cibles clés n'a été préemptée), le rendement "
+     "recalibré du 12ᵉ tour reste l'étalon (les types SPHEREx Y0/Y1 basse résolution "
+     "portent l'avertissement des auteurs eux-mêmes), et la file Y du catalogue "
+     "s'étoffe de 12 candidates basse résolution à confirmer — un vivrier pour les "
+     "cycles futurs, pas pour le Cycle 7 déjà bouclé. Fichiers : "
+     "byw_spherex_dr1_empilement.csv, byw_euclid_q1_empilement.csv, "
+     "byw_allwise_empilement.csv, les 123 spectres SPHEREx, figure 18, scripts "
+     "tour14_*.py (sondes, empilements, figure) et JSON data/tour14_*.json.")
+
 # ================================================================ References
 chapter(story, 'Références')
 refs = [
@@ -1614,6 +1702,17 @@ refs = [
     "Substellar Object Colors », arXiv:2612.08216 — suivi spectroscopique de 200 "
     "candidates (81 nouvelles découvertes, 23 pauvres en métaux, 5 binaires "
     "spectrales) et couleurs synthétiques Roman (ajout du 10ᵉ tour).",
+    "Mohandasan, M., et al., 2026, « Ultracool dwarfs in the Euclid Deep Fields », "
+    "<i>Astronomy & Astrophysics</i> 713, A245 (VizieR J/A+A/713/A245) — 201 UCD "
+    "analysés des champs profonds Q1 ; types, Teff et distances (consulté le "
+    "16/12/2026 via le miroir CfA).",
+    "Euclid Collaboration, 2025, « Euclid Quick Data Release (Q1) », <i>Astronomy & "
+    "Astrophysics</i> 697, A1 — catalogue fusionné final de la Q1 (VizieR II/388 ; "
+    "champ EDF-N servi, flux VIS/Y/J/H en µJy, ouvertures 4 FWHM ; consulté le "
+    "16/12/2026).",
+    "Cutri, R. M., et al., 2021, « AllWISE Source Catalog » (VizieR II/328) — "
+    "photométrie et astrométrie à l'époque 2010,66 de la paire d'époques WISE du "
+    "§ 10.11 (consulté le 16/12/2026).",
     "Cepeda-Arroita, R. C., & Rebolo, R., 2026, « New cold brown dwarfs with "
     "SPHEREx », arXiv:2611.37777 — recherche spectroscopique SPHEREx de naines "
     "T5-Y : 452 nouvelles naines T et Y, 296 confirmations spectroscopiques, dont "

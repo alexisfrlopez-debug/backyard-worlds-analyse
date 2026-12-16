@@ -1,0 +1,1969 @@
+{
+ "date": "2026-12-16",
+ "action": "P4 différée au 13e tour — empilement SPHEREx DR1 (produits dérivés)",
+ "acces": "IRSA (porte officielle de SPHEREx DR1) muet depuis l'environnement — rapport § 10.4 ; empilement via produits dérivés publics : Cepeda-Arroita & Rebolo 2026 (DOI 10.5281/zenodo.24527431), SUDA Tu et al. 2026 (DOI 10.5281/zenodo.20659257). Stepney+ 2026 J/A+A/712/A183 examiné et écarté (quasars rougis, hors sujet).",
+ "epoques": {
+  "catalogue_projet": 2015.4,
+  "cepeda_catwise": 2015.32,
+  "cepeda_spherex": 2026.04,
+  "suda_spherex": 2026.5
+ },
+ "rayons_arcsec": {
+  "cepeda_catalogue": 2.5,
+  "cepeda_known": 3.0,
+  "suda": 3.5
+ },
+ "cibles": {
+  "n": 3086,
+  "W2-only 28": {
+   "n": 28,
+   "recoupees": 3
+  },
+  "métallicité 15": {
+   "n": 15,
+   "recoupees": 0
+  },
+  "L/T 3086 (3006 confirmées + 80 sans mouvement)": {
+   "n": 3086,
+   "recoupees": 251
+  }
+ },
+ "recoupements": {
+  "cepeda_catalogue": 123,
+  "naines_connues": 127,
+  "suda": 1,
+  "controle_nom": 123
+ },
+ "analyse": {
+  "phototype_vs_spherex": {
+   "n": 123,
+   "ecart_median_soustype": 0.5,
+   "ecart_moyen_soustype": 0.5,
+   "dans_1_soustype": 80,
+   "dans_2_soustypes": 108,
+   "hors_2_soustypes": 15,
+   "lecture": "Écarts du type SPHEREx (basse résolution) au phototype du projet : validation systématique du phototypage W2 (l'anecdote Honaker J110428 L3-vs-L6, n=1, devient n=123) ; les écarts > 2 sous-types bornent la précision revendiquée (± 1 sous-type) au bord T/Y."
+  },
+  "candidates_y_typ": [
+   {
+    "nom": "J025232.55+354358.1",
+    "phototype": "T6",
+    "type_spherex": "Y0",
+    "status": "published_candidate",
+    "teff_k": 500.0,
+    "d_pc_cepeda": 18.0
+   },
+   {
+    "nom": "J062038.10-295024.3",
+    "phototype": "T9.5",
+    "type_spherex": "Y0",
+    "status": "published_candidate",
+    "teff_k": 440.0,
+    "d_pc_cepeda": 23.0
+   },
+   {
+    "nom": "J094402.35-144558.9",
+    "phototype": "T6.5",
+    "type_spherex": "Y1",
+    "status": "published_candidate",
+    "teff_k": 350.0,
+    "d_pc_cepeda": 13.0
+   },
+   {
+    "nom": "J113556.05-183501.6",
+    "phototype": "T8.5",
+    "type_spherex": "Y0",
+    "status": "published_candidate",
+    "teff_k": 470.0,
+    "d_pc_cepeda": 22.0
+   },
+   {
+    "nom": "J114242.82+190316.8",
+    "phototype": "T6",
+    "type_spherex": "Y0 (T9-Y0)",
+    "status": "published_candidate",
+    "teff_k": 520.0,
+    "d_pc_cepeda": 23.0
+   },
+   {
+    "nom": "J162509.38-102829.6",
+    "phototype": "T8",
+    "type_spherex": "Y0",
+    "status": "published_candidate",
+    "teff_k": 450.0,
+    "d_pc_cepeda": 17.0
+   },
+   {
+    "nom": "J164910.25-265210.8",
+    "phototype": "T7.5",
+    "type_spherex": "Y1",
+    "status": "published_candidate",
+    "teff_k": 440.0,
+    "d_pc_cepeda": 13.0
+   },
+   {
+    "nom": "J181134.99+752144.7",
+    "phototype": "T8.5",
+    "type_spherex": "Y1",
+    "status": "published_candidate",
+    "teff_k": 400.0,
+    "d_pc_cepeda": 17.0
+   },
+   {
+    "nom": "J194325.28-212243.1",
+    "phototype": "T8",
+    "type_spherex": "Y0",
+    "status": "published_candidate",
+    "teff_k": 440.0,
+    "d_pc_cepeda": 23.0
+   },
+   {
+    "nom": "J205339.77-211406.9",
+    "phototype": "T9",
+    "type_spherex": "Y0",
+    "status": "published_candidate",
+    "teff_k": 380.0,
+    "d_pc_cepeda": 25.0
+   },
+   {
+    "nom": "J212520.02-475447.0",
+    "phototype": "T7.5",
+    "type_spherex": "Y1",
+    "status": "published_candidate",
+    "teff_k": 470.0,
+    "d_pc_cepeda": 16.0
+   },
+   {
+    "nom": "J221713.26+174104.3",
+    "phototype": "T6",
+    "type_spherex": "Y0",
+    "status": "published_candidate",
+    "teff_k": 660.0,
+    "d_pc_cepeda": 14.0
+   }
+  ],
+  "frontiere_T9_Y": 24,
+  "mouvement_y_typ": [
+   {
+    "nom": "J025232.55+354358.1",
+    "type_spherex": "Y0",
+    "pm_sig_cepeda": 6.0
+   },
+   {
+    "nom": "J062038.10-295024.3",
+    "type_spherex": "Y0",
+    "pm_sig_cepeda": 3.7
+   },
+   {
+    "nom": "J094402.35-144558.9",
+    "type_spherex": "Y1",
+    "pm_sig_cepeda": 1.5
+   },
+   {
+    "nom": "J113556.05-183501.6",
+    "type_spherex": "Y0",
+    "pm_sig_cepeda": 2.3
+   },
+   {
+    "nom": "J114242.82+190316.8",
+    "type_spherex": "Y0 (T9-Y0)",
+    "pm_sig_cepeda": 5.3
+   },
+   {
+    "nom": "J162509.38-102829.6",
+    "type_spherex": "Y0",
+    "pm_sig_cepeda": 11.2
+   },
+   {
+    "nom": "J164910.25-265210.8",
+    "type_spherex": "Y1",
+    "pm_sig_cepeda": 12.1
+   },
+   {
+    "nom": "J181134.99+752144.7",
+    "type_spherex": "Y1",
+    "pm_sig_cepeda": 6.2
+   },
+   {
+    "nom": "J194325.28-212243.1",
+    "type_spherex": "Y0",
+    "pm_sig_cepeda": 6.0
+   },
+   {
+    "nom": "J205339.77-211406.9",
+    "type_spherex": "Y0",
+    "pm_sig_cepeda": 4.8
+   },
+   {
+    "nom": "J212520.02-475447.0",
+    "type_spherex": "Y1",
+    "pm_sig_cepeda": 4.8
+   },
+   {
+    "nom": "J221713.26+174104.3",
+    "type_spherex": "Y0",
+    "pm_sig_cepeda": 2.4
+   }
+  ]
+ },
+ "detail": [
+  {
+   "nom": "J000408.31+031226.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.47
+  },
+  {
+   "nom": "J001632.30-380029.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.37
+  },
+  {
+   "nom": "J001743.72-474702.2",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J001808.13+473851.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.99
+  },
+  {
+   "nom": "J002559.62-220315.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J003217.62-174742.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T4",
+   "separation_arcsec": 0.58
+  },
+  {
+   "nom": "J003244.18-730226.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J004715.27+481608.2",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.19
+  },
+  {
+   "nom": "J010951.45+061301.3",
+   "echantillon": "W2-only 28 + L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8 (T8-T9)",
+   "separation_arcsec": 0.07
+  },
+  {
+   "nom": "J011317.33-530208.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.08
+  },
+  {
+   "nom": "J011401.62-644710.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.46
+  },
+  {
+   "nom": "J011630.51-211144.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.43
+  },
+  {
+   "nom": "J011825.57-261440.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J013002.44-305622.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J013244.63-215450.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.07
+  },
+  {
+   "nom": "J013425.98-225023.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.43
+  },
+  {
+   "nom": "J013609.62-465744.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 1.26
+  },
+  {
+   "nom": "J013738.26+342023.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J013742.78+233652.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 1.53
+  },
+  {
+   "nom": "J014044.88-670012.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5 (T4-T5)",
+   "separation_arcsec": 0.06
+  },
+  {
+   "nom": "J014132.74-125834.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.12
+  },
+  {
+   "nom": "J014224.05+354134.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T4",
+   "separation_arcsec": 0.87
+  },
+  {
+   "nom": "J014251.04+170419.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.11
+  },
+  {
+   "nom": "J015238.53+264819.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5 (T5-T6)",
+   "separation_arcsec": 0.06
+  },
+  {
+   "nom": "J015548.32-153906.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.54
+  },
+  {
+   "nom": "J015606.89-075702.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.72
+  },
+  {
+   "nom": "J015902.84-193342.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.09
+  },
+  {
+   "nom": "J015917.84-525634.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.11
+  },
+  {
+   "nom": "J020448.71+221404.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T9",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J021243.67+253757.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J021442.51-664422.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J021717.05-610529.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.11
+  },
+  {
+   "nom": "J022443.96+290658.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.26
+  },
+  {
+   "nom": "J022829.97+201239.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.57
+  },
+  {
+   "nom": "J023058.36-854513.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.1
+  },
+  {
+   "nom": "J023239.57-285353.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.06
+  },
+  {
+   "nom": "J023352.18+731001.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J024108.44-720847.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.66
+  },
+  {
+   "nom": "J024111.99+271526.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.56
+  },
+  {
+   "nom": "J024202.30-721342.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T9",
+   "separation_arcsec": 1.38
+  },
+  {
+   "nom": "J024357.66-180846.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J024529.31-135122.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 1.72
+  },
+  {
+   "nom": "J025119.41+071240.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.14
+  },
+  {
+   "nom": "J025201.85+163754.2",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J025232.55+354358.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "Y0",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J025325.28-305914.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.11
+  },
+  {
+   "nom": "J025444.12+421139.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.1
+  },
+  {
+   "nom": "J025530.47-101744.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 1.57
+  },
+  {
+   "nom": "J030651.26+224000.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J031817.01-714014.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.54
+  },
+  {
+   "nom": "J033055.97-642256.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T4 (T4-T6)",
+   "separation_arcsec": 0.06
+  },
+  {
+   "nom": "J033344.71-654424.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J033900.96-430634.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.62
+  },
+  {
+   "nom": "J033921.04+210409.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.71
+  },
+  {
+   "nom": "J033959.73-615809.2",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 2.94
+  },
+  {
+   "nom": "J034101.48-324807.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J035614.59+220022.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J035822.75-173528.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.18
+  },
+  {
+   "nom": "J040539.04-261807.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.15
+  },
+  {
+   "nom": "J041332.41-642854.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 1.21
+  },
+  {
+   "nom": "J041438.78-292110.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 1.08
+  },
+  {
+   "nom": "J041655.75-291137.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.52
+  },
+  {
+   "nom": "J041702.74-014227.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.28
+  },
+  {
+   "nom": "J042129.11-643942.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 1.41
+  },
+  {
+   "nom": "J042250.68+734537.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J042929.66-443926.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J043214.21-380351.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J043822.06+000433.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T4",
+   "separation_arcsec": 0.73
+  },
+  {
+   "nom": "J043827.87-360201.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.5
+  },
+  {
+   "nom": "J044013.02-310127.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.94
+  },
+  {
+   "nom": "J044741.77-024750.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.07
+  },
+  {
+   "nom": "J045046.34-243324.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 1.19
+  },
+  {
+   "nom": "J045252.09+074930.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.63
+  },
+  {
+   "nom": "J045514.20-250545.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.56
+  },
+  {
+   "nom": "J045646.17-530953.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.08
+  },
+  {
+   "nom": "J045723.76-350654.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.68
+  },
+  {
+   "nom": "J050102.55-015716.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 1.81
+  },
+  {
+   "nom": "J050911.13-785401.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.37
+  },
+  {
+   "nom": "J051342.80-564957.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J052003.42-032309.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.21
+  },
+  {
+   "nom": "J052707.97-303943.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T9",
+   "separation_arcsec": 0.48
+  },
+  {
+   "nom": "J052901.09-832749.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.65
+  },
+  {
+   "nom": "J052907.78-832740.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.07
+  },
+  {
+   "nom": "J053804.52-604826.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J053909.79+782747.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 1.01
+  },
+  {
+   "nom": "J054720.39-802114.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.99
+  },
+  {
+   "nom": "J055300.80+645303.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.98
+  },
+  {
+   "nom": "J055445.11-340803.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.45
+  },
+  {
+   "nom": "J060126.91-045803.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.43
+  },
+  {
+   "nom": "J060415.81-425409.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.34
+  },
+  {
+   "nom": "J062038.10-295024.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "Y0",
+   "separation_arcsec": 0.09
+  },
+  {
+   "nom": "J062724.95-181801.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8 (T8-T9)",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J063612.13-534305.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 1.29
+  },
+  {
+   "nom": "J065154.62+494649.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 1.4
+  },
+  {
+   "nom": "J071202.87-621001.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J072058.51+381648.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.06
+  },
+  {
+   "nom": "J072703.47+312120.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T9",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J073508.24+324559.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.1
+  },
+  {
+   "nom": "J074839.58+563627.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J075534.96+175805.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.14
+  },
+  {
+   "nom": "J080813.69+532026.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 1.27
+  },
+  {
+   "nom": "J081535.72+465601.2",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.61
+  },
+  {
+   "nom": "J081825.02+100811.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5 (T5-T8)",
+   "separation_arcsec": 0.09
+  },
+  {
+   "nom": "J081956.27-054844.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 1.88
+  },
+  {
+   "nom": "J083310.40+603434.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T4",
+   "separation_arcsec": 0.52
+  },
+  {
+   "nom": "J083400.07+154004.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.37
+  },
+  {
+   "nom": "J084532.64+145343.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.16
+  },
+  {
+   "nom": "J090526.87-153631.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 2.84
+  },
+  {
+   "nom": "J090712.14+230731.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.14
+  },
+  {
+   "nom": "J090853.44+792525.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.79
+  },
+  {
+   "nom": "J091002.15+471704.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J091848.74+193605.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.32
+  },
+  {
+   "nom": "J092047.58+383216.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T4",
+   "separation_arcsec": 0.44
+  },
+  {
+   "nom": "J092245.41-835022.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 1.43
+  },
+  {
+   "nom": "J092318.28+774324.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.09
+  },
+  {
+   "nom": "J093901.71-333111.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.12
+  },
+  {
+   "nom": "J094043.63+220847.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.8
+  },
+  {
+   "nom": "J094402.35-144558.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "Y1",
+   "separation_arcsec": 0.07
+  },
+  {
+   "nom": "J094917.06-334941.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J100025.61-780618.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J100407.91+244859.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.43
+  },
+  {
+   "nom": "J101205.76-092130.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.4
+  },
+  {
+   "nom": "J101655.24-302846.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.08
+  },
+  {
+   "nom": "J101920.70+205253.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.28
+  },
+  {
+   "nom": "J102818.00-380330.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T4",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J103139.74-244733.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.13
+  },
+  {
+   "nom": "J104655.21+591040.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T9",
+   "separation_arcsec": 0.09
+  },
+  {
+   "nom": "J105248.73-150059.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 1.43
+  },
+  {
+   "nom": "J105730.31+265413.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.06
+  },
+  {
+   "nom": "J110146.04+312335.2",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J110640.95+690220.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.77
+  },
+  {
+   "nom": "J111314.08+221903.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.44
+  },
+  {
+   "nom": "J111449.09+343737.2",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.25
+  },
+  {
+   "nom": "J112146.96+462135.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J112504.77-020231.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J112819.15+465010.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.16
+  },
+  {
+   "nom": "J113038.90+390116.2",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.7
+  },
+  {
+   "nom": "J113556.05-183501.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "Y0",
+   "separation_arcsec": 0.12
+  },
+  {
+   "nom": "J114242.82+190316.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "Y0 (T9-Y0)",
+   "separation_arcsec": 0.03
+  },
+  {
+   "nom": "J115229.19+360005.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.01
+  },
+  {
+   "nom": "J115656.19-031249.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6 (T6-T7)",
+   "separation_arcsec": 0.09
+  },
+  {
+   "nom": "J120210.11+191723.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.42
+  },
+  {
+   "nom": "J120517.57-003217.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 1.05
+  },
+  {
+   "nom": "J121143.40+175245.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T9 (T8-T9)",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J121647.19+364310.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.14
+  },
+  {
+   "nom": "J122348.66+471512.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.47
+  },
+  {
+   "nom": "J122742.08+530309.2",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8 (T7-T8)",
+   "separation_arcsec": 0.07
+  },
+  {
+   "nom": "J122841.21+462741.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.87
+  },
+  {
+   "nom": "J122941.10+474840.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.36
+  },
+  {
+   "nom": "J123056.33-385422.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.02
+  },
+  {
+   "nom": "J124150.61-202824.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.03
+  },
+  {
+   "nom": "J124206.85+510713.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.94
+  },
+  {
+   "nom": "J125601.58+592005.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T9",
+   "separation_arcsec": 0.05
+  },
+  {
+   "nom": "J130625.92-183540.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 1.76
+  },
+  {
+   "nom": "J130710.33+414840.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T9",
+   "separation_arcsec": 0.04
+  },
+  {
+   "nom": "J132014.00+014440.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 1.42
+  },
+  {
+   "nom": "J132336.08+354549.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.37
+  },
+  {
+   "nom": "J132843.45+490255.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.09
+  },
+  {
+   "nom": "J132948.09-021346.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.14
+  },
+  {
+   "nom": "J132951.06+193803.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 1.68
+  },
+  {
+   "nom": "J133101.90+434445.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 1.02
+  },
+  {
+   "nom": "J133333.08-060328.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.34
+  },
+  {
+   "nom": "J134909.09-050056.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.89
+  },
+  {
+   "nom": "J135444.06-143818.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.56
+  },
+  {
+   "nom": "J135703.01-122136.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.61
+  },
+  {
+   "nom": "J140108.19-353449.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 1.23
+  },
+  {
+   "nom": "J140407.91+195727.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T9 (T9-Y0)",
+   "separation_arcsec": 0.11
+  },
+  {
+   "nom": "J141242.18-043411.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.97
+  },
+  {
+   "nom": "J141329.72-270845.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "SUDA (Tu et al. 2026, ApJ 1008, 250)",
+   "type_spherex": "L2.0:",
+   "separation_arcsec": 0.21
+  },
+  {
+   "nom": "J141750.27+072055.2",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T9",
+   "separation_arcsec": 0.11
+  },
+  {
+   "nom": "J142035.13-055050.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T4",
+   "separation_arcsec": 0.65
+  },
+  {
+   "nom": "J142114.60-050757.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T9",
+   "separation_arcsec": 0.09
+  },
+  {
+   "nom": "J142424.46+064130.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.26
+  },
+  {
+   "nom": "J142706.14-073328.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 1.27
+  },
+  {
+   "nom": "J143146.27+400248.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.93
+  },
+  {
+   "nom": "J143225.99+565825.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T9",
+   "separation_arcsec": 0.08
+  },
+  {
+   "nom": "J145042.88+675038.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 1.09
+  },
+  {
+   "nom": "J150017.33+394328.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.1
+  },
+  {
+   "nom": "J150654.72+580955.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T9",
+   "separation_arcsec": 0.08
+  },
+  {
+   "nom": "J151650.68+120153.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.04
+  },
+  {
+   "nom": "J152438.35+480424.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.41
+  },
+  {
+   "nom": "J152823.23+444135.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.19
+  },
+  {
+   "nom": "J153318.94+134637.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.15
+  },
+  {
+   "nom": "J153503.95-024709.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.07
+  },
+  {
+   "nom": "J153901.10+245941.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J154421.93-195453.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.11
+  },
+  {
+   "nom": "J155610.67+005215.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.84
+  },
+  {
+   "nom": "J160723.13+484925.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.14
+  },
+  {
+   "nom": "J161023.58+141113.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J162357.93+713035.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.2
+  },
+  {
+   "nom": "J162505.81-263539.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8 (T7-T8)",
+   "separation_arcsec": 0.07
+  },
+  {
+   "nom": "J162509.38-102829.6",
+   "echantillon": "W2-only 28 + L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "Y0",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J163646.80+243647.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 1.12
+  },
+  {
+   "nom": "J164027.04+251058.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.1
+  },
+  {
+   "nom": "J164910.25-265210.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "Y1",
+   "separation_arcsec": 0.07
+  },
+  {
+   "nom": "J165024.50+622752.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.47
+  },
+  {
+   "nom": "J165246.18+513903.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 1.21
+  },
+  {
+   "nom": "J165305.64+685231.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.76
+  },
+  {
+   "nom": "J170118.99+664230.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.09
+  },
+  {
+   "nom": "J171206.31+072415.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.1
+  },
+  {
+   "nom": "J171440.76-030553.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.4
+  },
+  {
+   "nom": "J171956.07+344214.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.49
+  },
+  {
+   "nom": "J173146.66+204150.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J173442.03+535006.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.07
+  },
+  {
+   "nom": "J174508.95+244417.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.06
+  },
+  {
+   "nom": "J175048.59+400236.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.88
+  },
+  {
+   "nom": "J175132.21+714158.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.03
+  },
+  {
+   "nom": "J181134.99+752144.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "Y1",
+   "separation_arcsec": 0.04
+  },
+  {
+   "nom": "J184446.23+321432.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.11
+  },
+  {
+   "nom": "J184657.52+322717.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.68
+  },
+  {
+   "nom": "J191157.58+585620.2",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T4",
+   "separation_arcsec": 0.07
+  },
+  {
+   "nom": "J191400.20+615931.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J193108.06+555515.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.08
+  },
+  {
+   "nom": "J194325.28-212243.1",
+   "echantillon": "W2-only 28 + L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "Y0",
+   "separation_arcsec": 0.08
+  },
+  {
+   "nom": "J194923.78+660509.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.4
+  },
+  {
+   "nom": "J201013.08-501407.2",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J201817.07-641941.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J202427.87-511719.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J204926.86+130705.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.3
+  },
+  {
+   "nom": "J205339.77-211406.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "Y0",
+   "separation_arcsec": 0.11
+  },
+  {
+   "nom": "J205703.10-261550.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T6 (T6-T7)",
+   "separation_arcsec": 0.06
+  },
+  {
+   "nom": "J205707.75-222635.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.51
+  },
+  {
+   "nom": "J210049.67+133502.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.56
+  },
+  {
+   "nom": "J212315.77+243947.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.35
+  },
+  {
+   "nom": "J212409.10-142554.2",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.11
+  },
+  {
+   "nom": "J212520.02-475447.0",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "Y1",
+   "separation_arcsec": 0.09
+  },
+  {
+   "nom": "J213346.54-362312.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.5
+  },
+  {
+   "nom": "J213527.74+794341.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.42
+  },
+  {
+   "nom": "J214059.16-362850.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 1.24
+  },
+  {
+   "nom": "J214923.94-530834.5",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.7
+  },
+  {
+   "nom": "J215005.16-814447.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7 (T6-T7)",
+   "separation_arcsec": 0.01
+  },
+  {
+   "nom": "J220056.77+255849.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.31
+  },
+  {
+   "nom": "J220544.94-125308.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T5",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J220705.28-520049.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.05
+  },
+  {
+   "nom": "J221047.23+220254.8",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.1
+  },
+  {
+   "nom": "J221713.26+174104.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "Y0",
+   "separation_arcsec": 0.01
+  },
+  {
+   "nom": "J223405.80+041910.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T9",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J223512.32-170049.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.45
+  },
+  {
+   "nom": "J223619.17-501604.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T9",
+   "separation_arcsec": 0.05
+  },
+  {
+   "nom": "J224158.81+350220.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.09
+  },
+  {
+   "nom": "J224251.18+461558.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T4",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J225453.17-115050.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T9 (T9-Y0)",
+   "separation_arcsec": 0.0
+  },
+  {
+   "nom": "J230026.33+302441.6",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.86
+  },
+  {
+   "nom": "J230706.80+395320.4",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 2.22
+  },
+  {
+   "nom": "J231734.20-334254.3",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.53
+  },
+  {
+   "nom": "J232159.22-365114.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T5",
+   "separation_arcsec": 1.1
+  },
+  {
+   "nom": "J232328.87-404802.7",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.95
+  },
+  {
+   "nom": "J233011.05-302933.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T8",
+   "separation_arcsec": 0.39
+  },
+  {
+   "nom": "J233602.08+392931.9",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.32
+  },
+  {
+   "nom": "J235246.56-552344.2",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda known_dwarfs (T5-Y littérature)",
+   "type_spherex": "T6",
+   "separation_arcsec": 0.22
+  },
+  {
+   "nom": "J235946.74-393520.1",
+   "echantillon": "L/T 3086 (3006 confirmées + 80 sans mouvement)",
+   "source": "Cepeda-Arroita & Rebolo 2026 (catalogue)",
+   "type_spherex": "T7",
+   "separation_arcsec": 0.08
+  }
+ ],
+ "lecture": "Les candidates recoupées dans les produits SPHEREx DR1 obtiennent un type spectral basse résolution SANS heure JWST : chaque recoupement retire ou reclasse une cible du budget Cycle 7 (l'exception documentée J162509 Y0-SPHEREx en faisait déjà partie). Les recoupements des naines connues testent la duplication du catalogue avec le catalogue des 3 006."
+}

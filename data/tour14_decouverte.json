@@ -1,0 +1,216 @@
+{
+ "date": "2026-12-16",
+ "vizier_cfa": {
+  "Schneider BYW": {
+   "erreur": "Table or Catalog not found: Motion-Confirmed  --POSTGRES MSG db=0 Report from: stdb_pg,     Status: STDB_ERR ERROR:  syn"
+  },
+  "Schneider AJ": {
+   "II/26A/catalog": "Narrow-band photometry of early-type stars (Morguleff+, 1975)     The catalogue (observations until 1973-October)"
+  },
+  "Backyard Worlds": {
+   "J/ApJ/889/176": "Very low-mass binaries with Gaia DR2 data (Faherty+, 2020)",
+   "J/ApJ/899/123": "Spitzer follow up of 95 brown dwarfs (Meisner+, 2020)",
+   "J/ApJ/923/48": "Discovery of an L dwarf co-moving BD+60 1417 (Faherty+, 2021)",
+   "J/ApJ/943/L16": "Keck/NIRES sp. of CWISE J050626.96+073842.4 (Schneider+, 2023)",
+   "J/ApJ/958/94": "Keck/NIRES spectrum for CWISE J105512.11+544328.3 (Robbins+, 2023)",
+   "J/ApJS/271/55": "A full-sky 20pc census of stars & BDs (Kirkpatrick+, 2024)",
+   "J/AJ/164/3": "34 Low-mass comoving systems astrometry using NSC DR2 (Kiwy+, 2022)",
+   "J/AJ/167/253": "89 new utlra cool dwarfs comoving companions (Rothermich+, 2024)",
+   "J/AJ/168/66": "NIR spectrum of the red L/T VHS J183135.58-551355.9 (Bickle+, 2024)",
+   "J/AJ/168/211": "Ultracool dwarf candidates from machine-learning (Brooks+, 2024)"
+  },
+  "Cepeda": {
+   "erreur": "Table or Catalog not found: Cepeda-Arroita  --POSTGRES MSG db=0 Report from: stdb_pg,     Status: STDB_ERR ERROR:  synta"
+  },
+  "Stepney Hidden Monsters": {
+   "J/A+A/712/A183": "Hidden Monsters with SPHEREx. I. (Stepney+, 2026)"
+  },
+  "Rustamkulov": {
+   "J/ApJ/940/L35": "HAT-P-18b JWST NIRISS transmission spectrum (Fu+, 2022)",
+   "J/AJ/167/64": "HD 136164 Ab IR spectrum with VLTI/GRAVITY (Balmer+, 2024)",
+   "J/AJ/168/231": "WASP-121b radial velocities from JWST NIRSpec (Sing+, 2024)",
+   "J/AJ/172/40": "POKEMON speckle survey of nearby M dwarfs. IV. DLC (Clark+, 2026)"
+  },
+  "SUDA atlas": {
+   "II/350": "VLT Survey Telescope ATLAS (Shanks+, 2015)",
+   "II/385": "VLT Survey Telescope ATLAS DR4 (Shanks+, 2025)",
+   "J/ApJS/265/61": "Empirical stellar sp. library from LAMOST (ATLAS) (Ji+, 2023)"
+  },
+  "Dominguez-Tagle": {
+   "J/A+A/711/A37": "Ultracool dwarfs in Euclid Deep Fields (Zerjal+, 2026)",
+   "J/A+A/713/A245": "Ultracool dwarfs in the Euclid Deep Fields (Mohandasan+, 2026)"
+  },
+  "Euclid DR1 UCD": {
+   "II/388": "Euclid final merged catalog. Q1 data release (Euclid Coll., 2025)",
+   "J/A+A/600/A110": "VIMOS Ultra Deep Survey (VUDS) DR1 (Tasca+, 2017)",
+   "J/A+A/703/A184": "GCs of dwarf galaxies in Perseus cluster (Saifollahi+, 2025)",
+   "J/A+A/711/A10": "Euclid (Q1). Census of dwarf galaxies (Euclid Coll., 2026)",
+   "J/A+A/711/A16": "X-ray point-like sources of Euclid (Q1) (Euclid Coll.+, 2026)",
+   "J/A+A/711/A20": "Galaxies of Euclid (Q1) (Euclid Coll.+, 2026)",
+   "J/A+A/711/A24": "Euclid Q1. Little red dots properties (Euclid Coll., 2026)",
+   "J/A+A/711/A38": "Euclid Q1. Photometric studies of known transients (Duffy+, 2026)",
+   "J/MNRAS/462/3146": "Herschel-ATLAS DR1 (HATLAS) (Valiante+, 2016)"
+  },
+  "Euclid Q1 UCD Zerjal": {
+   "J/A+A/711/A37": "Ultracool dwarfs in Euclid Deep Fields (Zerjal+, 2026)",
+   "J/A+A/713/A245": "Ultracool dwarfs in the Euclid Deep Fields (Mohandasan+, 2026)"
+  },
+  "Zhang Euclid UCD": {
+   "II/388": "Euclid final merged catalog. Q1 data release (Euclid Coll., 2025)",
+   "J/ApJS/159/41": "DEEP Groth Strip Survey. I. (Vogt+, 2005)",
+   "J/A+A/703/A184": "GCs of dwarf galaxies in Perseus cluster (Saifollahi+, 2025)",
+   "J/A+A/711/A10": "Euclid (Q1). Census of dwarf galaxies (Euclid Coll., 2026)",
+   "J/A+A/711/A16": "X-ray point-like sources of Euclid (Q1) (Euclid Coll.+, 2026)",
+   "J/A+A/711/A20": "Galaxies of Euclid (Q1) (Euclid Coll.+, 2026)",
+   "J/A+A/711/A24": "Euclid Q1. Little red dots properties (Euclid Coll., 2026)",
+   "J/A+A/711/A38": "Euclid Q1. Photometric studies of known transients (Duffy+, 2026)"
+  },
+  "AllWISE": {
+   "erreur": "(pipe) Request has been interrupted"
+  },
+  "CatWISE": {},
+  "unWISE": {},
+  "NEOWISE": {
+   "J/ApJ/741/68": "Main Belt asteroids with WISE/NEOWISE. I. (Masiero+, 2011)",
+   "J/ApJ/742/40": "Jovian Trojans asteroids with WISE/NEOWISE (Grav+, 2011)",
+   "J/ApJ/743/156": "NEOWISE observations of NEOs: preliminary results (Mainzer+, 2011)",
+   "J/ApJ/744/197": "WISE/NEOWISE observations of Hilda asteroids (Grav+, 2012)",
+   "J/ApJ/759/49": "Jovian Trojan asteroids with WISE/NEOWISE: taxonomy (Grav+, 2012)",
+   "J/ApJ/759/L8": "WISE/NEOWISE observations of main belt asteroids (Masiero+, 2012)",
+   "J/ApJ/760/L12": "WISE/NEOWISE NEOs preliminary thermal fits (Mainzer+, 2012)",
+   "J/ApJ/770/7": "WISE/NEOWISE Main Belt asteroids: family members (Masiero+, 2013)",
+   "J/ApJ/784/110": "NEOWISE observations of 105 near-Earth objects (Mainzer+, 2014)",
+   "J/ApJ/791/121": "NIR albedos of main-belt asteroids (Masiero+, 2014)",
+   "J/ApJ/792/30": "NEOWISE magnitudes for near-Earth objects (Mainzer+, 2014)",
+   "J/ApJ/814/117": "NEOWISE Reactivation mission: 1st yr data (Nugent+, 2015)",
+   "J/ApJ/817/112": "NEOWISE/AllWISE high proper motion objects (Schneider+, 2016)",
+   "J/ApJ/883/6": "AllWISE & NEOWISE LCs of Red MSX massive YSOs (Uchiyama+, 2019)",
+   "J/ApJ/920/132": "NEOWISE 6.5yr variability in YSOs (Park+, 2021)",
+   "J/ApJ/944/202": "Mid-IR observations of (704) Interamnia (Jiang+, 2023)",
+   "J/ApJS/264/38": "NEOWISE variability of Gaia Herbig Ae/Be & Be stars (Mei+, 2023)",
+   "J/ApJS/265/16": "Statistical study of NEOWISE 6.7GHz methanol masers (Song+, 2023)",
+   "J/ApJS/272/44": "NEOWISE variability analysis of ATLASGAL sources (Lu+, 2024)",
+   "J/A+A/603/A55": "WISE/NEOWISE Mars-crossing asteroids (Ali-Lagoa+, 2017)",
+   "J/A+A/656/A160": "Comet C/2020 F3 (NEOWISE) emission lines (Cambianica+, 2021)",
+   "J/A+A/668/A171": "Comet C/2020 F3 (NEOWISE) IRAM and NOEMA spectra (Biver+, 2022)",
+   "J/AJ/152/63": "NEOWISE reactivation mission: 2nd yr data (Nugent+, 2016)",
+   "J/AJ/154/53": "WISE/NEOWISE observations of comets (Bauer+, 2017)",
+   "J/AJ/154/168": "NEOWISE: thermal model fits for NEOs and MBAs (Masiero+, 2017)",
+   "J/AJ/156/60": "Thermal model fits for short-arc NEOs with NEOWISE (Masiero+, 2018)",
+   "J/AJ/158/182": "Discoveries from the NEOWISE proper motion survey (Greco+, 2019)",
+   "J/AJ/159/264": "Observation of 10 Vesta asteroids with WISE/NEOWISE (Jiang+, 2020)",
+   "J/AJ/168/122": "3.5yr monitoring of M17 SWex with JCMT & NEOWISE (Park+, 2024)",
+   "J/MNRAS/488/1282": "Variable dust emission by WC type Wolf-Rayets (Williams, 2019)"
+  }
+ },
+ "zenodo": {
+  "SUDA": [
+   {
+    "titre": "SPHEREx Ultracool Dwarf spectrophotometric Atlas (SUDA): Atmospheric and Fundamental Param",
+    "doi": "10.5281/zenodo.20659257",
+    "publie": "2026-06-12"
+   },
+   {
+    "titre": "The SPHEREx Photometry and Image Fitting Framework (SPIFF) Spectrophotometry Library",
+    "doi": "10.5281/zenodo.19051216",
+    "publie": "2026-04-25"
+   },
+   {
+    "titre": "SPExPI v1.0.0",
+    "doi": "10.5281/zenodo.20287823",
+    "publie": "2026-05-19"
+   },
+   {
+    "titre": "Data accompanying SPHEREx as a frontier for infrared transients: Classification of new Gal",
+    "doi": "10.5281/zenodo.18762027",
+    "publie": "2026-02-24"
+   },
+   {
+    "titre": "JWST color sequence of transiting exoplanets and directly imaged substellar objects",
+    "doi": "10.5281/zenodo.22101390",
+    "publie": "2026-08-25"
+   }
+  ],
+  "Rustamkulov": [
+   {
+    "titre": "rkiman/spherexminer: First release of spherexminer",
+    "doi": "10.5281/zenodo.25101326",
+    "publie": "2026-12-11"
+   },
+   {
+    "titre": "Data accompanying SPHEREx as a frontier for infrared transients: Classification of new Gal",
+    "doi": "10.5281/zenodo.18762027",
+    "publie": "2026-02-24"
+   },
+   {
+    "titre": "SPExPI v1.0.0",
+    "doi": "10.5281/zenodo.20287823",
+    "publie": "2026-05-19"
+   },
+   {
+    "titre": "SPHEREx Ultracool Dwarf spectrophotometric Atlas (SUDA): Atmospheric and Fundamental Param",
+    "doi": "10.5281/zenodo.20659257",
+    "publie": "2026-06-12"
+   },
+   {
+    "titre": "The SPHEREx Photometry and Image Fitting Framework (SPIFF) Spectrophotometry Library",
+    "doi": "10.5281/zenodo.19051216",
+    "publie": "2026-04-25"
+   }
+  ],
+  "Dominguez-Tagle": [
+   {
+    "titre": "Studying Ultracool Dwarfs with Updated ATMO Atmospheric Models",
+    "doi": "10.5281/zenodo.20596018",
+    "publie": "2026-06-08"
+   },
+   {
+    "titre": "Chemical Components Analysis of Atmospheres of Ultracool Objects using Laboratory Spectra",
+    "doi": "10.5281/zenodo.7534210",
+    "publie": "2021-11-01"
+   },
+   {
+    "titre": "Ultracool dwarf Science with MachIne LEarning (USMILE). I. Scalable Tree-Based Models for ",
+    "doi": "10.5281/zenodo.17380365",
+    "publie": "2025-10-17"
+   },
+   {
+    "titre": "Synthetic JWST NIRCam, Euclid NISP, and Roman WFI Near-Infrared Photometry for 800+ Ultrac",
+    "doi": "10.5281/zenodo.11199779",
+    "publie": "2024-05-15"
+   },
+   {
+    "titre": "The SPHEREx Photometry and Image Fitting Framework (SPIFF) Spectrophotometry Library",
+    "doi": "10.5281/zenodo.19051216",
+    "publie": "2026-04-25"
+   }
+  ],
+  "Cepeda": [
+   {
+    "titre": "From White to Brown and Banded - Dwarfs and their Atmospheres",
+    "doi": "10.5281/zenodo.1054558",
+    "publie": "2017-11-18"
+   },
+   {
+    "titre": "NOIRLab Launches Cool Neighbors Citizen Science Project",
+    "doi": "10.5281/zenodo.10535715",
+    "publie": "2024-01"
+   },
+   {
+    "titre": "Compilation of Photometric Measurements for T- and Y-Type Brown Dwarfs",
+    "doi": "10.3847/1538-4357/adf21f",
+    "publie": "2025-09-22"
+   },
+   {
+    "titre": "W0830: an extremely cold, missing-link planetary-mass object at the low-mass end of the IM",
+    "doi": "10.5281/zenodo.4567571",
+    "publie": "2021-02-26"
+   },
+   {
+    "titre": "HN Peg B: The Most Comprehensive Spectral Energy Distribution of a Moderately Young L/T-Tr",
+    "doi": "10.5281/zenodo.4566824",
+    "publie": "2021-02-26"
+   }
+  ]
+ }
+}

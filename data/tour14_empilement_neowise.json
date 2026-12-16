@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-16",
+ "action": "P4 différée au 13e tour — empilement NEOWISE à deux époques (AllWISE + CatWISE)",
+ "acces": "IRSA (base single-exposure NEOWISE-R 2014-2024) et unwise.me muets depuis l'environnement (rapport § 10.4) : la pile multi-époques complète reste à faire quand IRSA répondra. Exécuté : les deux époques WISE de VizieR — AllWISE II/328 (2010,66) contre CatWISE2020 (2015,40) déjà en table.",
+ "methode": {
+  "rayon_cone_arcsec": 12.0,
+  "epoque_allwise": 2010.66,
+  "epoque_catwise": 2015.4,
+  "propagation": "positions Table 1 reculées de 2015,40 à 2010,66 (PM Table 1)"
+ },
+ "echantillon": {
+  "n": 163,
+  "w2_only": 28,
+  "metallicite": 15,
+  "top120": 120
+ },
+ "resultats": {
+  "detectees_allwise_fiables_le_2.5s": 129,
+  "voisins_de_fond_exclus": 22,
+  "w2_only_detectees": 8,
+  "w2_only_detectees_liste": [
+   "J010951.45+061301.3",
+   "J011840.00-385342.5",
+   "J014622.57+040639.2",
+   "J024615.03-462648.5",
+   "J031957.40+121222.7",
+   "J065229.89-595729.9",
+   "J133303.32+195354.2",
+   "J181011.19+654319.0"
+  ],
+  "delta_w2_median": -0.03,
+  "delta_w2_mad": 0.04,
+  "delta_w2_max_abs": 1.16
+ },
+ "cas_particuliers": {
+  "j181011": "détectée à l'époque 2010,66 à 0,56 arcsec de la position reculée par PM (W2 17,15 Véga contre 16,92 CatWISE, ΔW2 +0,23) - ancre précoce indépendante du mover, sans variabilité notable",
+  "j194046_j195303": "non détectées à l'époque 2010,66 (les entrées à 11,7 et 11,8 arcsec sont des voisins de fond) - cohérent avec leur W2 16,3-16,6 proche de la limite AllWISE"
+ },
+ "lecture": "Deuxième époque WISE gratuite pour 129 candidates prioritaires. Les W2-only détectées à l'époque 2010,66 gagnent une ancre photométrique précoce ; la position du voisin AllWISE à moins de 1 arcsec de la position reculée par nos PM confirme le mouvement indépendamment. ATTENTION : les colonnes pmRA/pmDE d'AllWISE sont NON FIABLES pour ces sources faibles et bougées (valeurs 0,8-3,7 arcsec/an absurdes, PSF étalée) — le test astrométrique valable est la cohérence position/PM, pas le PM AllWISE. Les non-détectées attendent l'heure IRSA. La distribution des ΔW2 AllWISE-CatWISE borne la variabilité de l'échantillon entre les deux époques."
+}
