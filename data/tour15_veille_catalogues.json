@@ -1,0 +1,166 @@
+{
+ "date": "2026-12-16",
+ "tour": 15,
+ "vizier_cfa": {
+  "Dominguez-Tagle": {
+   "J/A+A/711/A37": "Ultracool dwarfs in Euclid Deep Fields (Zerjal+, 2026)",
+   "J/A+A/713/A245": "Ultracool dwarfs in the Euclid Deep Fields (Mohandasan+, 2026)"
+  },
+  "Euclid Q2": {
+   "II/388": "Euclid final merged catalog. Q1 data release (Euclid Coll., 2025)",
+   "J/A+A/703/A184": "GCs of dwarf galaxies in Perseus cluster (Saifollahi+, 2025)",
+   "J/A+A/711/A10": "Euclid (Q1). Census of dwarf galaxies (Euclid Coll., 2026)",
+   "J/A+A/711/A16": "X-ray point-like sources of Euclid (Q1) (Euclid Coll.+, 2026)",
+   "J/A+A/711/A20": "Galaxies of Euclid (Q1) (Euclid Coll.+, 2026)",
+   "J/A+A/711/A24": "Euclid Q1. Little red dots properties (Euclid Coll., 2026)",
+   "J/A+A/711/A38": "Euclid Q1. Photometric studies of known transients (Duffy+, 2026)"
+  },
+  "Euclid DR1 Foundation": {
+   "II/388": "Euclid final merged catalog. Q1 data release (Euclid Coll., 2025)",
+   "J/A+A/600/A110": "VIMOS Ultra Deep Survey (VUDS) DR1 (Tasca+, 2017)",
+   "J/A+A/703/A184": "GCs of dwarf galaxies in Perseus cluster (Saifollahi+, 2025)",
+   "J/A+A/711/A10": "Euclid (Q1). Census of dwarf galaxies (Euclid Coll., 2026)",
+   "J/A+A/711/A16": "X-ray point-like sources of Euclid (Q1) (Euclid Coll.+, 2026)",
+   "J/A+A/711/A20": "Galaxies of Euclid (Q1) (Euclid Coll.+, 2026)",
+   "J/A+A/711/A24": "Euclid Q1. Little red dots properties (Euclid Coll., 2026)",
+   "J/A+A/711/A38": "Euclid Q1. Photometric studies of known transients (Duffy+, 2026)",
+   "J/MNRAS/462/3146": "Herschel-ATLAS DR1 (HATLAS) (Valiante+, 2016)"
+  },
+  "Euclid deep field ultracool": {
+   "II/388": "Euclid final merged catalog. Q1 data release (Euclid Coll., 2025)",
+   "J/ApJS/159/41": "DEEP Groth Strip Survey. I. (Vogt+, 2005)",
+   "J/A+A/703/A184": "GCs of dwarf galaxies in Perseus cluster (Saifollahi+, 2025)",
+   "J/A+A/711/A10": "Euclid (Q1). Census of dwarf galaxies (Euclid Coll., 2026)",
+   "J/A+A/711/A16": "X-ray point-like sources of Euclid (Q1) (Euclid Coll.+, 2026)",
+   "J/A+A/711/A20": "Galaxies of Euclid (Q1) (Euclid Coll.+, 2026)",
+   "J/A+A/711/A24": "Euclid Q1. Little red dots properties (Euclid Coll., 2026)",
+   "J/A+A/711/A38": "Euclid Q1. Photometric studies of known transients (Duffy+, 2026)"
+  },
+  "SPHEREx DR1": {
+   "J/A+A/600/A110": "VIMOS Ultra Deep Survey (VUDS) DR1 (Tasca+, 2017)",
+   "J/MNRAS/462/3146": "Herschel-ATLAS DR1 (HATLAS) (Valiante+, 2016)"
+  },
+  "Euclid DR1": {
+   "II/388": "Euclid final merged catalog. Q1 data release (Euclid Coll., 2025)",
+   "J/A+A/600/A110": "VIMOS Ultra Deep Survey (VUDS) DR1 (Tasca+, 2017)",
+   "J/A+A/703/A184": "GCs of dwarf galaxies in Perseus cluster (Saifollahi+, 2025)",
+   "J/A+A/711/A10": "Euclid (Q1). Census of dwarf galaxies (Euclid Coll., 2026)",
+   "J/A+A/711/A16": "X-ray point-like sources of Euclid (Q1) (Euclid Coll.+, 2026)",
+   "J/A+A/711/A20": "Galaxies of Euclid (Q1) (Euclid Coll.+, 2026)",
+   "J/A+A/711/A24": "Euclid Q1. Little red dots properties (Euclid Coll., 2026)",
+   "J/A+A/711/A38": "Euclid Q1. Photometric studies of known transients (Duffy+, 2026)",
+   "J/MNRAS/462/3146": "Herschel-ATLAS DR1 (HATLAS) (Valiante+, 2016)"
+  },
+  "ultracool dwarf spectroscopy": {
+   "J/ApJS/274/40": "The BDKP. VI. Radial & rot. vel. from APOGEE (Hsu+, 2024)",
+   "J/A+A/660/A38": "Ultracool dwarfs with spectra in LAMOST DR7 (Wang+, 2022)",
+   "J/AJ/136/1290": "Ultracool dwarfs from the 2MASS (Reid+, 2008)"
+  }
+ },
+ "zenodo": {
+  "dominguez_tagle": {
+   "status": 200,
+   "hits": [
+    {
+     "doi": "10.5281/zenodo.24481419",
+     "titre": "Probing Substellar Formation in a Feedback-Dominated Environment with Euclid",
+     "publie": "2026-11-23"
+    },
+    {
+     "doi": "10.5281/zenodo.6962237",
+     "titre": "Unveiling the host extinction of type Ia supernovae with NOTCam",
+     "publie": "2022-08-04"
+    },
+    {
+     "doi": "10.5281/zenodo.20596018",
+     "titre": "Studying Ultracool Dwarfs with Updated ATMO Atmospheric Models",
+     "publie": "2026-06-08"
+    }
+   ]
+  },
+  "euclid_dr1_ucd": {
+   "status": 200,
+   "hits": [
+    {
+     "doi": "10.5281/zenodo.25244354",
+     "titre": "Six Ultracool Dwarf Candidates from ESA Euclid DR1 and CatWISE2020",
+     "publie": "2026-12-15"
+    }
+   ]
+  },
+  "euclid_dr1_spec": {
+   "status": 200,
+   "hits": [
+    {
+     "doi": "10.5281/zenodo.24026690",
+     "titre": "From DESI to Euclid: A Generative Bridge to Improve Measurements of Galaxy Structure — Selected Regi",
+     "publie": "2026-11-07"
+    },
+    {
+     "doi": "10.5281/zenodo.24026686",
+     "titre": "From DESI to Euclid: A Generative Bridge to Improve Measurements of Galaxy Structure — Selected Regi",
+     "publie": "2026-11-07"
+    },
+    {
+     "doi": "10.5281/zenodo.24026684",
+     "titre": "From DESI to Euclid: A Generative Bridge to Improve Measurements of Galaxy Structure — Selected Regi",
+     "publie": "2026-11-07"
+    },
+    {
+     "doi": "10.5281/zenodo.24026682",
+     "titre": "From DESI to Euclid: A Generative Bridge to Improve Measurements of Galaxy Structure — Selected Regi",
+     "publie": "2026-11-07"
+    },
+    {
+     "doi": "10.5281/zenodo.24026688",
+     "titre": "From DESI to Euclid: A Generative Bridge to Improve Measurements of Galaxy Structure — Selected Regi",
+     "publie": "2026-11-07"
+    }
+   ]
+  },
+  "spherex_dr1_ucd": {
+   "status": 200,
+   "hits": []
+  },
+  "euclid_q2": {
+   "status": 200,
+   "hits": [
+    {
+     "doi": "10.5281/zenodo.17087034",
+     "titre": "Catalogue of Galaxy Merger Classification from the Euclid Quick Data Release (Q1)",
+     "publie": "2025-09-09"
+    },
+    {
+     "doi": "10.5281/zenodo.15025832",
+     "titre": "Euclid Quick Data Release (Q1): The Strong Lensing Discovery Engine",
+     "publie": "2025-03-19"
+    },
+    {
+     "doi": "10.5281/zenodo.17425610",
+     "titre": "The Strong Lensing Discovery Engine - Q1 missed targets",
+     "publie": "2025-10-23"
+    },
+    {
+     "doi": "10.5281/zenodo.15106473",
+     "titre": "Euclid Quick Data Release (Q1): First visual morphology catalogue",
+     "publie": "2025-03-19"
+    },
+    {
+     "doi": "10.5281/zenodo.17380365",
+     "titre": "Ultracool dwarf Science with MachIne LEarning (USMILE). I. Scalable Tree-Based Models for Photometri",
+     "publie": "2025-10-17"
+    }
+   ]
+  },
+  "euclid_q2_cat": {
+   "status": 200,
+   "hits": [
+    {
+     "doi": "10.5281/zenodo.17539180",
+     "titre": "ΘTHEORY: THE COMPLETE UNCENSORED SCIENTIFIC VALIDATION",
+     "publie": "2025-11-06"
+    }
+   ]
+  }
+ }
+}

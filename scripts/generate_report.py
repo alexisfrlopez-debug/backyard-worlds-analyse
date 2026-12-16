@@ -6,6 +6,7 @@ Sortie intermediaire : data/rapport_body.pdf
 import hashlib
 import json
 import os
+import re
 import sys
 
 import pandas as pd
@@ -208,9 +209,18 @@ FIG_NO = {'count': 0}
 
 
 def figure(story, png, caption, max_h=292):
+    """Le numéro affiché est celui du préfixe du fichier PNG (01_.., 12b_..) —
+    le même que toutes les références croisées du projet (journaux, figures,
+    préambule). Réparation du 15ᵉ tour : les trois dernières figures des tours
+    précédents affichaient un double numérotage (« Figure 17 — Figure 16 — … »)
+    parce que leurs légendes portaient un préfixe manuel en plus du compteur."""
+    m = re.match(r"^(\d+[bc]?)_", png)
+    num = m.group(1) if m else str(FIG_NO['count'] + 1)
+    if num.isdigit():
+        num = num.lstrip('0') or '0'
     FIG_NO['count'] += 1
     img = embed_image(os.path.join(FIG, png), AVAIL_W, max_h)
-    cap = Paragraph(f'Figure {FIG_NO["count"]} — {caption}', S['caption'])
+    cap = Paragraph(f'Figure {num} — {caption}', S['caption'])
     story.append(Spacer(1, 14))
     story.append(KeepTogether([img, Spacer(1, 7), cap]))
     story.append(Spacer(1, 16))
@@ -330,7 +340,7 @@ DISC_LINES = [
     "2026 et des sources en ligne citées en références. L'intégralité de la "
     "chaîne de traitement est reproductible (scripts et données diffusés avec "
     "le rapport, dépôt Zenodo et GitHub publics). Le présent tour de révision "
-    "(n° 14) intègre le recoupement Gaia DR4 (§ 10.4-10.5), les évaluations "
+    "(n° 15) intègre le recoupement Gaia DR4 (§ 10.4-10.5), les évaluations "
     "externes des 14 et 15 décembre et leurs corrections : qualification "
     "Medium/Large du budget JWST (75 h n'est pas un plafond mais une frontière "
     "de catégorie), contrôle de cohérence ETC reprisé (§ préparation), nature "
@@ -354,7 +364,14 @@ DISC_LINES = [
      "cible, calibration du rendement publiée (fiabilité + validation croisée, "
      "fig. 17), P(Y) par candidate régénérés (dérive du 9ᵉ tour corrigée), "
      "courriel de coordination à l'équipe Backyard Worlds, protocole "
-     "d'anonymisation et plan de réduction/retrieval (§ 10.9). "
+     "d'anonymisation et plan de réduction/retrieval (§ 10.9) — et, propres au "
+     "15ᵉ tour : re-sondage des portes des empilements (les catalogues Euclid "
+     "DR1 MER Wide/Deep, les spectres SPHEREx DR1+QR3 au niveau des trames et "
+     "le catalogue unTimely sont désormais publics sur IRSA avec DOI), veille "
+     "interceptant le dépôt indépendant Essai (2026) — six UCD Euclid DR1 × "
+     "CatWISE2020 recoupées 0/6 contre nos 3 086 et 0/6 contre tous les "
+     "catalogues publics — et traque toujours vaine du catalogue "
+     "Dominguez-Tagle+ 2026 (§ 10.12). "
     "<b>Auteur responsable : Alexis Lopez.</b>",
 ]
 disc_inner = Table(
@@ -1366,7 +1383,7 @@ para(story,
      "contre L6 en phototype, n = 1) pointant dans le sens de la lecture "
      "sous-naine.")
 figure(story, '16_hierarchique_dr4.png',
-       "Figure 16 — Modèle hiérarchique bayésien du rapport "
+       "Modèle hiérarchique bayésien du rapport "
        "d<sub>phot</sub>/d<sub>Gaia</sub> (tour 12) : données et modèle à deux "
        "régimes ajusté, posterior de la cassure, amplitude réconciliée. Les "
        "erreurs de parallaxe sont propagées par construction ; le seuil fixe "
@@ -1413,7 +1430,7 @@ para(story,
      "(1 [0-3] Y attendues sur le trio le plus rouge), plus « course à la "
      "priorité ».")
 figure(story, '17_calibration_rendement.png',
-       "Figure 17 — Calibration publiée du modèle de rendement Y (tour 12) : "
+       "Calibration publiée du modèle de rendement Y (tour 12) : "
        "diagramme de fiabilité sur l'étalon-or Cepeda-Arroita & Rebolo 2026, "
        "validation croisée 5-folds (AUC hors échantillon 0,916), sigmoïde "
        "recalibrée et 28 candidates. L'ancien modèle (tour 9) surtestimait "
@@ -1636,7 +1653,7 @@ para(story,
      "pmRA/pmDE d'AllWISE sont non fiables pour ces sources faibles et mobiles (PSF "
      "étalée) : le test valable est la cohérence position/PM, qui passe.")
 figure(story, "18_empilements_science_gratuite.png",
-       "Figure 18 — Les trois empilements « science gratuite » du 16/12/2026 : (A) les "
+       "Les trois empilements « science gratuite » du 16/12/2026 : (A) les "
        "123 types SPHEREx gratuits contre les phototypes du projet ; (B) la contrepartie "
        "Euclid Q1 de J181011 face aux gabarits T9 et Y0-Y1 ; (C) la stabilité ΔW2 des deux "
        "époques WISE. Détails et méthodes : journal_empilements_science_gratuite_2026-12-16.pdf.")
@@ -1650,6 +1667,65 @@ para(story,
      "byw_spherex_dr1_empilement.csv, byw_euclid_q1_empilement.csv, "
      "byw_allwise_empilement.csv, les 123 spectres SPHEREx, figure 18, scripts "
      "tour14_*.py (sondes, empilements, figure) et JSON data/tour14_*.json.")
+
+# ================================================================ 10.12
+sous_titre(story, '10.12 Quinzième session : les suites des empilements — re-sondage et veille')
+para(story,
+     "Les suites inscrites au journal du 14ᵉ tour — re-sonder IRSA (pile NEOWISE "
+     "2014-2024), l'archive Euclid ESA (champs EDF-S/EDF-F) et la sortie du "
+     "catalogue spectroscopique DR1 de Dominguez-Tagle et al. (2026) — sont exécutées "
+     "le même 16 décembre 2026. Le re-sondage utilise cette fois de vraies requêtes "
+     "ADQL en POST : le « muet » du 14ᵉ tour sur l'archive Euclid ESA était la "
+     "réponse normale (404) d'un serveur TAP à un GET sans paramètres — la porte "
+     "n'était pas muette, elle avait migré vers le portail COSMOS et l'Euclid Data "
+     "Space (accès sur compte). IRSA, lui, reste injoignable depuis l'environnement "
+     "d'analyse (DNS résolu, connexion TCP filtrée : contrainte d'environnement, "
+     "§ 10.4), et le miroir VizieR de CfA n'a ingéré aucun catalogue UCD nouveau. "
+     "Mais la veille établit un fait qui change la donne : <b>les produits attendus "
+     "sont désormais publics sur IRSA</b> — catalogues Euclid DR1 MER Wide et Deep "
+     "Survey (DOI 10.26131/IRSA673 et 10.26131/IRSA675), spectres SPHEREx DR1 et "
+     "QR3 au niveau des trames (10.26131/IRSA678 et 10.26131/IRSA662), catalogue "
+     "unTimely 2010-2020 (10.26131/IRSA580). Les trois suites différées ne "
+     "dépendent plus d'aucune livraison à venir : seulement d'un environnement "
+     "joignant IRSA.")
+para(story,
+     "<b>La veille intercepte un concurrent daté.</b> Le dépôt indépendant Essai "
+     "(2026) — « Six Ultracool Dwarf Candidates from ESA Euclid DR1 and "
+     "CatWISE2020 », DOI 10.5281/zenodo.25244354, publié le 15/12/2026 — tire six "
+     "candidates UCD du catalogue MER Wide d'Euclid DR1 (~2 052 deg²) recoupées à "
+     "CatWISE2020, avec spectres SPHEREx regroupés et contrôle T7 publié. Le "
+     "recoupement du projet (byw_essai2026_recoupement.csv, rejouable) vérifie "
+     "ces six candidates contre notre table et quatre catalogues publics de "
+     "référence : <b>0/6</b> dans nos 3 086 — donc aussi dans les 28 W2-only, les "
+     "15 métallicité, le top-120 et les 62 de l'empreinte Q1 —, <b>0/6</b> dans "
+     "Cepeda-Arroita & Rebolo (recherche et naines connues), SUDA et UltracoolSheet "
+     "v2.1.0, l'entrée la plus proche étant à 229 secondes d'arc : nos files restent "
+     "inviolées, et la revendication de nouveauté de l'auteur tient contre tous nos "
+     "jeux. L'espace des paramètres qu'il mine (W2 16,4-17,2 ; mouvements propres "
+     "80-236 mas/an) est exactement celui de notre file Y : l'argument DDT « fenêtre "
+     "qui se referme » (§ 10.7, § 10.11) gagne sa preuve datée qu'un chercheur "
+     "indépendant publie déjà dans cette fenêtre, au rythme d'une note RNAAS.")
+para(story,
+     "Le catalogue spectroscopique DR1 de Dominguez-Tagle et al. (2026, "
+     "arXiv:2611.35138) reste introuvable au 16/12/2026 (VizieR, Zenodo et arXiv "
+     "vérifiés) ; la veille rapporte deux dépôts adjacents de la même équipe, sans "
+     "catalogues (Tsilia et al. 23/11/2026 — IMF substellaire de la nébuleuse de la "
+     "Tête de Cheval, DOI 10.5281/zenodo.24481419 ; Sedighi et al. 08/06/2026 — "
+     "grille ATMO2020 étendue, DOI 10.5281/zenodo.20596018, affiche seulement), et "
+     "la table d'association SIR d'IRSA (euclid.objectid_spectrafile_association_dr1) "
+     "offre une voie de reconstitution indépendante des spectres DR1. La recette de "
+     "la prochaine session est consignée au journal : rejouer l'empilement Euclid sur "
+     "le MER Deep/Wide (les 59 candidates EDF-S/EDF-F), empiler les époques unTimely "
+     "sur les 163 cibles prioritaires, re-valider les 12 Y0/Y1 sur les trames "
+     "DR1+QR3. Fichiers : journal_suites_empilements_2026-12-16.pdf, "
+     "byw_essai2026_recoupement.csv, figure 19, scripts tour15_*.py et JSON "
+     "data/tour15_*.json.")
+figure(story, "19_suites_veille.png",
+       "Les suites du 16/12/2026 (15ᵉ session) : (A) les 6 candidates "
+       "d'Essai (2026) sont absentes de nos 3 086 candidates comme des 62 de "
+       "l'empreinte Q1 — échantillons disjoints sur le ciel et dans les listes ; "
+       "(B) elles minent la même fenêtre W2 × mouvement propre que nos 28 W2-only. "
+       "Détails : journal_suites_empilements_2026-12-16.pdf.")
 
 # ================================================================ References
 chapter(story, 'Références')
@@ -1718,6 +1794,21 @@ refs = [
     "T5-Y : 452 nouvelles naines T et Y, 296 confirmations spectroscopiques, dont "
     "4 candidates du dossier (3 W2-only : J010951 T8, J162509 Y0, J194325 Y0 ; "
     "1 sous-naine : J101655 T8) (vérifié en ligne le 15/12/2026 ; ajout du 10ᵉ tour).",
+    "Essai, Y., 2026, « Six Ultracool Dwarf Candidates from ESA Euclid DR1 and "
+    "CatWISE2020 », dépôt Zenodo DOI 10.5281/zenodo.25244354 (publié le "
+    "15/12/2026, auteur indépendant, tables dérivées CC BY 4.0) — six UCD du "
+    "catalogue MER Wide d'Euclid DR1 recoupées 0/6 contre la table du projet et "
+    "0/6 contre Cepeda, SUDA et l'UltracoolSheet : aucune préemption, preuve "
+    "datée que la fenêtre de nouveauté est activement minée (ajout du 15ᵉ tour).",
+    "Meisner, A. M., Caselden, D., Schlafly, E. F., & Kiwy, A., 2023, « The "
+    "unTimely Catalog », <i>Astronomical Journal</i>, 165, 36 — photométrie WISE "
+    "par époque 2010-2020, IRSA DOI 10.26131/IRSA580 ; porte publique de la pile "
+    "NEOWISE multi-époques différée au journal (ajout du 15ᵉ tour).",
+    "Aussel, E., et al. (Euclid Collaboration), 2026, catalogues Euclid DR1 MER "
+    "Wide Survey et MER Deep Survey servis par IRSA — DOI 10.26131/IRSA673 et "
+    "10.26131/IRSA675, DOI ESA 10.57780/esa-d079c51, arXiv:2611.16510 ; avec les "
+    "spectres SPHEREx DR1 et QR3 (10.26131/IRSA678, 10.26131/IRSA662) — portes "
+    "publiques des suites différées des empilements (ajout du 15ᵉ tour).",
     "Dominguez-Tagle, C., Muñoz Torres, S., Sedighi, N., Žerjal, M., et al., 2026, "
     "« Euclid DR1 Legacy Science on Ultracool Dwarfs: Search, Classify and Analyze "
     "L-, T- and Y-type Objects », arXiv:2611.35138 — plus de 760 UCD confirmés "

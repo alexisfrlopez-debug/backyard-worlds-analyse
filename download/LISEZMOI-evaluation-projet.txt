@@ -45,6 +45,29 @@ Cepeda-Arroita & Rebolo (Zenodo 10.5281/zenodo.24527431), SUDA (Tu et al.
    fiables, 8 W2-only ancrées à 2010,66, ΔW2 médiane -0,03 (flux
    calmes). Personne n'a préempté la science JWST : cap maintenu.
 
+0ter. journal_suites_empilements_2026-12-16.pdf
+   Journal de la 15e session (16/12/2026) : suites des empilements,
+   exécution des « limites inscrites au journal » du 14e tour.
+   Re-sondage par vraies requetes ADQL : IRSA toujours filtre par
+   l'environnement (DNS resolu, TCP en timeout), l'archive Euclid ESA
+   a migre (COSMOS + Euclid Data Space sur compte), mais la veille
+   etablit que les produits attendus sont desormais PUBLICS sur IRSA
+   (Euclid DR1 MER Wide 10.26131/IRSA673 / MER Deep 10.26131/IRSA675,
+   spectres SPHEREx DR1+QR3 10.26131/IRSA678 et 662, unTimely
+   10.26131/IRSA580) — la contrainte est desormais l'environnement,
+   pas la disponibilite. Veille : le depot independant Essai (2026,
+   DOI 10.5281/zenodo.25244354, publie le 15/12/2026) livre six UCD
+   Euclid DR1 x CatWISE2020 x SPHEREx — recoupees 0/6 contre nos
+   3 086 candidates et 0/6 contre Cepeda, SUDA et l'UltracoolSheet
+   (plus proche entree 229,4") : aucune de nos cibles n'est
+   preemptee, et la preuve est faite que la fenetre de nouveaute
+   (W2 16,4-17,2 ; pm 80-236 mas/an) est deja activement minee —
+   argument DDT renforce par un exemple date. Dominguez-Tagle+
+   2026 : catalogue toujours non depose (VizieR/Zenodo/arXiv
+   verifies). Rapport 38 pages avec le nouveau § 10.12 et la
+   figure 19 ; legendes des figures 16-18 reparees (double
+   numerotage herite du 12e tour).
+
 1. draft_note_rnaas_gaia_dr4_en.pdf
    Note RNAAS sur le recoupement Gaia DR4 (anglais, 3 p., ~1 470-1 500
    mots selon compteur, résumé 146) : 120 parallaxes significatives,

@@ -1,0 +1,7 @@
+﻿nom,tier_essai,spt_essai,w2_vega,j_moins_w2,pm_mas_an,teff_k,d_evol_pc,dans_liste_byw,sep_cepeda_recherche,match_cepeda_recherche,sep_cepeda_connus,match_cepeda_connus,sep_suda,match_suda,sep_ucs_v2_1,match_ucs_v2_1
+CWISE J183251.18+663630.0,Tier1_SPHEREx_Pass,T9,16.94,5.67,192.7,600,45.4,non,3437.78,,12579.03,,29073.97,,12467.2,
+CWISE J044934.94-203248.3,Tier1_SPHEREx_Pass,T8,16.44,4.42,235.6,700,34.2,non,18537.61,,3477.16,,3462.47,,3462.47,
+CWISE J172030.41+615258.4,Tier1_SPHEREx_Pass,T7,17.23,4.16,176.9,900,84.3,non,10993.95,,1991.25,,21926.35,,229.37,
+CWISE J053252.07-465815.9,Tier1b_Marginal,T6.5,16.78,3.89,99.9,1100,93.5,non,1962.97,,22515.38,,39813.61,,58276.59,
+CWISE J094834.98+692622.4,Tier2_Below_Threshold,T9.5--Y0,16.42,6.11,80.9,500,22.0,non,13792.67,,17635.53,,65766.26,,8979.81,
+CWISE J041959.25-423938.1,Tier2_Below_Threshold,T7.5,16.51,4.85,181.5,800,50.5,non,9486.68,,17009.72,,3511.15,,53333.45,

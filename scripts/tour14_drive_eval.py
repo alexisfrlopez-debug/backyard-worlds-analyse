@@ -84,5 +84,7 @@ sync(remote_parent, FOLDER_PARENT, 'scripts_byw.zip',
      f'{ROOT}/work/scripts_byw.zip', 'parent/scripts_byw.zip')
 sync(remote_parent, FOLDER_PARENT, 'backyard_worlds_analyse_tour14.zip',
      f'{ROOT}/backyard_worlds_analyse_tour14.zip', 'parent/archive_tour14')
+sync(remote_parent, FOLDER_PARENT, 'byw_spherex_spectres_recoupes.zip',
+     f'{ROOT}/work/byw_spherex_spectres_recoupes.zip', 'parent/spectres_spherex')
 
 print('sync tour 14 terminée')

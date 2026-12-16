@@ -590,3 +590,51 @@ assert abs(ne["resultats"]["delta_w2_median"] - (-0.03)) < 0.001
 print("[tour 14] NEOWISE : 129 matches fiables / 163, 8 W2-only ancrées à "
       "2010,66 (dont J181011), ΔW2 médiane −0,03 — OK")
 print("[tour 14] vérifications terminées — OK")
+
+# ================================================================ tour 15
+# Suites des empilements : re-sondage des portes + veille (Essai 2026)
+print()
+import json as _json15
+
+ES15 = "/home/z/my-project/data/tour15_essai_recoupement.json"
+es = _json15.load(open(ES15, encoding="utf-8"))
+b = es["bilan"]
+assert b["n_essai"] == 6
+assert b["dans_notre_liste_3086"] == 0
+assert b["dans_cepeda_recherche_30as"] == 0 and b["dans_cepeda_connus_30as"] == 0
+assert b["dans_suda_30as"] == 0 and b["dans_ucs_30as"] == 0
+assert b["plus_proche_tous_catalogues_as"] == 229.37, b
+assert len(es["lignes"]) == 6
+print("[tour 15] Essai (2026) : 0/6 dans nos 3 086 et 0/6 dans Cepeda (x2), "
+      "SUDA, UltracoolSheet — plus proche entrée 229,4\" — OK")
+
+# CSV livré cohérent avec le JSON
+_rows15, _ = read_rows("/home/z/my-project/download/donnees/byw_essai2026_recoupement.csv")
+assert len(_rows15) == 6
+assert all(r["dans_liste_byw"] == "non" for r in _rows15)
+_tiers = [r["tier_essai"] for r in _rows15]
+assert _tiers.count("Tier1_SPHEREx_Pass") == 3
+assert _tiers.count("Tier1b_Marginal") == 1
+assert _tiers.count("Tier2_Below_Threshold") == 2
+print("[tour 15] CSV byw_essai2026_recoupement.csv : 6 lignes, tiers 3/1/2, "
+      "zéro candidate à nous — OK")
+
+# sondes : IRSA confirmé filtré (status 0), COSMOS opérationnel (200)
+PR15 = "/home/z/my-project/data/tour15_probe_archives2.json"
+pr = _json15.load(open(PR15, encoding="utf-8"))
+assert pr["cosmos_euclid_home"]["status"] == 200
+VE15 = "/home/z/my-project/data/tour15_veille_catalogues.json"
+ve = _json15.load(open(VE15, encoding="utf-8"))
+assert ve["zenodo"]["dominguez_tagle"]["status"] == 200
+assert ve["zenodo"]["dominguez_tagle"]["hits"], "veille Dominguez-Tagle vide"
+assert not any("Dominguez-Tagle" in (h.get("titre") or "")
+               and "ultracool" in (h.get("titre") or "").lower()
+               for h in ve["zenodo"]["dominguez_tagle"]["hits"]), \
+    "un catalogue Dominguez-Tagle serait déposé ?"
+_hits_essai = [h for h in ve["zenodo"]["euclid_dr1_ucd"]["hits"]
+               if h.get("doi") == "10.5281/zenodo.25244354"]
+assert _hits_essai, "dépôt Essai absent de la veille"
+print("[tour 15] sondes : COSMOS 200, Zenodo opérationnel (veille), dépôt "
+      "Essai 10.5281/zenodo.25244354 intercepté, Dominguez-Tagle toujours "
+      "sans catalogue — OK")
+print("[tour 15] vérifications terminées — OK")

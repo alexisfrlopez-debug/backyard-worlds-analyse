@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-16",
+ "tour": 15,
+ "but": "COSMOS + veille catalogues",
+ "cosmos_euclid_home": {
+  "status": 200,
+  "octets": 130610
+ },
+ "cosmos_euclid_root": {
+  "status": 200,
+  "octets": 130534
+ },
+ "cosmos_root": {
+  "status": 200,
+  "octets": 81142
+ },
+ "cosmos_tap_sync": {
+  "status": 404,
+  "reponse": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\t\n\t\t\n\t\t\t<!DOCTYPE html>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<html class=\"ltr\""
+ },
+ "cosmos_tap2": {
+  "status": 404,
+  "reponse": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\t\n\t\t\n\t\t\t<!DOCTYPE html>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<html class=\"ltr\""
+ },
+ "esac_tap2": {
+  "status": 404,
+  "reponse": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>404 Not Found</title>\n</head><body>\n<h1>Not Found</h1>\n<p>The requested URL was"
+ },
+ "esac_tap3": {
+  "status": 404,
+  "reponse": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>404 Not Found</title>\n</head><body>\n<h1>Not Found</h1>\n<p>The requested URL was"
+ },
+ "vizier_cfa_nouveautes": {
+  "erreur": "No module named 'astroquery'"
+ },
+ "zenodo_veille": {
+  "dominguez_tagle": {
+   "status": 400,
+   "hits": []
+  },
+  "euclid_dr1_ucd": {
+   "status": 400,
+   "hits": []
+  },
+  "euclid_dr1_spec": {
+   "status": 400,
+   "hits": []
+  },
+  "spherex_dr1_ucd": {
+   "status": 400,
+   "hits": []
+  },
+  "arxiv_id": {
+   "status": 400,
+   "hits": []
+  }
+ },
+ "mast_datasets": {
+  "status": 404
+ },
+ "mast_root": {
+  "status": 200,
+  "octets": 3958
+ }
+}

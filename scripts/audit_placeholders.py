@@ -15,6 +15,7 @@ FILES = [
     "download/reponse_evaluation_2026-12-16_tour12.pdf",
     "download/reponse_evaluation_2026-12-16_tour13.pdf",
     "download/journal_empilements_science_gratuite_2026-12-16.pdf",
+    "download/journal_suites_empilements_2026-12-16.pdf",
 ]
 
 BAD = ["NaN", "undefined", "XXX", "TODO", "à compléter"]

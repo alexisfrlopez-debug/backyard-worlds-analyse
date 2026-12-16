@@ -1,0 +1,106 @@
+{
+ "date": "2026-12-16",
+ "tour": 15,
+ "dossiers": [
+  "24481419",
+  "25244354",
+  "20596018"
+ ],
+ "24481419": {
+  "doi": "10.5281/zenodo.24481419",
+  "titre": "Probing Substellar Formation in a Feedback-Dominated Environment with Euclid",
+  "auteurs": [
+   "Tsilia, Styliani",
+   "Žerjal, M.",
+   "Dominguez-Tagle, C.",
+   "Martín, E. L.",
+   "Bouy, H."
+  ],
+  "resume": "Understanding how the initial mass function (IMF) extends into the substellar and planetary-mass regime, and how it might be influenced by environmental factors, is a subject of ongoing debate yet essential for connecting the core mass function (CMF) to the final outcome of star formation. Using Euclid Early Release Observations, we investigate the very low-mass population of the young (~1-7 Myr), nearby (~400 pc) regions around the Horsehead Nebula, focusing on high-reddening areas at the interface with the Orion B molecular cloud. These dusty environments, shaped by strong extinction gradients and stellar feedback, remain largely unexplored in substellar surveys. By combining Euclid near-infrared photometry and spectroscopy with ancillary infrared data, we extend ultracool dwarf (UCD) searches into regions of strong and spatially variable extinction. We present the final results of this study, including the first spectroscopically confirmed ultracool dwarfs discovered in this embedded environment. These observations provide additional constraints on substellar formation under feedback-dominated conditions and highlight the role of local cloud structure in shaping the lowest-mass products of star formation.",
+  "publie": "2026-11-23",
+  "journal": "",
+  "mots_cles": [
+   "star formation"
+  ],
+  "fichiers": [
+   {
+    "nom": "TSILIA_Styliani.pdf",
+    "taille": 3615935,
+    "lien": "https://zenodo.org/api/records/24481419/files/TSILIA_Styliani.pdf/content"
+   }
+  ]
+ },
+ "25244354": {
+  "doi": "10.5281/zenodo.25244354",
+  "titre": "Six Ultracool Dwarf Candidates from ESA Euclid DR1 and CatWISE2020",
+  "auteurs": [
+   "Essai, Yassir"
+  ],
+  "resume": "<p>Derived catalog, numeric and pooled 1.1&ndash;5.0 &micro;m NASA SPHEREx simultaneous PSF-deblended spectra, sensitivity and local empty-sky null tests, 48-object non-overlapping selection accounting, field-gravity (log g = 4.5&ndash;5.5) ATMO 2020 model estimates, and derived figures for six ultracool dwarf candidates (J_E = 20.67&ndash;22.61 AB; W2 = 16.42&ndash;17.23 Vega) selected from CatWISE2020 and a nominal ~2,052 deg&sup2; ESA Euclid DR1 footprint. No prior public ultracool-dwarf identification was found for these six candidates in the catalogs, literature, and public repositories searched through 2026 December 15. Three candidates pass the stated raw frame-pooled SPHEREx DR1+QR3 thermal-peak (&gt;=5&sigma;) and 3.3 &micro;m contrast (&gt;=4&sigma;) thresholds, one (CAND_15) is classified as marginal due to a 2.81\" unWISE W1 neighbor, and two lie below Wide thresholds. Euclid DR1 lists co-added SIR spectra for CAND_0 and CAND_3; neither was used or assessed for quality in this analysis. Spectral subtypes, effective temperatures, distances, and tangential velocities are model-derived estimates, not direct spectroscopic classifications or parallaxes.</p> <p>Standalone Files &amp; Bundle Guide:<br>&bull; euclid_dr1_spherex_6_candidates_catalog_v1.csv &mdash; Master 6-row catalog verified live in IRSA euclid_dr1_mer_catalogue_wide_survey (exact signed 64-bit object IDs, core Euclid flags, MER two-FWHM photometry, and raw pooled SPHEREx peak/trough fluxes and errors).<br>&bull; RNAAS_Figure1_Hero_300dpi.png &mdash; Full-resolution (4280 &times; 1932 px, 300 dpi) two-panel summary figure (48-object Euclid&ndash;CatWISE color&ndash;color space and vertically offset normalized SPHEREx spectra with published T7 control WISE J0241&minus;3653).<br>&bull; README.md &mdash; Full data dictionary, SPHEREx estimator and frame-count definitions, search scope, limitations, and archive credits.<br>&bull; Zenodo_EuclidDR1_SPHEREx_6Candidates_v1.zip &mdash; Complete 12-file archive adding spherex_pooled_summary_v1.csv, numeric 6-band SPHEREx spectra (6 candidates + T7 control), CAND_15 neighbor-sensitivity and empty-sky null tables, 48-row selection accounting (47 T/Y0 + 1 Y1/Y2), unclipped 6-panel field-gravity SEDs, unclipped 7-panel raw SPHEREx spectra, AASTeX Table 1, and SHA-256/MD5 checksums.</p> <p>Rights Boundary: Creative Commons Attribution 4.0 International (CC BY 4.0) applies exclusively to original derived tables, derived plots, and documentation in thi",
+  "publie": "2026-12-15",
+  "journal": "",
+  "mots_cles": [
+   "brown dwarfs",
+   "ultracool dwarfs",
+   "T dwarfs",
+   "Y dwarfs",
+   "Euclid",
+   "SPHEREx",
+   "CatWISE2020",
+   "infrared astronomy"
+  ],
+  "fichiers": [
+   {
+    "nom": "euclid_dr1_spherex_6_candidates_catalog_v1.csv",
+    "taille": 2883,
+    "lien": "https://zenodo.org/api/records/25244354/files/euclid_dr1_spherex_6_candidates_catalog_v1.csv/content"
+   },
+   {
+    "nom": "Zenodo_EuclidDR1_SPHEREx_6Candidates_v1.zip",
+    "taille": 1443949,
+    "lien": "https://zenodo.org/api/records/25244354/files/Zenodo_EuclidDR1_SPHEREx_6Candidates_v1.zip/content"
+   },
+   {
+    "nom": "RNAAS_Figure1_Hero_300dpi.png",
+    "taille": 649633,
+    "lien": "https://zenodo.org/api/records/25244354/files/RNAAS_Figure1_Hero_300dpi.png/content"
+   },
+   {
+    "nom": "README.md",
+    "taille": 8607,
+    "lien": "https://zenodo.org/api/records/25244354/files/README.md/content"
+   }
+  ]
+ },
+ "20596018": {
+  "doi": "10.5281/zenodo.20596018",
+  "titre": "Studying Ultracool Dwarfs with Updated ATMO Atmospheric Models",
+  "auteurs": [
+   "Sedighi, Nafise",
+   "Martin, Eduardo",
+   "Phillips, Mark",
+   "Baraffe, Isabelle",
+   "Barkaoui, Khalid",
+   "Dominguez-Tagle, Carlos",
+   "Lodieu, Nicolas",
+   "Muñoz Torres, Sara",
+   "Tsilia, Styliani",
+   "Vitas, Nikola",
+   "Žerjal, Maruša",
+   "Zhang, Jerry J.-Y."
+  ],
+  "resume": "<p>A strong synergy between observations and atmospheric models is crucial for examining substellar data and enhancing the models. Here, we present an updated grid of ATMO2020 atmospheric models for ultracool dwarf objects. The models compute temperature&ndash;pressure profiles and emergent spectra for atmospheres in both radiative&ndash;convective equilibrium and non-equilibrium chemistry.<br>The model grid includes effective temperatures ranging from 200 to 3000 K and surface gravities from log(g) = 2.5 to 5.5. We also extend the metallicity range to &minus;1.5 &le; [M/H] &le; +0.5 and add extra opacities, such as MgO and SiO, which enhance the models, especially at sub-solar metallicities.<br>We compare these models to a sample of 178 spectroscopically confirmed ultracool dwarfs (M7&ndash;T7) observed by Euclid (Dom&iacute;nguez-Tagle et al. 2025) and minimize chi-square to determine the best model fit. The comparison between the models and Euclid data shows robust results in obtaining effective temperature, surface gravity, and atmospheric composition, especially for late-T-type objects. We show that the metallicity and gravity of the sample are spread across all values, with most objects near solar metallicity and log(g) = 4.&nbsp;The wavelength coverage and updated metallicity range and opacities make the models suitable for large survey datasets such as Euclid and JWST.</p>",
+  "publie": "2026-06-08",
+  "journal": "",
+  "mots_cles": [
+   "\"Ultracool dwarf\", \"Atmospheric models\", \"Brown dwarf\",  \"Euclid\", \"Equilibrium chemistry\",  \"Substellar atmospheres\""
+  ],
+  "fichiers": [
+   {
+    "nom": "coolstar_A0_Poster_v3.pdf",
+    "taille": 8675468,
+    "lien": "https://zenodo.org/api/records/20596018/files/coolstar_A0_Poster_v3.pdf/content"
+   }
+  ]
+ }
+}
