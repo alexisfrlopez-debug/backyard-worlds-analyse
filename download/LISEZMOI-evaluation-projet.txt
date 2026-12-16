@@ -1,175 +1,119 @@
-LISEZMOI - PDF pour l'évaluation du projet
-Dossier créé le 15/12/2026 dans "Backyard Worlds Planet 9 - Analyse".
-Il regroupe les documents PDF du projet, dans l'ordre de lecture conseillé.
-Mise à jour de la 14e session (16/12/2026, exécution de l'action différée
-P4 : empilements « science gratuite » SPHEREx DR1 / Euclid Q1 / NEOWISE —
-consignés au journal du 13e tour comme chantier séparé, déclenchés par
-l'auteur ce jour ; suite du 13e tour, réponse à la 4e évaluation
-indépendante du 16/12/2026 — corpus examiné dans son état du 10e tour,
-d'où son décompte « dix tours » ; l'évaluation relevait 11 faiblesses et
-6 suggestions, dont 7 déjà traitées par les 11e-12e tours).
-NOTE : les corrections du 13e tour (RUWE médian, erreur DR3 de J192402,
-direction du biais W2, graduation de la figure 1) sont prises à la
-source : recalculs depuis les CSV et requête à l'archive Gaia ESA.
-NOTE 14e session : les empilements utilisent les seules portes accessibles
-le 16/12 (IRSA et archive ESA muettes — rapport § 10.4) : produits dérivés
-Cepeda-Arroita & Rebolo (Zenodo 10.5281/zenodo.24527431), SUDA (Tu et al.
-2026, ApJ 1008, 250 — Zenodo 10.5281/zenodo.20659257), miroir VizieR CfA
-(Euclid Q1 EDF-N II/388, Zerjal+ 2026, Mohandasan+ 2026, AllWISE II/328).
+LISEZMOI - Dossier d'évaluation du projet (5 documents)
+Dossier créé le 15/12/2026 dans "Backyard Worlds Planet 9 - Analyse" ;
+regroupé en 5 documents le 16/12/2026 (16e session) pour la remise à
+l'évaluateur (il comptait 15 fichiers PDF/txt). Chaque document porte une
+couverture et un sommaire paginé ; les fichiers originaux non fusionnés
+restent dans le dossier parent du projet, sur GitHub et dans l'archive
+Zenodo. Ordre de lecture conseillé : 1 vers 5 — le document 1 est à lire
+en premier si vous êtes l'évaluateur.
 
-0. reponse_evaluation_2026-12-16_tour13.pdf
-   Réponse officielle à la 4e évaluation du 16/12/2026 : journal des
-   corrections du 13e tour. Les quatre faiblesses restées ouvertes sont
-   corrigées avec preuve (avant/après et recalcul), les sept déjà traitées
-   par les tours 11-12 sont rappelées avec leur référence. À lire en
-   premier si vous êtes l'évaluateur. Ce dossier ne retient que les deux
-   bornes de la chaîne des journaux (la réponse t9, corrigée de la même
-   erreur J192402, et la présente) ; le dossier parent du projet conserve
-   la chaîne complète : reponse_evaluation_2026-12-14_tour9.pdf,
-   ..._tour10.pdf, ..._tour11.pdf, ..._tour12.pdf et ..._tour13.pdf,
-   toutes incluses dans l'archive Zenodo du 13e tour.
+Contexte : suite du 13e tour, réponse à la 4e évaluation indépendante du
+16/12/2026 — corpus examiné dans son état du 10e tour, d'où son décompte
+« dix tours » ; l'évaluation relevait 11 faiblesses et 6 suggestions, dont
+7 déjà traitées par les 11e-12e tours. Les corrections du 13e tour (RUWE
+médian, erreur DR3 de J192402, direction du biais W2, graduation de la
+figure 1) sont prises à la source : recalculs depuis les CSV et requête à
+l'archive Gaia ESA. Les empilements « science gratuite » (14e session)
+utilisent les seules portes accessibles le 16/12 (IRSA et archive ESA
+muettes — rapport § 10.4) : produits dérivés Cepeda-Arroita & Rebolo
+(Zenodo 10.5281/zenodo.24527431), SUDA (Tu et al. 2026, ApJ 1008, 250 —
+Zenodo 10.5281/zenodo.20659257), miroir VizieR CfA (Euclid Q1 EDF-N
+II/388, Zerjal+ 2026, Mohandasan+ 2026, AllWISE II/328).
 
-0bis. journal_empilements_science_gratuite_2026-12-16.pdf
-   Journal de l'action différée P4 exécutée ce 16/12/2026 : les trois
-   empilements « science gratuite ». SPHEREx DR1 (produits dérivés) :
-   251/3 086 candidates recoupées, dont 123 types spectraux gratuits
-   (T4-Y1, 12 Y0/Y1) et 123 spectres à 102 canaux livrés ; zéro doublon
-   externe ; validation du phototypage W2 sur n = 123 (médiane +0,5
-   sous-type — l'anecdote Honaker devient une statistique). Euclid
-   (base Q1) : 62 candidates dans l'empreinte, 0/62 dans les catalogues
-   UCD de Zerjal+ et Mohandasan+ (pipelines aveugles à nos movers —
-   fenêtre de nouveauté renforcée) ; contrepartie ponctuelle de J181011
-   à 0,76" de la position prédite (Y conforme au gabarit Y0-Y1 à
-   +0,08 mag) : PISTE sans statut de preuve, seule la spectroscopie
-   tranche. NEOWISE : paire d'époques AllWISE/CatWISE — 129 matches
-   fiables, 8 W2-only ancrées à 2010,66, ΔW2 médiane -0,03 (flux
-   calmes). Personne n'a préempté la science JWST : cap maintenu.
+1. 01_reponses_evaluations_journaux_execution.pdf (32 p.)
+   La trace complète de la mise en conformité, dans l'ordre chronologique.
+   Réponse à la première évaluation externe du 13/12/2026 (journal des
+   corrections des tours 7-8 : 9 points faibles corrigés, 7 suggestions
+   traitées) ; réponses des tours 9 (recoupement Gaia DR4 : 171/177
+   appariés, 120 parallaxes >= 3 sigma), 10, 11 et 12 ; réponse du 13e
+   tour à la 4e évaluation (les quatre faiblesses restées ouvertes
+   corrigées avec preuve — avant/après et recalcul —, les sept déjà
+   traitées rappelées avec leur référence) ; journal des empilements
+   « science gratuite » de la 14e session (SPHEREx DR1 : 251/3 086
+   candidates recoupées, 123 types spectraux gratuits dont 12 Y0/Y1,
+   phototypage W2 validé sur n = 123 ; Euclid Q1 : 62 dans l'empreinte,
+   0/62 dans les catalogues UCD, contrepartie ponctuelle de J181011 à
+   0,76" — piste sans statut de preuve ; NEOWISE : 129 matches
+   AllWISE/CatWISE, Delta W2 médiane -0,03) ; journal des suites de la
+   15e session (re-sondage ADQL : les produits attendus sont désormais
+   publics sur IRSA ; veille : le dépôt Essai 2026 — DOI
+   10.5281/zenodo.25244354 — recoupé 0/6 contre nos 3 086 et 0/6 contre
+   Cepeda, SUDA et l'UltracoolSheet : aucune préemption).
 
-0ter. journal_suites_empilements_2026-12-16.pdf
-   Journal de la 15e session (16/12/2026) : suites des empilements,
-   exécution des « limites inscrites au journal » du 14e tour.
-   Re-sondage par vraies requetes ADQL : IRSA toujours filtre par
-   l'environnement (DNS resolu, TCP en timeout), l'archive Euclid ESA
-   a migre (COSMOS + Euclid Data Space sur compte), mais la veille
-   etablit que les produits attendus sont desormais PUBLICS sur IRSA
-   (Euclid DR1 MER Wide 10.26131/IRSA673 / MER Deep 10.26131/IRSA675,
-   spectres SPHEREx DR1+QR3 10.26131/IRSA678 et 662, unTimely
-   10.26131/IRSA580) — la contrainte est desormais l'environnement,
-   pas la disponibilite. Veille : le depot independant Essai (2026,
-   DOI 10.5281/zenodo.25244354, publie le 15/12/2026) livre six UCD
-   Euclid DR1 x CatWISE2020 x SPHEREx — recoupees 0/6 contre nos
-   3 086 candidates et 0/6 contre Cepeda, SUDA et l'UltracoolSheet
-   (plus proche entree 229,4") : aucune de nos cibles n'est
-   preemptee, et la preuve est faite que la fenetre de nouveaute
-   (W2 16,4-17,2 ; pm 80-236 mas/an) est deja activement minee —
-   argument DDT renforce par un exemple date. Dominguez-Tagle+
-   2026 : catalogue toujours non depose (VizieR/Zenodo/arXiv
-   verifies). Rapport 38 pages avec le nouveau § 10.12 et la
-   figure 19 ; legendes des figures 16-18 reparees (double
-   numerotage herite du 12e tour).
+2. 02_rapport_analyse_note_rnaas.pdf (43 p.)
+   Le corpus scientifique. Rapport principal (38 p., 19 figures) :
+   statistiques unifiées, cinématique, distances, priorités,
+   binaires/sous-naines, DR4 durci (S 10.4-10.5), Monte-Carlo (S 10.6),
+   relais des relevés (S 10.7), note RNAAS (S 10.8), S 10.9 (modèle
+   hiérarchique et figure 16, acquisition par snapshot + pointage aveugle
+   référencé, voie B à 4 époques phasées parallaxe, ancre ETC réparée,
+   calibration du rendement publiée, coordination BYW, DDT refondue),
+   S 10.10 (chiffres vérifiés à la source, cohérence croisée 23
+   contrôles), S 10.11 (empilements « science gratuite », figure 18) et
+   S 10.12 (suites et veille, figure 19). Suivie de la note RNAAS
+   anglaise (3 p.) : 120 parallaxes significatives, modèle hiérarchique
+   bayésien (erreurs propagées, cassure ajustée à 112 pc [100-124]),
+   anecdote Honaker, soumission conditionnelle à un spectre test
+   (GNIRS 2027B sur J011705/J213116 ou archives de l'équipe BYW).
 
-1. draft_note_rnaas_gaia_dr4_en.pdf
-   Note RNAAS sur le recoupement Gaia DR4 (anglais, 3 p., ~1 470-1 500
-   mots selon compteur, résumé 146) : 120 parallaxes significatives,
-   modèle HIÉRARCHIQUE BAYÉSIEN (erreurs de parallaxe propagées, cassure
-   AJUSTÉE à 112 pc [100-124] — le seuil fixe de 120 pc est validé a
-   posteriori), amplitude publiée en INTERVALLE x1,12-1,28 (hiérarchique
-   x1,25 [1,19-1,31], drapeautées décalées de x1,18), sélection Malmquist
-   pour le régime lointain, anecdote Honaker (J110428 : L3 au spectre
-   contre L6 en phototype), et soumission CONDITIONNELLE à un spectre
-   test (GNIRS 2027B sur J011705/J213116 ou archives de l'équipe BYW).
-   13e tour : l'erreur de parallaxe DR3 de J192402 (± 3,36 mas, archive
-   Gaia) est distinguée de l'erreur DR4 (± 2,72 mas).
+3. 03_proposition_jwst_cycle7_fr_en.pdf (25 p.)
+   La proposition GO Cycle 7 en deux volets. Version française de
+   référence (11 p.) : voie A resserrée aux 15 premières du modèle de
+   couleur recalibré (exception documentée : J162509, Y0 indiquée
+   SPHEREx ; symétrique : J010951, T8 au spectre, exclue), chaque cible
+   spectroscopique précédée d'un SNAPSHOT NIRCam F444W d'acquisition
+   (pointage aveugle référencé, >= 93 % de capture), voie B à quatre
+   époques phasées sur le facteur de la parallaxe (sigma_pi = 8 mas),
+   suivi C (3 cibles), budget honnête de 73,3 h (catégorie Medium <= 75 h),
+   plan de réduction et retrieval (S 8). Puis la version anglaise draft
+   (12 p.), corrections miroir complètes de la version française.
 
-2. rapport_backyard_worlds_analyse.pdf
-   Rapport principal (36 p.) : statistiques unifiées, cinématique,
-   distances, priorités, binaires/sous-naines, DR4 durci (S 10.4-10.5),
-   Monte-Carlo (S 10.6), relais des relevés (S 10.7), note RNAAS
-   (S 10.8), S 10.9 (12e tour : modèle hiérarchique et figure 16,
-   acquisition par snapshot + pointage aveugle référencé, voie B à
-   4 époques phasées parallaxe, ancre ETC réparée, calibration du
-   rendement publiée et figure 17, P(Y) régénérés, coordination BYW,
-   DDT refondue), S 10.10 (13e tour : chiffres vérifiés à la
-   source — J192402 DR3 ±3,36 mas confirmé à l'archive, direction du
-   biais W2 redressée, cohérence croisée 23 contrôles, Zenodo v12 en
-   ligne) et NOUVEAU S 10.11 (14e session : les empilements « science
-   gratuite », figure 18). 17 figures (figure 1 et 4 graduées jusqu'à
-   T9,5, la limite du dictionnaire), 31 CSV.
+4. 04_demandes_temps_ddt_2027_plan_sol.pdf (13 p.)
+   Demande DDT 2027 refondue (anglais, 4 p., ~12 h charges comprises avec
+   snapshots d'acquisition) : « pilote de test du modèle de rendement qui
+   dimensionne Cycle 7 » — 1 [0-3] Y attendues sur le trio le plus rouge
+   (P(Y) recalibrées 0,13-0,23 strict, 0,30-0,47 censurées) ; l'argument
+   « course à la priorité » est remplacé par la preuve datée de la fenêtre
+   déjà minée (dépôt Essai 2026) ; chiffres corrigés (28,5-50,1 uJy, S/N
+   80-106) ; option de repli dans Cycle 7 explicite. Puis le plan de
+   suivi au sol (7 p.) : 15 candidates chaudes = noyau 2027B (7) +
+   extension 2028A (8) ; J011705 (187 km/s) et J213116 (L6 à 224 pc)
+   cibles n. 1 — le chemin du spectre test qui conditionne la note RNAAS ;
+   calendrier ESO corrigé.
 
-3. proposition_jwst_cycle7_brouillon.pdf
-   Proposition GO Cycle 7 (référence, français, 11 p.) : voie A
-   resserrée aux 15 premières du modèle de couleur recalibré (exception
-   documentée : J162509, Y0 indiquée SPHEREx ; symétrique : J010951,
-   T8 au spectre, exclue), chaque cible spectroscopique précédée d'un
-   SNAPSHOT NIRCam F444W d'acquisition (pointage aveugle référencé,
-   >= 93 % de capture), voie B à QUATRE époques phasées sur le facteur
-   de la parallaxe (sigma_pi = 8 mas, 5 degrés de liberté), suivi C (3
-   cibles, positions connues), contingence 2,5 h : budget HONNÊTE de
-   73,3 h (catégorie Medium <= 75 h) ; plan de réduction et retrieval
-   (S 8) ; protocole d'anonymisation renvoyé au dossier de préparation.
-
-4. proposition_jwst_cycle7_en_draft.pdf
-   Même proposition en anglais (version draft en vue de la soumission,
-   12 p.), corrections miroir complètes de la version française.
-
-5. demande_ddt_2027_top3_en.pdf
-   Demande DDT 2027 REFONDÉE (anglais, 4 p., ~12 h charges comprises
-   avec snapshots d'acquisition) : "pilote de test du modèle de
-   rendement qui dimensionne Cycle 7" — 1 [0-3] Y attendues sur le trio
-   le plus rouge (P(Y) recalibrées 0,13-0,23 strict, 0,30-0,47
-   censurées) ; l'argument "course à la priorité" est retiré ;
-   chiffres corrigés (28,5-50,1 uJy, S/N 80-106) ; option de repli
-   dans Cycle 7 explicite ; coordination BYW offerte.
-
-6. plan_suivi_sol_metallicite_gnirs.pdf
-   Plan de suivi au sol (7 p.) : 15 candidates chaudes = noyau 2027B
-   (7) + extension 2028A (8) ; J011705 (187 km/s) et J213116 (L6 à
-   224 pc) cibles n. 1 — LE CHEMIN DU SPECTRE TEST qui conditionne la
-   note RNAAS ; calendrier ESO corrigé (cycles annuels, FTC 118A
-   février 2027). 13e tour : RUWE médian du noyau corrigé en 1,04
-   (recalculé depuis byw_gaia_dr4_parallaxes.csv ; annoncé à tort 1,07).
-
-7. preparation_phase1_etc_apt_mast.pdf
-   Préparation de la phase 1 (7 p.) : ancre ETC RÉPARÉE (le modèle
-   atteint S/N = 10 à AB 24,5 en 10 ks, CONFORME au repère JDox —
-   l'énoncé "2 mag en dessous" du tour 10 était une erreur de mise à
-   l'échelle), budget de bruit par cible publié
-   (byw_bruit_par_cible.csv), époques phasées parallaxe
-   (byw_voieB_epoques_parallaxe.csv), champs de référence Gaia vérifiés
-   (byw_champs_references_gaia.csv, 28/28 champs OK), stratégie
-   d'acquisition complète, feuille de saisie JDox étendue (73 lignes
-   dont tests WATA-CLEAR), écran MAST unifié (36 requêtes, 34/35
-   criblées, 1 en attente : J065229), protocole d'anonymisation,
-   checklist de dépôt. 13e tour : direction du biais W2 corrigée —
-   l'ancien décalage +3,0 SURESTIMAIT les flux de ~37 % (la correction
-   +3,34 les réduit de 27 %), et non l'inverse.
-
-8. courriel_byw_equipe_en.txt
-   Courriel de coordination PRÊT À ENVOYER à l'équipe Backyard Worlds
-   (Schneider, Faherty, Kirkpatrick, Meisner) : présentation du
-   travail, offre de co-signature de la note, demande d'état des
-   spectres non publiés (ancres discordantes et 28 candidates),
+5. 05_preparation_phase1_coordination.pdf (11 p.)
+   Préparation de la phase 1 (7 p.) : ancre ETC réparée (S/N = 10 à
+   AB 24,5 en 10 ks, conforme au repère JDox), budget de bruit par cible
+   publié, époques phasées parallaxe, champs de référence Gaia vérifiés
+   (28/28 champs OK), stratégie d'acquisition complète, feuille de saisie
+   JDox étendue (73 lignes dont tests WATA-CLEAR), écran MAST unifié
+   (36 requêtes, 34/35 criblées, 1 en attente : J065229), protocole
+   d'anonymisation, checklist de dépôt. En annexe (2 p.) : le courriel de
+   coordination prêt à envoyer à l'équipe Backyard Worlds (Schneider,
+   Faherty, Kirkpatrick, Meisner) — présentation du travail, offre de
+   co-signature de la note, demande d'état des spectres non publiés,
    proposition de coordination du suivi (sol + JWST + DDT).
 
+Correspondance avec les fichiers d'origine (tous conservés) :
+  reponse_evaluation_externe.pdf, reponse_evaluation_2026-12-14_tour9.pdf,
+  reponse_evaluation_2026-12-15_tour10.pdf,
+  reponse_evaluation_2026-12-15_tour11.pdf,
+  reponse_evaluation_2026-12-16_tour12.pdf,
+  reponse_evaluation_2026-12-16_tour13.pdf,
+  journal_empilements_science_gratuite_2026-12-16.pdf et
+  journal_suites_empilements_2026-12-16.pdf -> document 1 ;
+  rapport_backyard_worlds_analyse.pdf et draft_note_rnaas_gaia_dr4_en.pdf
+  -> document 2 ; proposition_jwst_cycle7_brouillon.pdf et
+  proposition_jwst_cycle7_en_draft.pdf -> document 3 ;
+  demande_ddt_2027_top3_en.pdf et plan_suivi_sol_metallicite_gnirs.pdf
+  -> document 4 ; preparation_phase1_etc_apt_mast.pdf et
+  courriel_byw_equipe_en.txt -> document 5 (le courriel est composé en
+  PDF pour l'occasion, adresses et coordonnées laissées à la discrétion
+  de l'auteur).
+
 Les originaux, CSV et preuves restent dans le dossier parent du projet :
-31 CSV (nouveaux 14e session : byw_spherex_dr1_empilement.csv,
-byw_euclid_q1_empilement.csv, byw_allwise_empilement.csv et les 123
-spectres SPHEREx de byw_spherex_spectres_recoupes/), scripts
-reproductibles (scripts_byw.zip — le 13e tour ajoute
-tour13_coherence.py : passe de cohérence croisée 23 contrôles sur les
-7 PDF, tour13_reponse.py : journal des corrections, tour13_zenodo_v12_finish.py
-: finalisation de la publication après l'incident de service, et les scripts
-de dépôt/synchro tour 13 ; la 14e session ajoute tour14_probe_archives.py,
-tour14_decouverte.py, tour14_vizier_tables.py, tour14_vizier_fetch.py,
-tour14_empilement_spherex.py, tour14_empilement_euclid.py,
-tour14_empilement_neowise.py, tour14_figure.py, tour14_journal.py),
-17 graphiques (nouvelle figure 18 : résumé A/B/C des trois empilements),
-évaluations (texte intégral), GitHub public (commit « Tour 13 »),
-dossier Drive resynchronisé. Dépôt Zenodo : v12 EN LIGNE depuis le 16/12/2026
-(10.5281/zenodo.25254331, md5 818cbc75fe6613a2767d57bb20291cb9 — la
-publication, bloquée hier par l'incident de service, est reprise et
-finalisée ; métadonnées du tour 12 posées puis version publiée) ; v13
-(dépôt du 13e tour) puis v14 (14e session — empilements « science
-gratuite », archive 363 fichiers, 12,0 Mo, md5 02b35ef5e75564add2ceef1801af1471)
-EN LIGNE : 10.5281/zenodo.25265099. À citer : concept
-10.5281/zenodo.25227975 (pointe toujours sur la dernière version).
+32 CSV (plus les 123 spectres SPHEREx de byw_spherex_spectres_recoupes/),
+scripts reproductibles (scripts_byw.zip), figures PNG, évaluations (texte
+intégral), GitHub public (alexisfrlopez-debug/backyard-worlds-analyse).
+Dépôt Zenodo : v15 EN LIGNE (10.5281/zenodo.25277692). À citer : concept
+DOI 10.5281/zenodo.25227975 (pointe toujours sur la dernière version).
