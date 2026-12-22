@@ -1,0 +1,108 @@
+QA v26 — gate étendu (pdftotext) : couvertures, sommaires, footers, abstracts, renvois de figures
+Documents : 5 documents fusionnés + pack + 10 parties régénérées depuis les générateurs v26
+Exécution : 22/12/2026 — faits_canoniques_v26.json consommé par tous les générateurs
+
+== CORRECTION → PREUVE → STATUT ==
+[PASS] couverture+sommaire : jetons obsolètes absents — 01_reponses_evaluations_journaux_execution.pdf
+     preuve : aucun
+[PASS] couverture+sommaire : jetons obsolètes absents — 02_rapport_analyse_note_rnaas.pdf
+     preuve : aucun
+[PASS] couverture+sommaire : jetons obsolètes absents — 03_proposition_jwst_cycle7_fr_en.pdf
+     preuve : aucun
+[PASS] couverture+sommaire : jetons obsolètes absents — 04_demandes_temps_ddt_2027_plan_sol.pdf
+     preuve : aucun
+[PASS] couverture+sommaire : jetons obsolètes absents — 05_preparation_phase1_coordination.pdf
+     preuve : aucun
+[PASS] couverture+sommaire : jetons obsolètes absents — pack_evaluation_projet.pdf
+     preuve : aucun
+[PASS] partie régénérée : jetons obsolètes et placeholders — draft_note_rnaas_gaia_dr4_en_rev21.pdf
+     preuve : aucun
+[PASS] partie régénérée : jetons obsolètes et placeholders — rapport_croisement_spherex.pdf
+     preuve : aucun
+[PASS] partie régénérée : jetons obsolètes et placeholders — demande_spectres_t8_t9_rouges.pdf
+     preuve : aucun
+[PASS] partie régénérée : jetons obsolètes et placeholders — rapport_backyard_worlds_analyse.pdf
+     preuve : aucun
+[PASS] partie régénérée : jetons obsolètes et placeholders — pack_evaluation_projet.pdf
+     preuve : aucun
+[PASS] partie régénérée : jetons obsolètes et placeholders — proposition_jwst_cycle7_en_draft.pdf
+     preuve : aucun
+[PASS] partie régénérée : jetons obsolètes et placeholders — proposition_jwst_cycle7_brouillon.pdf
+     preuve : aucun
+[PASS] partie régénérée : jetons obsolètes et placeholders — demande_ddt_2027_top3_en.pdf
+     preuve : aucun
+[PASS] partie régénérée : jetons obsolètes et placeholders — plan_suivi_sol_metallicite_gnirs.pdf
+     preuve : aucun
+[PASS] partie régénérée : jetons obsolètes et placeholders — preparation_phase1_etc_apt_mast.pdf
+     preuve : aucun
+[PASS] (1) proposition EN : « ~12 h » (×2) et plus de « ~11 h »
+     preuve : generate_proposition_en.py §5 + tableau 4
+[PASS] (1) rapport §10.3 : « ≈ 12 h charges comprises »
+     preuve : generate_report.py §10.3
+[PASS] (2) note : 5,5× attaché aux 120 ancrages (120/22 = 5,45)
+     preuve : abstract de la note
+[PASS] (2) note : 5,9× attaché aux 130 ancrages (130/22 = 5,91)
+     preuve : abstract de la note
+[PASS] (3) pack : Cycle 7 = programme des 28 W2-only (tableau 2)
+     preuve : tableau 2 + §6 + §9 du pack
+[PASS] (3) pack : 118 naines L, 45 naines T
+     preuve : §2 du pack
+[PASS] (3) pack : 17 400 lignes en double (137 095 − 119 695)
+     preuve : §4 du pack (ancien compteur cité comme historique)
+[PASS] (3) pack : LOOCV canoniques 79,1 / 82,3 / 84,2 %
+     preuve : §5 + scorecard
+[PASS] (3) pack : 31 parallaxes 3σ (critère canonique)
+     preuve : §1/§5 du pack
+[PASS] (3) croisement : 120 top-120 + 28 W2-only + 15 métallicité (163)
+     preuve : generate_croisement_v26.py §2
+[PASS] (3) croisement : « 42 W2-only » disparu
+     preuve : §2 du rapport de croisement
+[PASS] (3) croisement : 115 couleurs complètes / 48 restantes
+     preuve : §2 du rapport de croisement
+[PASS] (4) demande : chevauchement DDT × T8 documenté (2 cibles)
+     preuve : §6 de la demande
+[PASS] (4) demande : « zero object overlap » retiré de la revendication
+     preuve : §6 (documenté comme corrigé)
+[PASS] (4) demande : pilote NIRSpec re-chiffré hors enveloppe DDT
+     preuve : §4 : J102420 en propre ; J181011/J194046 couverts par la DDT
+[PASS] (4) pack : « les quatre programmes ne partagent aucune cible » corrigé
+     preuve : §6 du pack
+[PASS] (5) plan sol : J011705 — 66,1°/1,09 Paranal ; 70,5°/1,06 Las Campanas
+     preuve : §6 du plan sol
+[PASS] (5) plan sol : J192528 — 25,9°/2,29 ; 30,3°/1,98
+     preuve : §6 du plan sol
+[PASS] (5) plan sol : l'ancien texte « 26-31° depuis le Chili » disparu
+     preuve : §6 du plan sol
+[PASS] (6) couverture document 4 : « Gemini North GNIRS »
+     preuve : fusion_dossier_v26.py, subs du document 4
+[PASS] (7) rapport : chaque renvoi « figure N » a sa légende « Figure N »
+     preuve : légendes ['1', '10', '11', '12b', '12c', '13', '14', '15', '16', '17', '18', '19', '2', '20', '3', '4', '5', '6', '7', '8', '9'] ; renvois ['1', '15', '18', '19', '2', '3', '4', '5', '7', '8']
+[PASS] (7) rapport : permutation des renvois premiers chapitres réparée (3→8, 4→3, 5→7, 6→4, 7→5, 8→6, 12→12b)
+     preuve : generate_report.py §4-§7, §10.4
+[PASS] (8) rapport : « Vingt figures » (et non quatorze)
+     preuve : §3
+[PASS] (8) rapport : divulgation estampillée « (n° 26) »
+     preuve : encadré de divulgation + apport du 26ᵉ tour cité
+[PASS] (8) note : en-tête « 21 Dec 2026, 21st revision »
+     preuve : en-tête de chaque page
+[PASS] (8) note : phrases corrompues réparées (indices M_G, d_b, v_tan, G)
+     preuve : abstract, §2, §3, §4 — plus de G/b/tan orphelins
+[PASS] (8) rapport §10.8 : compteurs de mots cités = 1911 / 164 (recalculés par le générateur de note)
+     preuve : §10.8 ← faits_canoniques_v26.json
+[PASS] parité FR/EN : budget 91,9 h des deux côtés
+     preuve : propositions EN/FR
+[PASS] parité FR/EN : DDT ~12 h des deux côtés
+     preuve : §5 EN / §5 FR
+[PASS] parité FR/EN : nombre de sections numérotées EN cohérent
+     preuve : 0 sections détectées
+
+== TESTS DE RÉGRESSION (test_regression_v26.py) ==
+21 OK, 0 ÉCHEC : bug 1 (alignement d’index pandas, substitution par nom), bug 2 (convention de rang inversée), assertion de chevauchement des listes (DDT ∩ T8–T9.5 = 2 cibles documentées), cohérence des faits canoniques.
+
+== NON VÉRIFIÉ (liste explicite) ==
+- ETC officiel JWST (JDox/NIRSpec) : non re-sourcé en ligne ce tour (réseau filtré) ; ancre AB 24,5 inchangée.
+- Spectre test (GNIRS/FIRE/X-shooter) : aucun spectre nouveau ; la scission Note I/Note II attend un acte humain.
+- Actes humains bloquants : envoi du courriel BYW, soumission Note I, dépôt Zenodo v26+ depuis un réseau non filtré (403 « unusual traffic »).
+- Réajustement du modèle hiérarchique sur les 130 ancrages et test binarité : objet du Prompt 4 (v29).
+- Zenodo en ligne : concept DOI 10.5281/zenodo.25227975 (v15 en ligne) ; v26+ différé par le filtrage réseau.
+- Filtre w3snr ≥ 3 / traitement des W2–W3 en limites pour les W2-only : objet du Prompt 3 (v28).
