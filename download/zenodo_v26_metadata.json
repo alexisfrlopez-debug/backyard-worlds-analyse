@@ -1,0 +1,109 @@
+{
+  "metadata": {
+    "title": "Backyard Worlds: Planet 9 — analyse des donnees publiques (tour 26 : consolidation canonique et purge des derives residuelles)",
+    "publication_date": "2026-12-22",
+    "description": "<p>Analyse secondaire du catalogue Schneider et al. 2026 (3 006 candidates naines L/T a mouvement confirme) : recoupement Gaia DR4 (171 appariements, 130 ancrages &gt;= 3 sigma), modele hierarchique bayesien du rapport d_phot/d_Gaia avec erreurs de parallaxe propagees et cassure AJUSTEE a 112 pc [100-124], amplitude publiee en intervalle x1,12-1,28, note RNAAS rev. 21 (5 p., sequences de couleurs SPHEREx incluses, soumission conditionnelle a un spectre test), plan d'observation JWST Cycle 7 a 21 cibles / 91,9 h (categorie Medium) avec snapshots d'acquisition NIRCam + voie B a quatre epoques phasees parallaxe, DDT 2027 refondue (~12 h), plan sol GNIRS 2027B/2028A, demande de spectres T8-T9.5 rouges (24e tour, 15 cibles a chi &gt;= 20), ecran MAST PM-conscient (36 requetes, 0 doublon JWST), empilements science gratuite (123 types spectraux SPHEREx, 0/62 Euclid Q1, 129 matches AllWISE/CatWISE).</p><p><b>L'ERE SPHEREx (17-21 decembre 2026, tours 22-25)</b> : photometrie v2.4 du run force sur les 163 cibles prioritaires (163/163 mesurees, 119 695 epoques, zero echec — lecteur MEF + WCS TAN-SIP), empilement par cible et par bande (159/163 detectees au SNR combine &gt;= 5, gain de S/N x8,5 en mediane), croisement couleurs D1-D6 / AllWISE / Gaia DR4 (158 W2-W3, 115 couleurs completes, k-means ARI ~ 0, LOOCV 79,1-84,2 %), note RNAAS passee en revision 21, demande de spectres T8-T9.5 rouges, et pack d'evaluation consolide du 25e tour (66 p., 16 entrees). Les cinq documents fusionnes du dossier d'evaluation sont regeneres a l'etat du 25e tour (67/49/25/16/11 pages) et les copies individuelles resynchronisees sur Drive.</p><p><b>ERRATUM DU 19e TOUR</b> : le classement consolide sur 130 ancrages publie au 18e tour (91/38/1, mediane 228, J213116 2431e-248e) etait un artefact d'une convention de rang inversee ; valeurs corrigees et rejouees : <b>37 progressent, 93 reculent, 0 stable ; mediane |drang| 202 ; J213116 recule de la 700e a la 2456e place</b> ; top 100 : 7-12 ancrages. Les numeros de la v15 et anterieures sont supersedes par le present erratum.</p><p><b>Version 26 — consolidation canonique (execution du Prompt 1 de l'evaluation independante du 21/12/2026)</b> : faits_canoniques_v26.json regenere depuis les CSV sources et consomme par TOUS les generateurs du projet (rapport, note RNAAS, propositions FR/EN, DDT, plan sol, preparation phase 1, pack de synthese, couvertures, sommaires, footers). Huit corrections verifiees : DDT « ~12 h » harmonisee FR/EN ; 5,5x/5,9x reattribues aux 120/130 ancrages ; pack : Cycle 7 = programme des 28 W2-only, 118 L / 45 T, 17 400 doublons (137 095 - 119 695), LOOCV canoniques 79,1/82,3/84,2 %, 31 parallaxes 3 sigma ; chevauchement DDT x T8-T9.5 documente (J181011.19+654319.0 et J194046.45+804155.2, « zero object overlap » retire) et pilote NIRSpec re-chiffre ; airmass par site recalculees (J011705 : 66,1 degres / 1,09 Paranal, 70,5 degres / 1,06 Las Campanas) ; couverture « Gemini North GNIRS » ; renvois de figures realignes sur les legendes ; divulgation estampillee 26e tour, footer « 21st revision », phrases corrompues par les indices reparees. Tests de regression : 21 OK (rejeu des deux bugs historiques + assertion de chevauchement). Gate etendu : 46/46 PASS (couvertures, sommaires, footers, abstracts, renvois, parite FR/EN). Les versions 16 a 25 ne furent jamais deposees (blocage reseau 403 de l'environnement d'analyse ; doctrine : aucune version creuse) — la v26 suit directement la v15 (10.5281/zenodo.25277692) en ligne. Contenu : 30 PDF (5 fusionnes + 25 individuels dont la note RNAAS rev. 21 v26, le journal des corrections v26 et la demande de spectres), 48 CSV, 38 figures (dont 3 nouvelles du pack v26), 123 spectres SPHEREx recoupes, 2 archives de scripts (pipeline complet tours 9-26 avec generateurs v26 + suite v22 + fusion), faits_canoniques_v26.json, qa_v26.txt, courriers, CITATION.cff, REPRISE et LISEZMOI — 135 fichiers, 25.0 Mo deposes.</p>",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "family_name": "Lopez",
+          "given_name": "Alexis"
+        },
+        "affiliations": [
+          {
+            "name": "Independent analysis"
+          }
+        ]
+      }
+    ],
+    "resource_type": {
+      "id": "dataset"
+    },
+    "access_right": "open",
+    "access": {
+      "record": "public",
+      "files": "public"
+    },
+    "version": "26.0",
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "keywords": [
+      {
+        "subject": "brown dwarfs"
+      },
+      {
+        "subject": "Gaia DR4"
+      },
+      {
+        "subject": "Backyard Worlds"
+      },
+      {
+        "subject": "JWST"
+      },
+      {
+        "subject": "citizen science"
+      },
+      {
+        "subject": "selection function"
+      },
+      {
+        "subject": "SPHEREx"
+      },
+      {
+        "subject": "Bayesian hierarchical model"
+      },
+      {
+        "subject": "target acquisition"
+      },
+      {
+        "subject": "ultracool dwarfs"
+      },
+      {
+        "subject": "Euclid"
+      },
+      {
+        "subject": "NEOWISE"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.48550/arXiv.2604.01323",
+        "scheme": "doi",
+        "relation_type": {
+          "id": "issupplementto"
+        }
+      },
+      {
+        "identifier": "10.3847/1538-4357/adb39f",
+        "scheme": "doi",
+        "relation_type": {
+          "id": "cites"
+        }
+      },
+      {
+        "identifier": "10.5281/zenodo.24527431",
+        "scheme": "doi",
+        "relation_type": {
+          "id": "cites"
+        }
+      },
+      {
+        "identifier": "10.5281/zenodo.20659257",
+        "scheme": "doi",
+        "relation_type": {
+          "id": "cites"
+        }
+      },
+      {
+        "identifier": "10.5281/zenodo.25277692",
+        "scheme": "doi",
+        "relation_type": {
+          "id": "isnewversionof"
+        }
+      }
+    ],
+    "publisher": "Zenodo"
+  }
+}

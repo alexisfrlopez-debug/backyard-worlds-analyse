@@ -1,0 +1,194 @@
+================================================================================
+GUIDE DES ACTIONS HUMAINES — dossier Backyard Worlds / Gaia DR4 — 26e tour
+16 décembre 2026 — tout est prêt, il ne reste que vos actions GUI
+================================================================================
+
+ÉTAT EN UNE LIGNE : corrections des 19e-21e tours exécutées et vérifiées
+(erratum classement 37/93/0 médiane 201 canonique, J213116 700e→2456e,
+couvertures 91,9 h/21 cibles/130 ancrages, note RNAAS 1 497 mots scindée
+Note I/II, purge des 7 dérives de la 6e évaluation, gate inter-documents
+PASS). Minting v26 PRÊT : le pousseur autonome 1-clic du 22/12 (ACTION 2)
+dépose la consolidation canonique du 26e tour (faits canoniques, 8 corrections,
+gate 46/46) — la v26 suit directement la v15 en
+ligne ; tout le paquet est ci-dessous, prêt en 1 clic chacun. NOUVEAU (21e tour) : ACTION 8 — les
+portées IRSA (unTimely, spectres SPHEREx, Euclid MER) sont publiques avec
+DOI ; injoignables de l'environnement d'exécution (re-testé 16/12, timeout
+TCP), PAS depuis votre réseau.
+
+--------------------------------------------------------------------------------
+ACTION 1 — RELIRE LE DOSSIER CORRIGÉ (15 min) — prérequis au minting
+--------------------------------------------------------------------------------
+Ouvrir les 5 documents re-fusionnés (download/01…05_*.pdf) et vérifier :
+  [ ] doc 1 p.39-40 : réponse tour 19 (erratum) se lit correctement
+  [ ] doc 3 couverture : « 21 cibles / 91,9 h » (plus de 73,3 h)
+  [ ] doc 4 : « the 91.9-hour request » dans le corps DDT
+  [ ] doc 5 tableau 2 : J194046 n° 1, J162509 n° 19
+  [ ] rapport § 10.5/10.14 : « 37 progressent, 93 reculent », J213116 700e→2456e
+Si tout est bon → ACTION 2. Sinon → me le dire, je corrige avant dépôt.
+
+--------------------------------------------------------------------------------
+ACTION 2 — MISE À JOUR ZENODO v26 (POUSSEUR AUTONOME 1-CLIC) — RÉSEAU NON FILTRÉ
+--------------------------------------------------------------------------------
+(Le réseau du bac reste bloqué par Zenodo : 403 unusual traffic, re-testé le
+22/12. Le pousseur s'exécute depuis votre connexion habituelle.)
+1. Télécharger PUSHER-ZENODO-V26.zip dans le dossier Drive
+   « Livrables 19e tour/04-paquet-zenodo-v19 », dézipper (détruire tout
+   ancien dossier extrait du même nom s'il vit).
+2. Poser votre fichier zenodo.txt (le jeton d'API Zenodo, le même que
+   toujours) à côté de pousseur_zenodo.py — sans lui, le moteur le
+   demandera à la console.
+3. Double-cliquer lancer_windows.bat (ou lancer_mac_linux.sh sur macOS/
+   Linux). Le moteur fait TOUT : résolution du concept 25227975 →
+   newversion → dépôt de l'archive backyard_worlds_analyse_tour26.zip
+   (135 entrées, ~25.0 Mo : les 5 documents fusionnés du 26e tour (consolidation canonique), les 25
+   PDF individuels dont la note RNAAS rev. 21 v26 et la demande de spectres,
+   48 CSV, 38 figures, 123 spectres, scripts, courriers) → métadonnées
+   v26 LUES de zenodo_v26_metadata.json (rien à recopier) → PUBLISH →
+   vérification md5 byte-byte. Journal attendu :
+   RESULTAT|byw26|VERT|<doi>|<record>.
+4. La v26 saute les versions 16-25 jamais mintées (doctrine : aucune
+   version creuse) et suit directement la v15 (10.5281/zenodo.25277692).
+   Le DOI à citer reste le concept : https://doi.org/10.5281/zenodo.25227975.
+5. Idempotent : si un 403 « unusual traffic » apparaît chez vous aussi,
+   attendre ~1 h ou changer de réseau, puis RELANCER (brouillon repris ;
+   si la v25 est déjà en ligne, le moteur le détecte et ne refait rien).
+   En cas de rouge : renvoyer PUSHER-ZENODO-V26-JOURNAL.log tel quel.
+6. (L'ancien plan v19 par GUI est supersédé ; zenodo_v19_metadata.json
+   reste dans le même dossier Drive à titre historique.)
+
+--------------------------------------------------------------------------------
+ACTION 3 — COURRIEL ZENODO SUPPORT (5 min)
+--------------------------------------------------------------------------------
+download/courrier_zenodo_support_v19.txt — prêt à envoyer à info@zenodo.org :
+demande de rattour des vieux dépôts 25224683/25227977 au concept 25227975 +
+réparation licence/mots-clés du v9 + préavis d'erratum.
+(Ancien courriel v9/v10 conservé : message_zenodo_assistance_v9_v10.txt —
+sa demande reste valable, ne pas le renvoyer tel quel, le nouveau couvre tout.)
+
+--------------------------------------------------------------------------------
+ACTION 4 — COURRIEL ÉQUIPE BACKYARD WORLDS (10 min) — LE GESTE N° 1 DU DOSSIER
+--------------------------------------------------------------------------------
+download/courriel_byw_equipe_en.txt — anglais, prêt à envoyer, mis à jour
+(130 ancrages, 21 cibles/91,9 h, 171/177, J011705/J213116). Destinataires :
+Adam Schneider, Jacqueline Faherty, James Kirkpatrick, Aaron Meisner (adresses
+à compléter par vous — placeholder assumé). À envoyer depuis votre boîte.
+
+--------------------------------------------------------------------------------
+ACTION 5 — COMPTE STScI + ETC OFFICIEL (30 min, indépendant du reste)
+--------------------------------------------------------------------------------
+1. Créer le compte sur https://www.stsci.edu/ → STScI SSO.
+2. Ouvrir https://jwst-docs.stsci.edu/jwst-exposure-time-calculator-overview
+   → ETC (https://etc.stsci.edu).
+3. Saisir les paramètres de download/donnees/byw_etc_jdox_saisie.csv
+   (73 lignes dont tests WATA-CLEAR) — le dossier preparation_phase1 (doc 5)
+   contient les hypothèses de travail et l'ancre JDox réparée (S/N = 10 à
+   AB 24,5 en 10 ks à F444W).
+4. Comparer aux estimations pré-ETC (doc 5 tableau 2, ±40 %) ; tout écart
+   > 40 % → me le signaler, je mets les documents à jour.
+
+--------------------------------------------------------------------------------
+ACTION 6 — SOUMETTRE LA NOTE I (RNAAS) — après ACTION 4
+--------------------------------------------------------------------------------
+La note est scindée : Note I (astrométrique, prête) / Note II (après spectre).
+1. Ouvrir download/draft_note_rnaas_gaia_dr4_en.pdf (20e revision, 1 497 mots,
+   abstract 150 — conforme RNAAS).
+2. Soumettre via le portail AAS : https://journals.aas.org/research-notes/
+   (Research Notes of the AAS) — soumission en ligne, premier auteur unique,
+   première personne du singulier (déjà en place).
+3. La fenêtre : plus tôt = mieux (Essai 2026 publie déjà dans la fenêtre ;
+   la note date votre priorité sur les 130 ancrages DR4).
+   NOTE II (sous-naines) : attendre le spectre test (GNIRS J011705/J213116).
+
+--------------------------------------------------------------------------------
+ACTION 7 — DEMANDE DE TEMPS GNIRS/TELESCOPE (quand vous êtes prêt)
+--------------------------------------------------------------------------------
+Doc 4 (plan sol) : J011705 et J213116 sont cibles n° 1 du spectre test qui
+conditionne la Note II. Soumettre la demande Gemini/ESO 2027B via :
+- Gemini GNIRS : https://www.gemini.edu/observing/phase-ii
+- ou SOAR/Goodman ou NTT/SOFI (voie la plus courte, 4 m suffisent pour trancher
+  sous-naine L vs champ — cf. éval : « chercher le spectre test par la voie la
+  plus courte »).
+Conseil de la 6e évaluation : J213116 (Dec -12,8°, culmine ~55° depuis Mauna
+Kea) est le mieux placé pour GNIRS ; J011705 (Dec -48,5°, culmine ~22°) relève
+plutôt de X-shooter/FTC 118A.
+
+--------------------------------------------------------------------------------
+ACTION 8 — EMPILER unTimely DEPUIS VOTRE RÉSEAU (~30 min, nouvelles données)
+--------------------------------------------------------------------------------
+(Ajout du 21e tour. IRSA est en timeout depuis l'environnement d'exécution
+— filtrage réseau du sandbox, re-testé le 16/12 — mais les produits sont
+PUBLICS avec DOI. Essai 2026 (DOI 10.5281/zenodo.25244354) a déjà utilisé
+unTimely pour ses empilements multi-époques : la méthode est validée de
+l'extérieur, il ne reste qu'à l'exécuter sur nos cibles.)
+Portées utiles (toutes sur irsa.ipac.caltech.edu, DOI citables) :
+  - unTimely 2010-2020 : DOI 10.26131/IRSA580 (photométrie WISE par époque)
+  - spectres SPHEREx DR1 + QR3 au niveau des trames : 10.26131/IRSA678 / 662
+  - Euclid DR1 MER Wide / Deep : 10.26131/IRSA673 / 675
+Recette (à exécuter depuis votre réseau, sans compte) :
+  0. LE PLUS SIMPLE — batch 0-clic v2 : download/paquet_irsa_batch_0clic_v2.zip
+     (ou le dossier download/paquet_irsa/). La v2 cible Euclid MER (Q1+DR1)
+     + SIR + SPHEREx — unTimely est déjà récupéré côté agent via le bucket
+     S3 public nasa-irsa-wise (percée du 22e tour ; extraction des 163
+     cibles en cours). Dézipper, copier dedans le fichier
+     upload/oauth_token_relais.json du projet (le jeton Drive — il n'est pas
+     dans le zip, qui est lui-même synchronisé sur Drive), puis double-cliquer
+     lancer_windows.bat (ou lancer_mac_linux.sh). Le batch sonde IRSA, découvre
+     les tables, récupère unTimely sur les 163 cibles + le SIR Euclid de
+     J181011, et pousse tout SEUL dans le dossier Drive dédié
+     « 08-donnees-irsa » (déjà créé sous « Livrables 19e tour »). Python 3.8+
+     suffit, aucune dépendance, ~5-10 min. Détails : LISEZMOI-PAPIER.txt du
+     paquet (bugs du run v1 corrigés : parents Drive + comptage honnête +
+     vérification du contenu du dossier après envoi). Si votre réseau
+     bloque IRSA aussi, le bilan le dit et tout reste en local
+     (irsa_data/) — relancer depuis un autre réseau.
+  1. me dire « exécute unTimely » quand un environnement joignant IRSA est
+     disponible (par exemple relancer la session depuis votre box) — je
+     rejoue la recette tour14/tour15 sur les 163 cibles prioritaires
+     (28 W2-only + 15 métallicité + top-120), contrôle de cohérence PM
+     obligatoire (78 fortuites rejetées au 18e tour : sans ce contrôle les
+     « parallaxes » de quiescents sont du bruit) ;
+  2. ou, si vous préférez le faire vous-même : requêtes cônes (2-5") sur
+     le TAP IRSA (https://irsa.ipac.caltech.edu/TAP/sync, ADQL, positions
+     propagées à l'époque de la requête), un fichier
+     byw_untimely_empilement.csv au format de byw_allwise_empilement.csv,
+     et le retour du CSV dans le dossier — je l'intègre et régénère la
+     figure/section du rapport.
+  3. Priorité dans la science : (i) courbes photométriques W2 par époque des
+     28 W2-only (variabilité ? binarité ? J004151 -0,65 et J162600 +1,16,
+     les 2 cas consignés au 14e tour, se tranchent ici) ; (ii) re-valider
+     les 12 Y0/Y1 SPHEREx basse résolution sur les trames DR1+QR3 ;
+     (iii) J181011 (piste Euclid Q1) contre le SIR euclid.objectid
+     _spectrafile_association_dr1.
+Récompense : la Note II et le plan sol gagnent leurs preuves photométriques
+manquantes ; c'est la suite du journal du 15e tour la plus vite exécutable.
+
+--------------------------------------------------------------------------------
+RÈGLES D'OR (leçons du 19e tour, à garder pour toute la suite)
+--------------------------------------------------------------------------------
+1. Un seul concept-recervoir Zenodo (25227975) pour toute la vie du dossier ;
+   minting = « New version » uniquement.
+2. Un chiffre publié n'est vrai que rejoué depuis les CSV sources avec la
+   convention tracée — le tour 18 était interne-cohérent et faux.
+3. Les documents fusionnés (couvertures, sommaires) entrent dans la passe
+   qualité Q1 — c'était la cause racine des survies de valeurs obsolètes.
+4. Liste NON vérifié maintenue : unTimely (IRSA injoignable d'ici — ACTION 8 :
+   exécution depuis votre réseau), complétude SPHEREx extrapolée, ETC
+   officiel (attend compte STScI), envoi courriel BYW (acte humain),
+   soumission Note I (acte humain), GNIRS 2027B (acte humain).
+5. (21e tour) Une « preuve » externe ne vaut que pour ce qu'elle démontre :
+   Essai 2026 prouve que la NICHE est active (argument de contexte pour le
+   DDT), PAS que le trio est sur le point d'être typé (la menace réelle
+   reste SPHEREx 3-5 µm) — le dossier l'utilise déjà ainsi (rapport
+   § 10.7/§ 10.11/§ 10.12) ; ne pas l'amplifier dans les soumissions.
+
+Fichiers prêts dans download/ :
+  01..05_*.pdf (dossier re-fusionné, corrections des 19e-21e tours)
+  reponse_evaluation_2026-12-16_tour19.pdf (erratum complet + preuves)
+  reponse_evaluation_2026-12-16_tour20.pdf (purge des 7 dérives + gate)
+  reponse_evaluation_2026-12-16_tour21.pdf (réponse évaluateur + IRSA)
+  zenodo_v19_metadata.json (métadonnées de dépôt, prêtes à copier)
+  courriel_byw_equipe_en.txt (à envoyer — ACTION 4)
+  courrier_zenodo_support_v19.txt (à envoyer — ACTION 3)
+  donnees/ (39 CSV corrigés — byw_parallaxes_classement_spt.csv régénéré,
+            byw_y_jwst_etc_apt.csv réordonné tour 17)
+  graphiques/ (23 figures — 13 et 20 régénérées corrigées)

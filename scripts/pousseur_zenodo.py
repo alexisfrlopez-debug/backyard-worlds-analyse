@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""POUSSEUR ZENODO 1-CLIC — Backyard Worlds : minting de la version 25 du
+"""POUSSEUR ZENODO 1-CLIC — Backyard Worlds : minting de la version 26 du
 concept 10.5281/zenodo.25227975 (protocole éprouvé des tours 11-15).
 
 Le moteur fait TOUT, dans l'ordre, et s'arrête au premier problème :
   1. résout la dernière version publiée du concept (v15 = record 25277692) ;
   2. crée le brouillon de nouvelle version (POST /records/{id}/versions) ;
-  3. déclare, dépose et commit l'archive backyard_worlds_analyse_tour25.zip ;
-  4. pose les métadonnées v25 LUES de zenodo_v25_metadata.json (rien à
+  3. déclare, dépose et commit l'archive backyard_worlds_analyse_tour26.zip ;
+  4. pose les métadonnées v26 LUES de zenodo_v26_metadata.json (rien à
      recopier à la main) ;
   5. publie (PUBLISH) — le DOI de version naît de CE clic ;
   6. vérifie le md5 du bord contre l'archive locale, deux lectures espacées.
@@ -32,16 +32,16 @@ import urllib.error
 import urllib.request
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-ARCHIVE = os.path.join(ICI, "backyard_worlds_analyse_tour25.zip")
-META = os.path.join(ICI, "zenodo_v25_metadata.json")
+ARCHIVE = os.path.join(ICI, "backyard_worlds_analyse_tour26.zip")
+META = os.path.join(ICI, "zenodo_v26_metadata.json")
 JETON = os.path.join(ICI, "zenodo.txt")
-JOURNAL = os.path.join(ICI, "PUSHER-ZENODO-V25-JOURNAL.log")
+JOURNAL = os.path.join(ICI, "PUSHER-ZENODO-V26-JOURNAL.log")
 
 BASE = "https://zenodo.org"
 CONCEPT = "25227975"        # DOI de concept : 10.5281/zenodo.25227975
 DERNIER = "25277692"        # v15 — dernière version publiée du concept
-KEY = "backyard_worlds_analyse_tour25.zip"
-VERSION_ATTENDUE = "25.0"
+KEY = "backyard_worlds_analyse_tour26.zip"
+VERSION_ATTENDUE = "26.0"
 CTX = ssl.create_default_context()
 
 
@@ -165,7 +165,7 @@ def main():
     jeton = charge_jeton()
     taille = os.path.getsize(ARCHIVE)
     empreinte = md5_local(ARCHIVE)
-    log(f"POUSSEUR ZENODO v25 — archive {taille / 1e6:.1f} Mo, md5 {empreinte}")
+    log(f"POUSSEUR ZENODO v26 — archive {taille / 1e6:.1f} Mo, md5 {empreinte}")
     log(f"concept 10.5281/zenodo.{CONCEPT} — cible : version {VERSION_ATTENDUE}")
 
     # 1) dernière version publiée du concept
@@ -190,7 +190,7 @@ def main():
     if version_en_ligne == VERSION_ATTENDUE:
         log(f"la version {VERSION_ATTENDUE} est DÉJÀ en ligne — DOI "
             f"{rec.get('doi')} ; rien à faire.")
-        log(f"RESULTAT|byw25|VERT|{rec.get('doi')}|{base_id}")
+        log(f"RESULTAT|byw26|VERT|{rec.get('doi')}|{base_id}")
         return 0
 
     # 2) brouillon de nouvelle version (idempotent)
@@ -270,9 +270,9 @@ def main():
     log(f"md5 bord == local : {'VERT byte-byte' if vert else 'À RELIRE (' + md5_bord + ' vs ' + empreinte + ')'}")
     log(f"À CITER (concept) : https://doi.org/10.5281/zenodo.{CONCEPT}")
     if vert:
-        log(f"RESULTAT|byw25|VERT|{rec.get('doi')}|{draft_id}")
+        log(f"RESULTAT|byw26|VERT|{rec.get('doi')}|{draft_id}")
         return 0
-    log(f"RESULTAT|byw25|A_RELIRE|{rec.get('doi')}|{draft_id}")
+    log(f"RESULTAT|byw26|A_RELIRE|{rec.get('doi')}|{draft_id}")
     return 0
 
 
