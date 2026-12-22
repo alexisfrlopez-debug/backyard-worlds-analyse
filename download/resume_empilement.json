@@ -1,0 +1,48 @@
+{
+ "lignes_bande": 978,
+ "cibles": 163,
+ "detect_avant5": 47,
+ "detect_1_bande_snr5": 148,
+ "detect_combinee_snr5": 159,
+ "detect_combinee_snr10": 154,
+ "snr_bande_median": 23.5,
+ "snr_bande_max": 5690.0,
+ "par_bande": {
+  "SPHEREx-D1": {
+   "n_empilements": 163,
+   "det5": 106,
+   "det10": 89,
+   "snr_median": 12.83
+  },
+  "SPHEREx-D2": {
+   "n_empilements": 163,
+   "det5": 135,
+   "det10": 127,
+   "snr_median": 27.83
+  },
+  "SPHEREx-D3": {
+   "n_empilements": 163,
+   "det5": 140,
+   "det10": 134,
+   "snr_median": 35.44
+  },
+  "SPHEREx-D4": {
+   "n_empilements": 163,
+   "det5": 143,
+   "det10": 136,
+   "snr_median": 39.22
+  },
+  "SPHEREx-D5": {
+   "n_empilements": 163,
+   "det5": 140,
+   "det10": 123,
+   "snr_median": 22.75
+  },
+  "SPHEREx-D6": {
+   "n_empilements": 163,
+   "det5": 102,
+   "det10": 66,
+   "snr_median": 7.38
+  }
+ }
+}

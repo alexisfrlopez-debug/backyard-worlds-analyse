@@ -1,0 +1,111 @@
+{
+ "run": {
+  "voie": "CAOM",
+  "images": 119695,
+  "lignes_brutes": 137095,
+  "cibles": 163,
+  "sans_mesure": 0,
+  "epoques_distinctes": 119695,
+  "dupliquees": 16928,
+  "mesures_par_bande": {
+   "SPHEREx-D1": 22882,
+   "SPHEREx-D2": 23805,
+   "SPHEREx-D3": 22054,
+   "SPHEREx-D4": 22729,
+   "SPHEREx-D5": 23714,
+   "SPHEREx-D6": 21911
+  },
+  "centrage_wcs": 136618,
+  "centrage_centre": 477
+ },
+ "empilement": {
+  "cibles": 163,
+  "detect_combinee_snr5": 159,
+  "detect_combinee_snr10": 154,
+  "detect_1_bande_snr5": 148,
+  "snr_bande_median": 23.5,
+  "snr_bande_max": 5690.0,
+  "par_bande": {
+   "SPHEREx-D1": {
+    "det5": 106,
+    "snr_median": 12.83
+   },
+   "SPHEREx-D2": {
+    "det5": 135,
+    "snr_median": 27.83
+   },
+   "SPHEREx-D3": {
+    "det5": 140,
+    "snr_median": 35.44
+   },
+   "SPHEREx-D4": {
+    "det5": 143,
+    "snr_median": 39.22
+   },
+   "SPHEREx-D5": {
+    "det5": 140,
+    "snr_median": 22.75
+   },
+   "SPHEREx-D6": {
+    "det5": 102,
+    "snr_median": 7.38
+   }
+  }
+ },
+ "croisement": {
+  "n": 163,
+  "couleurs_completes": 115,
+  "couleurs_incompletes": 48,
+  "zero_couleur": 9,
+  "non_detectees": 4,
+  "croisees_w2w3": 158,
+  "gaia_parallaxe_3sig": 31,
+  "couleurs_manquantes_par_bande": {
+   "D1-D2": 40,
+   "D2-D3": 20,
+   "D3-D4": 15,
+   "D4-D5": 16,
+   "D5-D6": 19
+  }
+ },
+ "classif": {
+  "kmeans_n": 115,
+  "kbest": 3,
+  "silhouette": 0.293,
+  "ari_L_T": -0.004,
+  "purete": 0.461,
+  "loocv_5couleurs": 0.791,
+  "loocv_6var": 0.832,
+  "loocv_w2w3": 0.842,
+  "spearman_w2w3_type": 0.422,
+  "n_spearman": 158
+ },
+ "spectres": {
+  "t8_rouges_chi20": 15,
+  "nord_gnirs": 11,
+  "australes": 4,
+  "w23_max": 4.89,
+  "chi_min": 21.7,
+  "chi_max": 1840.0
+ },
+ "reprise_dr2": {
+  "incompletes": 48,
+  "repartition_prio": {
+   "P7": 1,
+   "P6": 5,
+   "P5": 2,
+   "P4": 4,
+   "P3": 1,
+   "P2": 6,
+   "P1": 26,
+   "P0": 3
+  },
+  "p5_p7": 8
+ },
+ "mesures_stats": {
+  "n_mesures_median": 414,
+  "n_mesures_min": 282,
+  "n_mesures_max": 45685,
+  "frac_snr5_median": 0.157
+ }
+}

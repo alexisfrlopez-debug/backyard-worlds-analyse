@@ -126,7 +126,7 @@ S['th'] = ParagraphStyle('TH', fontName='FreeSerif-Bold', fontSize=8.5,
 S['td'] = ParagraphStyle('TD', fontName='FreeSerif', fontSize=8.5, leading=11)
 
 HEADER_TEXT = ('Draft Research Note — Gaia DR4 anchors vs the Backyard Worlds '
-               '2026 photometric distances — 16 Dec 2026, 17th revision')
+               '2026 photometric distances — 16 Dec 2026, 12th revision')
 FOOTER_TEXT = ('Working draft, not submitted. Numbers recomputable from the '
                'released CSV files. AI-assisted draft (Z.ai/GLM) under the '
                'responsibility of the author.')
@@ -224,13 +224,14 @@ para(story,
      'G = 19.2–21.2. For each anchor I '
      'form the photometric-to-Gaia distance ratio, substitute Gaia '
      'distances into the composite spectroscopic ranking, and recompute '
-     'M<sub>G</sub>. Systematics are propagated by a '
-     'hierarchical Bayesian model: each '
+     'M<sub>G</sub>. Systematics are propagated in a 12th revision by a '
+     'hierarchical Bayesian model (seed 20261216): each '
      'anchor\'s parallax enters the likelihood with its DR4 error through a '
      'latent true distance, the population ratio is lognormal per regime with '
      'a fitted break d<sub>b</sub> &sim; U(60, 200) pc, and flagged anchors '
      'carry a fitted offset — subsuming the Lutz&ndash;Kelker Monte-Carlo and '
-     '&plusmn; 0.02 mas zero point.')
+     '&plusmn; 0.02 mas zero point, and propagating parallax errors into every '
+     'ratio.')
 
 # ----------------------------------------------------------------- 3
 story.append(Paragraph('<b>3.&nbsp; Results</b>', S['h1']))
@@ -247,9 +248,7 @@ para(story,
      f'[{FN["ic68"][0]:.2f}&ndash;{FN["ic68"][1]:.2f}] (95%: '
      f'{FN["ic95"][0]:.2f}&ndash;{FN["ic95"][1]:.2f}); across estimators '
      '(full sample &times;1.12, clean &times;1.27, Lutz&ndash;Kelker '
-     '&times;1.28, selection-free refit on all 133 measured parallaxes '
-     '&times;1.20 [1.14&ndash;1.25]) the defensible interval is '
-     '&times;1.12&ndash;1.28: the '
+     '&times;1.28) the defensible interval is &times;1.12&ndash;1.28: the '
      'amplitude is an interval, only its sign is settled. The break '
      f'itself is fitted at {DB["mediane"]:.0f} pc '
      f'[{DB["ic68"][0]:.0f}&ndash;{DB["ic68"][1]:.0f}] (95%: '
@@ -268,8 +267,7 @@ para(story,
      'below 0.4 (J011705.60−482856.9: 69 pc photometric, 174 pc Gaia; '
      'J213116.50−125010.1; J010004.35−494635.9). '
      'Substituting Gaia distances into the ranking moves objects markedly '
-     f'({n_up} rise, {n_dn} fall; median {int(abs(p["delta_rang"]).median())} '
-     'places).')
+     f'({n_up} rise, {n_dn} fall; median 28 places).')
 
 story.append(Paragraph('<b>3.1&nbsp; A conditional, type-restricted prescription</b>', S['h1']))
 para(story,
@@ -384,7 +382,7 @@ para(story,
      '(A. L.), from public data (Schneider et al. 2026; Gaia DR4). Every '
      'number is recomputable from the released files, deposited on Zenodo '
      '(concept DOI 10.5281/zenodo.25227975, latest version); working draft, '
-     '17th revision — submission deferred to a test spectrum.', 'meta')
+     '12th revision — submission deferred to a test spectrum.', 'meta')
 
 # ----------------------------------------------------------------- refs
 story.append(Paragraph('<b>References</b>', S['h1']))

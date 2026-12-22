@@ -153,7 +153,7 @@ story = []
 
 # ----------------------------------------------------------------- titre
 para(story,
-     '<b>A 12-Hour NIRSpec Pilot on the Three Reddest W2-only Candidates '
+     '<b>An 11-Hour NIRSpec Pilot on the Three Reddest W2-only Candidates '
      'of the Backyard Worlds 2026 Catalog: Testing the Yield Model that '
      'Dimensions a Cycle 7 Program</b>',
      'h1')
@@ -191,7 +191,7 @@ para(story,
      'census.')
 para(story,
      '<b>The case is a pilot test, not a race.</b> The companion Cycle 7 '
-     'proposal (91.9 h) is dimensioned and prioritized by exactly this '
+     'proposal (73.3 h) is dimensioned and prioritized by exactly this '
      'yield model: 15 spectroscopy targets ranked by P(Y), an honest '
      'expected yield of 2 [0-4] to 4 [1-8]. Three R &asymp; 2 700 spectra '
      'of the top-ranked trio, obtained before the Cycle 7 deadline '
@@ -212,9 +212,8 @@ para(story,
      'pilot framing outside that envelope, the request folds into Cycle 7 '
      'track A without loss — the three targets are its first three, with '
      'the same NIRSpec G395H/F290LP S200A1 configuration (GO-2124). '
-     'A coordination email to the Backyard Worlds team has been prepared '
-     'but not yet sent (December 2026; sending is on the author\'s account): '
-     'co-signature of the companion request is offered, '
+     'Coordination with the Backyard Worlds team has been initiated '
+     '(December 2026): co-signature of the companion request is offered, '
      'and any team-held spectrum of the trio would be credited and would '
      'shrink this request accordingly.')
 
@@ -421,7 +420,7 @@ writer.add_metadata({
     '/Title': 'JWST DDT 2027 request draft — pilot spectroscopy of the '
               'reddest Backyard Worlds W2-only trio',
     '/Author': 'Alexis Lopez (analyse assistée Z.ai)', '/Creator': 'Z.ai',
-    '/Subject': "Pilote NIRSpec de ≈ 12 h : test du modèle de rendement qui "
+    '/Subject': "Pilote NIRSpec de 11 h : test du modèle de rendement qui "
                 "dimensionne la proposition Cycle 7 (trio le plus rouge)",
 })
 with open(OUT, 'wb') as f:

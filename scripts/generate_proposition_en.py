@@ -206,7 +206,7 @@ def kpi_row(story, items):
 
 # ---------------------------------------------------------------- data
 jw = pd.read_csv(CSV_JW, encoding='utf-8-sig')
-liste17 = pd.read_csv(f'{ROOT}/download/donnees/byw_cycle7_liste_tour17.csv',
+liste12 = pd.read_csv(f'{ROOT}/download/donnees/byw_cycle7_liste_tour12.csv',
                       encoding='utf-8-sig')            # 15 cibles voie A, tour 12
 prog12 = json.load(open(f'{ROOT}/data/tour12_programme.json', encoding='utf-8'))
 yld12 = json.load(open(f'{ROOT}/data/tour12_yield_regen.json', encoding='utf-8'))
@@ -215,21 +215,18 @@ tot_min, tot_med, tot_max = int(jours.min()), jours.median(), int(jours.max())
 n_conf = int(jw['mouvement_confirme'].sum())
 n_faible = len(jw) - n_conf
 assert (n_conf, n_faible) == (21, 7), (n_conf, n_faible)
-N_A17 = len(liste17)
-assert N_A17 == 21, N_A17
+N_A12 = len(liste12)                                    # 15
 H_SPEC, H_IMG, H_MIRI = 2.5, 0.6, 1.2
-bA = N_A17 * H_SPEC + N_A17 * H_IMG                     # spectro + snapshots
+bA = N_A12 * H_SPEC + N_A12 * H_IMG                     # spectro + snapshots
 bB = n_faible * 4 * H_IMG                               # 4 époques phasées parallaxe
 bC = 3 * H_SPEC
 bCONT = H_SPEC                                          # 1 visite de contingence
 bD = 3 * H_MIRI
-TOT17 = bA + bB + bC + bCONT
-assert abs(TOT17 - 91.9) < 0.05, TOT17
-assert 50.0 < TOT17 <= 130.0   # Medium category, Cycle 6 scale (JDox 2026-07-20)
-print(f"Cycle 7 (tour 17): {len(jw)} candidates; windows {tot_min}-{tot_max} d "
-      f"(median {tot_med:.0f}); track A: all {N_A17} of {n_conf} confirmed; "
-      f"budget A(snapshots incl.)+B(4 epochs)+C+contingency = {TOT17:.1f} h "
-      f"(+MIRI = {TOT17 + bD:.1f} h) - Medium category > 50 and <= 130 h")
+TOT12 = bA + bB + bC + bCONT
+assert abs(TOT12 - 73.3) < 0.05, TOT12
+print(f"Cycle 7 (tour 12): {len(jw)} candidates; windows {tot_min}-{tot_max} d "
+      f"(median {tot_med:.0f}); track A: {N_A12} of {n_conf} selected; "
+      f"budget A(snapshots incl.)+B(4 ép.)+C+contingence = {TOT12:.1f} h")
 
 # ---------------------------------------------------------------- story
 story = []
@@ -239,8 +236,8 @@ story.append(HRFlowable(width='100%', thickness=1.2, color=ACCENT,
                         spaceBefore=0, spaceAfter=12))
 kpi_row(story, [
     ('28', 'W2-only Y candidates (24 with no public spectrum)'),
-    ('21 / 7', 'direct spectroscopy (track A) / imaging-first (B)'),
-    ('91.9 h', 'requested time (Medium category, > 50 and <= 130 h)'),
+    ('15 / 7 / 6', 'selected (track A) / imaging-first (B) / in reserve'),
+    ('73.3 h', 'requested time (Medium category, <= 75 h)'),
     ('4 epochs', 'parallax-phased, for the 7 track-B targets'),
 ])
 para(story,
@@ -257,9 +254,8 @@ para(story,
      "parameter set with a published per-target noise budget, and APT-ready "
      "target files. The 12th revision (16 December 2026) adds the target-"
      "acquisition strategy, four parallax-phased track-B epochs, a data-"
-     "reduction plan; the 17th revision (16 December 2026) restores track A to "
-     "all 21 motion-confirmed targets after re-sourcing the Cycle 6 GO size "
-     "categories (JDox: Medium > 50 and <= 130 h). The document "
+     "reduction plan, and tightens the spectroscopy list to the 15 targets "
+     "top-ranked by the externally recalibrated color model. The document "
      "remains double-anonymous and will need final adjustment to the exact "
      "rules of the call expected in July 2027.")
 data_table(story, ['Field', 'Detail'], [
@@ -273,21 +269,20 @@ data_table(story, ['Field', 'Detail'], [
      "· NIRCam — F444W imaging (acquisition snapshots + four parallax-phased "
      "epochs) · MIRI F770W option "],
     ['Targets', "28 Y dwarf candidates detected only in the W2 band "
-                "(CatWISE2020): 21 motion-confirmed (>= 3-sigma) form track A "
-                "(direct NIRSpec spectroscopy), 7 low-significance "
-                "(< 3-sigma) form track B (imaging first); 24 have no public "
+                "(CatWISE2020): 21 motion-confirmed (>= 3-sigma) of which the "
+                "15 top-ranked by the recalibrated color model form track A, "
+                "7 low-significance (< 3-sigma) form track B, 6 motion-"
+                "confirmed stay in reserve; 24 have no public "
                 "spectrum, 3 already carry a low-resolution SPHEREx spectrum "
                 "(Cepeda-Arroita & Rebolo 2026)"],
     ['Requested time',
-     "91.9 h: A ~ 65.1 h (21 NIRSpec spectra + 21 NIRCam F444W acquisition "
+     "73.3 h: A ~ 46.5 h (15 NIRSpec spectra + 15 NIRCam F444W acquisition "
      "snapshots) + B ~ 16.8 h (7 × 4 NIRCam epochs phased on the parallax "
      "factor) + C ~ 7.5 h (NIRSpec follow-up of 3 confirmed track-B targets) "
-     "+ 2.5 h contingency (one repeat visit); Cycle 6 Medium category: "
-     "> 50 and <= 130 h, 12-month exclusive access by default, 5 pages "
-     "(JDox 'JWST General Observer (GO) Proposals', published 2026-07-20, "
-     "consulted 2026-12-16); the MIRI option D "
-     "(~3.6 h, total 95.5 h) is not costed — estimates to be confirmed with "
-     "the ETC and APT"],
+     "+ 2.5 h contingency (one repeat visit); 75 h is the Medium/Large "
+     "boundary (Medium: > 25 and <= 75 h, 12-month exclusive access by "
+     "default): the program targets the Medium category; the MIRI option D "
+     "(~3.6 h) is not costed — estimates to be confirmed with the ETC and APT"],
     ['Execution window',
      "July 1, 2028 – June 30, 2029 (Cycle 7 GO period)"],
     ['Submission',
@@ -314,11 +309,10 @@ para(story,
      "mas/yr): 21 reach confirmation at >= 3-sigma — a significance that "
      "rules out quasars and red galaxies, which are extragalactic and "
      "therefore motionless — while 7 remain of low significance (< 3-sigma). "
-     "We request 91.9 hours in Cycle 7 to (i) observe all 21 of "
+     "We request 73.3 hours in Cycle 7 to (i) observe the 15 top-ranked of "
      "the motion-confirmed candidates — ranked by the color model externally "
-     "recalibrated on the SPHEREx gold standard; the only documented "
-     "exclusion is evidence-driven (J010951: T8 in its SPHEREx spectrum, on "
-     "track B) — each with an NIRCam F444W acquisition snapshot followed "
+     "recalibrated on the SPHEREx gold standard, with two evidence-driven "
+     "exceptions — each with an NIRCam F444W acquisition snapshot followed "
      "by a NIRSpec G395H/F290LP spectrum: spectral type, effective "
      "temperature, place in the Y dwarf sequence; (ii) acquire four epochs of "
      "NIRCam F444W imaging on the 7 low-significance candidates, phased on "
@@ -425,18 +419,19 @@ para(story,
      f"catalog (W2-only table). The spectroscopy list of the 12th revision is "
      f"ranked by the externally recalibrated color model (P(Y), file "
      f"<i>byw_y_rendement_modele.csv</i> regenerated) — the model that "
-     f"dimensions the program also prioritizes it: the 21 targets "
-     f"of track A (all motion-confirmed) carry the expected yield "
-     f"(2 [0-6] at the strict limit, 5 [2-10] under realistic censoring). One "
-     f"documented exclusion cuts one way: J010951.45+061301.3 (T8 at "
-     f"spectrum, P(Y) = 0.18) is kept out of any spectroscopy — evidence "
-     f"beats the color prior. The three SPHEREx-typed candidates "
-     f"(J010951 T8; J162509 and J194325, Y0-indicated) remain in the plan: "
-     f"none has any R = 2 700 spectrum, and the Y0 indications argue for "
-     f"keeping them. All "
+     f"dimensions the program also prioritizes it: the 15 selected targets "
+     f"of track A (of 21 motion-confirmed) carry most of the expected yield "
+     f"(2 [0-4] at the strict limit, 4 [1-8] under realistic censoring). One "
+     f"documented exception cuts both ways: J162509.38−102829.6, Y0-indicated "
+     f"by its low-resolution SPHEREx spectrum, is included on that external "
+     f"evidence despite P(Y) = 0.03, while J010951.45+061301.3 (T8 at "
+     f"spectrum, P(Y) = 0.18) is excluded from any spectroscopy — evidence "
+     f"beats the color prior in both directions. The 6 remaining "
+     f"motion-confirmed candidates stay in reserve, rejoining the queue "
+     f"through track C if imaging or the DDT pilot reveals them redder. All "
      f"28 appear in Table 1 with a "
-     f"measured proper motion (150 to 1,202 mas/yr): all {n_conf} motion-confirmed "
-     f"ones form track A and "
+     f"measured proper motion (150 to 1,202 mas/yr): {n_conf} are motion-confirmed "
+     f"(track A + reserve) and "
      f"{n_faible} are of low significance (note 2, < 3-sigma — track B): for those "
      f"latter only, four-epoch imaging precedes any spectroscopy. None is known "
      f"to the UltraCoolSheet or SIMBAD (8-arcsecond cones), and the MAST "
@@ -449,11 +444,11 @@ para(story,
      f"none has any R ≈ 2 700 spectrum. Table 2 details the eight "
      f"highest-ranked candidates, all on track A; the complete list of 28, "
      f"with proper motions, significances and visibility windows, is provided "
-     f"in <i>byw_y_jwst_cycle7_plan.csv</i>, the 21-target track-A list in "
-     f"<i>byw_cycle7_liste_tour17.csv</i>.")
+     f"in <i>byw_y_jwst_cycle7_plan.csv</i>, the tour-12 selection in "
+     f"<i>byw_cycle7_liste_tour12.csv</i>.")
 c_rows = []
-jw_sel = jw[jw['nom_catwise'].isin(liste17['nom_catwise'])].merge(
-    liste17[['nom_catwise', 'rang_PY']], on='nom_catwise')
+jw_sel = jw[jw['nom_catwise'].isin(liste12['nom_catwise'])].merge(
+    liste12[['nom_catwise', 'rang_PY']], on='nom_catwise')
 jw_sel = jw_sel.sort_values('rang_PY')
 for _, r in jw_sel.head(8).iterrows():
     prem = str(r['fenetres_go_cycle7']).split(' ; ')[0]
@@ -474,12 +469,12 @@ data_table(story,
            ['No.', 'CatWISE designation', 'W2', 'W1−W2', 'mu (mas/yr)',
             'sigma', 'Track', 'C7 days', 'First GO window'],
            c_rows, [0.05, 0.225, 0.085, 0.10, 0.10, 0.06, 0.06, 0.08, 0.24],
-           caption="Eight highest-ranked candidates of the 21-target track-A "
+           caption="Eight highest-ranked candidates of the tour-12 track-A "
                    "selection (recalibrated color model; all motion-confirmed) "
                    "and their first visibility window within the "
                    "Cycle 7 GO period (solar elongation 85°–135°). Proper "
                    "motions and significances: Table 1 of Schneider et al. "
-                   "2026. J162509 (No. 19 of the selection, SPHEREx-indicated "
+                   "2026. J162509 (No. 15 of the selection, SPHEREx-indicated "
                    "Y0) is included on external evidence — the documented "
                    "exception.",
            aligns=['c', 'l', 'c', 'c', 'c', 'c', 'c', 'c', 'c'])
@@ -489,8 +484,8 @@ chapter(story, '5. Observation plan and time budget')
 para(story,
      "The program follows two parallel tracks, ordered by the significance of "
      "the proper motions already measured and ranked by the recalibrated "
-     "color model. <b>Track A — snapshot-referenced spectroscopy</b>: the 21 "
-     "motion-confirmed candidates (224 to 1,202 mas/yr) each "
+     "color model. <b>Track A — snapshot-referenced spectroscopy</b>: the 15 "
+     "selected motion-confirmed candidates (of 21; 224 to 1,202 mas/yr) each "
      "receive one NIRCam F444W acquisition snapshot followed, within weeks, "
      "by one NIRSpec G395H/F290LP spectrum in the "
      "S200A1 fixed slit — the slit of the GO-2124 precedent, the wide "
@@ -546,11 +541,11 @@ data_table(story,
            ['Component', 'Configuration', 'Targets', 'Unit time', 'Total'],
            [
                ['A — Spectroscopy',
-                'NIRSpec G395H/F290LP, S200A1 slit', '21 (PM >= 3-sigma)',
-                '~2.5 h (2 h on source)', '~52.5 h'],
+                'NIRSpec G395H/F290LP, S200A1 slit', '15 (of 21 PM >= 3-sigma)',
+                '~2.5 h (2 h on source)', '~37.5 h'],
                ['A\' — Acquisition snapshots',
-                'NIRCam F444W, referenced position', '21 (same targets)',
-                '~0.6 h', '~12.6 h'],
+                'NIRCam F444W, referenced position', '15 (same targets)',
+                '~0.6 h', '~9.0 h'],
                ['B — Astrometric imaging',
                 'NIRCam F444W, 4 parallax-phased epochs', '7 (PM < 3-sigma)',
                 '~0.6 h per epoch', '~16.8 h'],
@@ -562,29 +557,25 @@ data_table(story,
                ['D — MIRI option (reddest)',
                 'MIRI F770W, W1−W2 > 3.5', '3 (option, not costed)',
                 '~1.2 h', '~3.6 h'],
-               ['<b>Total A+A\'+B+C+cont.</b>', '—', '21 + 7 + 3 + 1', '—',
-                '<b>~91.9 h</b>'],
+               ['<b>Total A+A\'+B+C+cont.</b>', '—', '15 + 7 + 3 + 1', '—',
+                '<b>~73.3 h</b>'],
            ],
            [0.20, 0.30, 0.13, 0.20, 0.17],
-           caption="Indicative time budget (pre-ETC), 17th revision: track A is "
-                   "restored to all 21 motion-confirmed targets — the "
-                   "15-target tightening of the 12th revision rested on a "
-                   "stale 75 h Medium ceiling; the Cycle 6 GO size categories "
-                   "(JDox, published by STScI on 2026-07-20, consulted "
-                   "2026-12-16) place Medium at > 50 and <= 130 h, 12-month "
-                   "exclusive access, 5 pages —, each spectroscopy target "
-                   "receives an acquisition snapshot, track B gets four "
-                   "parallax-phased epochs and one contingency revisit is "
-                   "budgeted; the MIRI option (D) is not costed in the request.",
+           caption="Indicative time budget (pre-ETC), 12th revision: the "
+                   "spectroscopy list is tightened to 15 (recalibrated color "
+                   "model), each spectroscopy target receives an acquisition "
+                   "snapshot, track B gets four parallax-phased epochs and one "
+                   "contingency revisit is budgeted. Medium (> 25 and <= 75 h) "
+                   "keeps the 12-month exclusive access by default; the MIRI "
+                   "option (D) is not costed in the request.",
            aligns=['l', 'l', 'c', 'c', 'c'])
 para(story,
      "Three structural safeguards. First, the track separation protects "
-     "telescope time: the 21 motion-confirmed targets carry no "
+     "telescope time: the 15 motion-confirmed targets carry no "
      "astrometric-failure risk — their motion is already measured — and no "
      "NIRSpec hour is committed on track B until imaging has rejected "
      "contaminants; a failed track-B target costs only imaging visits "
-     "(~2.4 h), and the budgeted contingency revisit absorbs residual "
-     "placement failures. "
+     "(~2.4 h), and the 6 reserve candidates absorb descoping decisions. "
      "Second, the components are schedulable across the year: "
      "visibility windows span the whole GO period, which smooths the load "
      "and leaves replanning margin if an epoch is missed. Third, a Director's "
@@ -593,8 +584,8 @@ para(story,
      "J195303.00+770413.4, all motion-confirmed, 2027 windows of 217 to 365 "
      "days — would test the yield model that dimensions this request: "
      "under the recalibrated model 1 [0-3] Y are expected among the three; "
-     "a Y0 confirmation supports the censored scenario and the 21-target "
-     "track A, an all-T outcome supports descoping to the reddest — "
+     "a Y0 confirmation supports the censored scenario and the 15-target "
+     "track A, an all-T outcome supports descoping to the reddest 6-8 — "
      "either way the spectra convert a color statistic into types before "
      "the Cycle 7 deadline (~late September 2027).")
 
@@ -742,14 +733,11 @@ para(story,
      "worded so as to remain compatible with the double anonymity of the "
      "call. Updated in the 12th revision tour (16 Dec 2026): acquisition "
      "strategy (NIRCam snapshots + referenced blind pointings), four "
-     "parallax-phased track-B epochs, ETC anchor reconciled with the published "
+     "parallax-phased track-B epochs, spectroscopy list tightened to 15 by "
+     "the recalibrated color model, ETC anchor reconciled with the published "
      "benchmark, data-reduction plan added; the anonymization protocol "
      "(strip author names, repository and archive links from the submission "
-     "version) is detailed in the preparation dossier. Updated in the 17th "
-     "revision (16 Dec 2026): track A restored to all 21 motion-confirmed "
-     "targets after re-sourcing the Cycle 6 GO size categories (JDox, "
-     "published 2026-07-20: Medium > 50 and <= 130 h) — the former 75 h "
-     "ceiling dated from cycles 1-3.")
+     "version) is detailed in the preparation dossier.")
 
 # ---------------------------------------------------------------- 10
 chapter(story, '10. Preparation status and next steps')
@@ -768,13 +756,8 @@ data_table(story, ['Step', 'Status'], [
      'after the Cycle 6 results (March 2027)'],
     ['ETC parameter set + published noise budget (28 targets)',
      'DONE — companion dossier: F444W ≈ AB 19.0–20.3 (W2 + 3.34 ± 0.6, Jarrett '
-     '2011; 17th revision: empirical per-type color term and 0.32 mag '
-     'scatter measured on the 123 cross-matched SPHEREx spectra); '
-     'spectroscopy S/N ≈ 103 per element '
-     'at 2 h on source on the 4.0 µm continuum, ~7 min to S/N 25 there; in '
-     'the 3.3 µm CH4 typing band the measured SPHEREx flux ratios give '
-     'S/N ≈ 7-11 per element (combined depth detection ≈ 10-30σ per visit); '
-     'per-target budget released '
+     '2011); spectroscopy S/N ≈ 103 per element '
+     'at 2 h on source, ~7 min to S/N 25, per-target budget released '
      '(byw_bruit_par_cible.csv); the model reproduces the JDox benchmark '
      '(S/N = 10 at AB 24.5 in 10 ks — the tour-10 "2 mag below" anchor was a '
      'scaling error, corrected tour 12)'],
@@ -787,7 +770,7 @@ data_table(story, ['Step', 'Status'], [
      'tour 12); to run when the call opens (~July 2027)'],
     ['UNWISE/NEOWISE multi-epoch stacking to reinforce the track-B proper '
      "motions before submission; Cycle 6 approved-program cross-check (March 2027); coordination with the "
-     "Backyard Worlds team (email prepared, not yet sent; December 2026); refounded DDT pilot "
+     "Backyard Worlds team (initiated, December 2026); refounded DDT pilot "
      "decision for the reddest trio",
      'PENDING — 2027'],
 ], [0.42, 0.58],

@@ -16,7 +16,10 @@ interested.
 1. A distance-scale check of the catalog, anchored on Gaia DR4.
    Cross-matching the 3,006 confirmed candidates against Gaia DR4 (released
    2 December), I recover 171 of the 177 Gaia-detected sources and isolate 120
-   parallaxes at >= 3 sigma — 5.5 times the DR3 yield. Two regimes emerge: within a
+   parallaxes at >= 3 sigma, extended to 130 anchors by sweeping the full
+   catalog (the remaining 2,915 candidates: 96 Gaia counterparts, 16
+   sharing the catalog's proper motion, 10 new >= 3 sigma parallaxes) — 5.5
+   times the DR3 yield. Two regimes emerge: within a
    break fitted at ~112 pc, the photometric distances are short by a factor 1.12-1.28
    (a hierarchical Bayesian model propagating the DR4 parallax errors gives
    x1.25 [1.19-1.31] on the clean anchors; DR4's "unreliable astrometry" flags are
@@ -39,9 +42,9 @@ interested.
 
 3. Proposed coordination on follow-up.
    I have prepared (as anonymous, not-submitted working drafts): a JWST Cycle 7
-   proposal for the 28 W2-only candidates (15 NIRSpec G395H targets prioritized by a
+   proposal for the 28 W2-only candidates (21 NIRSpec G395H targets prioritized by a
    yield model recalibrated on the Cepeda-Arroita & Rebolo 2026 SPHEREx sample,
-   NIRCam astrometry with parallax-phased epochs; 73.3 h), a small 2027 DDT pilot on
+   NIRCam astrometry with parallax-phased epochs; 91.9 h, Medium category), a small 2027 DDT pilot on
    the three reddest, and a Gemini/ESO ground plan for the metallicity queue
    (GNIRS 2027B first). None of this is submitted anywhere. If the team is pursuing
    similar follow-up, I would be glad to step back, merge efforts, or join as
@@ -53,7 +56,7 @@ catalog's 61 volunteer co-authors are the discovery story), and nothing in my
 analysis challenges the catalog itself — the DR4 result is a property of the
 photometric distance scale, not of the discoveries.
 
-I am of course happy to share any intermediate file (the 120-anchor table, the
+I am of course happy to share any intermediate file (the 130-anchor table, the
 ranking with Gaia distances, the yield-model calibration) in whatever format is
 most useful.
 

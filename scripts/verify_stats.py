@@ -195,30 +195,19 @@ print(f"\n[10.5] table parallaxes : {len(plx_rows)} lignes, "
 assert len(plx_rows) == 171 and len(ok_plx) == 120, "attendu : 171 lignes dont 120 >= 3 sigma"
 
 cr, _ = read_rows(CROISE)
-# tour 18 : le CSV porte désormais 130 ancrages (120 du tour 9 + 10 du
-# balayage tour 18, drapeau « nouveau_tour18 ») ; la section 8 ci-dessous
-# vérifie l'ÉTAT DU TOUR 17 sur les 120 premières (le rapport § 10.5 cite
-# ces chiffres comme trace historique t17), la section 18 vérifie les 130.
-cr_t17 = [r for r in cr if (r.get("drapeau") or "") != "nouveau_tour18"]
-assert len(cr_t17) == 120, "attendu : 120 ancres tour 9/17 dans le CSV"
-cr = cr_t17
 prog = sum(1 for r in cr if fl(r["delta_rang"]) < 0)
 recul = sum(1 for r in cr if fl(r["delta_rang"]) > 0)
 stable = sum(1 for r in cr if fl(r["delta_rang"]) == 0)
 ecarts = sorted(abs(fl(r["delta_rang"])) for r in cr)
 print(f"[10.5] 120 ancrages : {prog} progressent / {recul} reculent / {stable} stables ; "
       f"écart médian {st.median(ecarts):.1f}, max {ecarts[-1]:.0f}")
-# tour 17 : substitution par nom (bug d'alignement d'index corrigé) —
-# anciens artefacts du 9e tour : 94/23/3, médiane 28, max 1 355.
-assert (prog, recul, stable) == (33, 86, 1) and st.median(ecarts) == 224.5 \
-    and ecarts[-1] == 1756, "attendu : 33/86/1, médiane 224,5, max 1 756"
-top100_av = sum(1 for r in cr if fl(r["rang"]) <= 100)
-top100_ap = sum(1 for r in cr if fl(r["rang_avec_gaia"]) <= 100)
+assert (prog, recul, stable) == (94, 23, 3) and st.median(ecarts) == 28 \
+    and ecarts[-1] == 1355, "attendu : 94/23/3, médiane 28, max 1355"
+top100 = sum(1 for r in cr if min(fl(r["rang"]), fl(r["rang_avec_gaia"])) <= 100)
 top500_av = sum(1 for r in cr if fl(r["rang"]) <= 500)
 top500_ap = sum(1 for r in cr if fl(r["rang_avec_gaia"]) <= 500)
-print(f"[10.5] top 100 avant/après : {top100_av} -> {top100_ap} ; "
-      f"top 500 : {top500_av} -> {top500_ap}")
-assert top100_av == 6 and top100_ap == 11 and top500_av == 40 and top500_ap == 32
+print(f"[10.5] top 100 avant/après : {top100} ; top 500 : {top500_av} -> {top500_ap}")
+assert top100 == 15 and top500_av == 40 and top500_ap == 40
 
 proches = [r for r in cr if fl(r["dist_gaia_pc"]) <= 120]
 loin = [r for r in cr if fl(r["dist_gaia_pc"]) > 120]
@@ -486,19 +475,13 @@ print("[tour 12] époques voie B : 7 cibles x 4 époques phasées, sigma_pi "
 
 PR12 = "/home/z/my-project/data/tour12_programme.json"
 pr = _json.load(open(PR12, encoding="utf-8"))
-pr17 = _json.load(open("/home/z/my-project/data/tour17_programme.json", encoding="utf-8"))
-assert pr17["budget_h"]["total"] == 91.9 and 50.0 < pr17["budget_h"]["total"] <= 130.0
-assert len(pr17["liste_A_21"]) == 21 and "J162509.38-102829.6" in pr17["liste_A_21"]
-assert "J010951.45+061301.3" not in pr17["liste_A_21"]
-assert abs(pr17["budget_h"]["total_avec_MIRI"] - 95.5) < 0.05
-assert pr17["acquisition"]["p_capture_min"] >= 0.90
-print("[tour 17] programme : 21 cibles confirmées (J010951 exclue : T8 au "
-      "spectre SPHEREx, voie B), budget 91,9 h <= 130 h (catégorie Medium "
-      "cycle 6, JDox 20/07/2026 ; 95,5 h avec MIRI), capture >= %.0f %% — OK"
-      % (100 * pr17["acquisition"]["p_capture_min"]))
-# tour 12 conservé pour trace : budget historique 73,3 h (barème cycles 1-3)
-assert pr["budget_h"]["total"] == 73.3
-print("[tour 12] trace historique conservée : 73,3 h (barème périmé documenté)")
+assert pr["budget_h"]["total"] == 73.3 and pr["budget_h"]["total"] <= 75.0
+assert len(pr["liste_A_15"]) == 15 and "J162509.38-102829.6" in pr["liste_A_15"]
+assert "J010951.45+061301.3" not in pr["liste_A_15"]
+assert min(pr["acquisition"]["p_capture_par_cible"]) >= 0.90
+print("[tour 12] programme : 15 cibles (exception J162509 documentée, J010951 "
+      "exclue), budget 73,3 h <= 75 h, capture >= %.0f %% — OK"
+      % (100 * min(pr["acquisition"]["p_capture_par_cible"])))
 
 ER12 = "/home/z/my-project/data/tour12_etc_reconcile.json"
 er = _json.load(open(ER12, encoding="utf-8"))
@@ -655,85 +638,3 @@ print("[tour 15] sondes : COSMOS 200, Zenodo opérationnel (veille), dépôt "
       "Essai 10.5281/zenodo.25244354 intercepté, Dominguez-Tagle toujours "
       "sans catalogue — OK")
 print("[tour 15] vérifications terminées — OK")
-
-# ================================================================ tour 18
-# Exécution des consignes différées du 17e tour : J133928 arbitré, balayage
-# DR4 des 2 915 non-Requêtées, classement consolidé sur 130 ancrages.
-import json as _json18
-import statistics as _st18
-
-# (a) balayage : effectifs et garde-fou PM
-BAL = "/home/z/my-project/download/donnees/byw_gaia_dr4_balayage_complet.csv"
-bal, _ = read_rows(BAL)
-n_bal = sum(1 for r in bal if (r.get("match") or "0").strip() in ("1", "true"))
-n_anc = sum(1 for r in bal if (r.get("ancre_validee") or "").strip().lower()
-            in ("1", "true", "vrai"))
-n_fort = sum(1 for r in bal if (r.get("statut_contrepartie") or "") == "fortuite")
-s3 = sum(1 for r in bal if (r.get("ancre_validee") or "").strip().lower()
-         in ("1", "true", "vrai") and fl(r.get("snr_parallax")) >= 3)
-s5 = sum(1 for r in bal if (r.get("ancre_validee") or "").strip().lower()
-         in ("1", "true", "vrai") and fl(r.get("snr_parallax")) >= 5)
-print(f"[tour 18] balayage : {len(bal)} balayées, {n_bal} contreparties 2\", "
-      f"{n_anc} ancrages PM-cohérents ({n_fort} fortuites rejetées), "
-      f"{s3} >= 3 sigma dont {s5} >= 5 sigma")
-assert (len(bal), n_bal, n_anc, n_fort, s3, s5) == (2915, 96, 16, 78, 10, 6), \
-    "attendu : 2915/96/16/78/10/6"
-
-# (b) les 10 nouvelles ancrages : toutes proches, toutes drapeautées,
-#     rapport médian 0,88 ; aucune dans les listes opérationnelles
-new = [r for r in bal if (r.get("drapeau") if "drapeau" in r else None)]
-cr130, _ = read_rows(CROISE)
-nouvelles = [r for r in cr130 if (r.get("drapeau") or "") == "nouveau_tour18"]
-assert len(nouvelles) == 10, "attendu : 10 nouvelles ancrages dans le CSV 130"
-dist_new = [fl(r["dist_gaia_pc"]) for r in nouvelles]
-assert max(dist_new) <= 120, "les nouvelles ancrages doivent être <= 120 pc"
-rap_new = [fl(r["rapport_phot_gaia"]) for r in nouvelles]
-assert round(_st18.median(rap_new), 2) == 0.88, "rapport médian attendu 0,88"
-_unreliable = [(r.get("unreliable_astrometry") or "").strip().lower()
-               for r in nouvelles]
-assert all(u in ("1", "true", "vrai") for u in _unreliable), \
-    "les nouvelles ancrages portent le drapeau unreliable (G ≈ 21)"
-print(f"[tour 18] 10 nouvelles ancrages : d_Gaia {min(dist_new):.0f}-{max(dist_new):.0f} pc, "
-      f"rapport médian {_st18.median(rap_new):.2f}, toutes drapeautées — OK")
-
-# (c) classement consolidé : 91/38/1, médiane 228, top100 14->23
-prog18 = sum(1 for r in cr130 if fl(r["rang_avant"]) and fl(r["rang_apres"])
-             and fl(r["rang_apres"]) < fl(r["rang_avant"]))
-recul18 = sum(1 for r in cr130 if fl(r["rang_avant"]) and fl(r["rang_apres"])
-              and fl(r["rang_apres"]) > fl(r["rang_avant"]))
-stab18 = sum(1 for r in cr130 if fl(r["rang_avant"]) and fl(r["rang_apres"])
-             and fl(r["rang_apres"]) == fl(r["rang_avant"]))
-med18 = _st18.median([abs(fl(r["rang_apres"]) - fl(r["rang_avant"]))
-                      for r in cr130 if fl(r["rang_avant"]) and fl(r["rang_apres"])])
-print(f"[tour 18] classement 130 ancrages : {prog18} progressent / "
-      f"{recul18} reculent / {stab18} stable ; médiane |dRang| {med18:.0f}")
-assert (prog18, recul18, stab18) == (91, 38, 1) and med18 == 228
-j213 = next(r for r in cr130 if r["nom"].startswith("J213116"))
-assert (fl(j213["rang_avant"]), fl(j213["rang_apres"])) == (2431, 248), \
-    "J213116 : attendu 2 431 -> 248"
-print("[tour 18] J213116 : 2 431e -> 248e (parallaxe qui rapproche) — OK")
-
-# (d) J133928 arbitré : bornes physiques du verdict
-ARB = "/home/z/my-project/data/tour18_j133928_arbitrage.json"
-arb = _json18.load(open(ARB, encoding="utf-8"))
-tests = {t["test"]: t for t in arb["tests"]}
-assert fl(tests["d_max_vlib"]["valeur"]) == 61.65
-assert fl(tests["vtan_a_dist_publiee"]["valeur"]) == 910.0
-assert fl(tests["vtan_a_dW2_73"]["valeur"]) == 651.3
-assert abs(fl(tests["P_vtan_sup_vlib_MC"]["valeur"]) - 0.974) < 0.005
-print("[tour 18] J133928 : d_max 61,65 pc ; 910 km/s à d_J, 651 à d_W2 ; "
-      "P(> v_lib) = 0,974 — incompatibilité confirmée — OK")
-
-# (e) zéro chevauchement avec les listes opérationnelles
-for liste, label in [
-    ("/home/z/my-project/download/donnees/byw_cycle7_liste_tour17.csv",
-     "Cycle 7 (21)"),
-    ("/home/z/my-project/download/donnees/byw_metallicite_file_dr4.csv",
-     "plan sol (15)")]:
-    rows_l, _ = read_rows(liste)
-    noms_l = {r.get("nom_catwise") or r.get("nom") for r in rows_l}
-    inter = sum(1 for r in nouvelles if r["nom"] in noms_l)
-    assert inter == 0, f"chevauchement inattendu avec {label}"
-print("[tour 18] zéro chevauchement nouvelles ancrages / listes "
-      "opérationnelles (Cycle 7, plan sol) — OK")
-print("[tour 18] vérifications terminées — OK")

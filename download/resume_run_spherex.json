@@ -1,0 +1,24 @@
+{
+ "lignes": 137095,
+ "cibles_mesurees": 163,
+ "cibles_attendues": 163,
+ "cibles_sans_mesure": [],
+ "mesures_par_bande": {
+  "SPHEREx-D1": 22882,
+  "SPHEREx-D2": 23805,
+  "SPHEREx-D3": 22054,
+  "SPHEREx-D4": 22729,
+  "SPHEREx-D5": 23714,
+  "SPHEREx-D6": 21911
+ },
+ "epoques_distinctes": 119695,
+ "dupliquees": 16928,
+ "snr_median": 2.9,
+ "snr_max": 278842.1,
+ "cibles_snr5": 141,
+ "cibles_snr10": 128,
+ "centrage": {
+  "wcs": 136618,
+  "centre": 477
+ }
+}

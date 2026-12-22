@@ -1,24 +1,29 @@
 cff-version: 1.2.0
 message: "If you use this dataset or the analysis scripts, please cite it."
-title: "Backyard Worlds: Planet 9 — analyse des donnees publiques (tour 10)"
+title: "Backyard Worlds: Planet 9 — analyse des donnees publiques (tour 25 : run SPHEREx termine et pack d'evaluation consolide)"
 type: dataset
 authors:
   - family-names: Lopez
     given-names: Alexis
     orcid: "https://orcid.org/0009-0000-0000-0000"
-version: "10.0"
-doi: "10.5281/zenodo.25227977"
-date-released: "2026-12-15"
+version: "25.0"
+doi: "10.5281/zenodo.25227975"
+date-released: "2026-12-22"
 license: CC-BY-4.0
 repository-code: "https://github.com/alexisfrlopez-debug/backyard-worlds-analyse"
 abstract: >
   Analyse secondaire du catalogue Schneider et al. 2026 (3 006 candidates
-  naines L/T a mouvement confirme) : nettoyage, validation, hierarchisation,
-  recoupement Gaia DR4 (120 parallaxes significatives), plan d'observation JWST
-  Cycle 7 / DDT 2027, note RNAAS. Scripts Python, CSV, figures et PDF.
+  naines L/T a mouvement confirme) : recoupement Gaia DR4 (130 ancrages),
+  modele hierarchique bayesien, note RNAAS rev. 21 (sequences de couleurs
+  SPHEREx), run SPHEREx termine (photometrie v2.4 : 163/163 cibles,
+  119 695 epoques, zero echec ; empilement 159/163 ; croisement
+  AllWISE/Gaia DR4 k-means), plan JWST Cycle 7 (21 cibles, 91,9 h), DDT
+  2027, demande de spectres T8-T9.5 rouges, dossier d'evaluation consolide
+  du 25e tour. Scripts Python, CSV, figures et PDF.
 keywords:
   - "brown dwarfs"
   - "Gaia DR4"
   - "Backyard Worlds"
   - "JWST"
   - "citizen science"
+  - "SPHEREx"
