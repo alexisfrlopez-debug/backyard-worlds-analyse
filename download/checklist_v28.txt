@@ -1,0 +1,41 @@
+Checklist v28 — Note II SPHEREx + assainissement de la demande de spectres
+Format Note II : RNAAS strict (≤ 1 500 mots, résumé ≤ 150, un seul tableau) — consignes journals.aas.org
+Exécution : 22/12/2026 — pdftotext + pypdf + CSV sources + LOOCV recalculé
+
+== CORRECTION → PREUVE → STATUT ==
+[PASS] table de sélection régénérée : 15 brutes − 2 blend/limites = 13 en file
+     preuve : croisement_complet.csv, filtre type ≥ T8 ∧ W2–W3 ∧ χ ≥ 20, − J181011/J194046
+[PASS] non-chevauchement des trois listes : file ∩ DDT = ∅, file ∩ métallicité = ∅, DDT ∩ métallicité = ∅ ([], [], [])
+     preuve : intersection programmée Python (sets)
+[PASS] LOOCV recalculées et unifiées : 79.1 / 82.3 / 84.2 % (n = 115/113/158)
+     preuve : croisement_complet.csv, régression logistique leave-one-out — réconcilie 79,1/79,6 % et les 83,2/84,2 % historiques
+[PASS] ρ Spearman W2–W3 = 0.421 (n = 158, p = 3.6e-08)
+     preuve : croisement_complet.csv, scipy.spearmanr
+[PASS] médiane T9 W2–W3 = 3.80 (3,89 corrigé en 3,80)
+     preuve : croisement_complet.csv (bin T9 = T9+T9.5, 14 mesures) — la valeur 3,89 des éditions antérieures était périmée
+[PASS] Note II : 1174 mots tout compris (≤ 1 500), résumé 138 (≤ 150)
+     preuve : pdftotext noteII_spherex_v28.pdf
+[PASS] Note II : un seul élément graphique (['Table 1'], figures [])
+     preuve : regex sur le texte extrait
+[PASS] Note II : anonymisation (pas de nom/liens/numéros de tours)
+     preuve : tokens cherchés : aucun
+[PASS] compteurs harmonisés : 115 couleurs complètes / 48 restantes, 118 L / 45 T, 31 parallaxes 3σ
+     preuve : croisement_complet.csv + texte de la demande
+[PASS] w3snr ≥ 3 OU W2–W3 en limite : J031917 documenté (w3snr ≈ 2,5), J181011/J194046 traités comme limites
+     preuve : §2 de la demande ; allwise_brut.csv (w3snr = 1,0857/e_W3)
+[PASS] reclassement blend/limite : χ = 1840 (J181011) et 206 (J194046) documentés
+     preuve : §2.1 de la demande ; croisement_complet.csv
+[PASS] déduplication DDT : file 13, 9 GNIRS nord, « zero overlap » retiré
+     preuve : §2/§6 de la demande ; intersection programmée
+[PASS] phrase « rides the envelope without enlarging it » hors citations (pilote NIRSpec re-chiffré)
+     preuve : §4 de la demande (v26 conservé)
+[PASS] pdf_qa Note II : pages A4, texte extractible, métadonnées
+     preuve : 3 pages ; /Title = SPHEREx Stacked Color Sequences of Backyard Worlds Candidates (Note II, v28)
+[PASS] pdf_qa demande v28 : pages A4, texte extractible, métadonnées
+     preuve : 3 pages ; /Title = Spectroscopy request — red high-χ late-T dwarfs, sanitized edition (v28)
+
+== NON VÉRIFIÉ (liste explicite) ==
+- w3snr AllWISE : non re-sourcé en ligne (IRSA injoignable depuis le réseau filtré) ; seule la valeur localement mesurable (J031917, 2,5) est citée, le traitement « limite » couvre le reste.
+- RNAAS : fenêtre fermée jusqu'à janvier 2027 (pause éditoriale) ; Note II prête pour la réouverture.
+- Spectres test / actes humains (courriel BYW, soumissions, dépôt Zenodo) : inchangés, hors périmètre v28.
+- Valeurs du rendement Y et de la complétude c(W2) : sensibilité extrapolée = objet du Prompt 4 (v29).

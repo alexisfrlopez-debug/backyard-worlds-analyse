@@ -1,0 +1,192 @@
+{
+ "version": "v29",
+ "date": "2026-12-22",
+ "specification": "tour12_hierarchical.py : distances latentes, erreurs DR4 propagées, cassure ajustée a priori U[60,200], décalage des ancrages drapeautés, graine 20261216 ; 320 marcheurs, 40 000 itérations réelles, 5 000 burn-in",
+ "ajustements": {
+  "main130": {
+   "n_ancrages": 130,
+   "facteur_proche": {
+    "mediane": 1.204,
+    "ic68": [
+     1.15,
+     1.258
+    ],
+    "ic95": [
+     1.102,
+     1.313
+    ]
+   },
+   "cassure_pc": {
+    "mediane": 93.3,
+    "ic68": [
+     88.6,
+     102.1
+    ],
+    "ic95": [
+     84.7,
+     116.2
+    ]
+   },
+   "facteur_lointain": {
+    "mediane": 2.069,
+    "ic68": [
+     1.941,
+     2.228
+    ]
+   },
+   "decalage_drapeaux": {
+    "rapport_x": 1.171,
+    "ic68": [
+     1.118,
+     1.23
+    ]
+   },
+   "dispersion_tau": {
+    "mediane": 0.199,
+    "ic68": [
+     0.183,
+     0.217
+    ]
+   },
+   "r_hat": {
+    "mu_proche": 1.1637,
+    "mu_lointain": 1.3643,
+    "delta_drapeaux": 1.1503,
+    "log_tau": 1.1979,
+    "cassure_db": 1.6473
+   },
+   "ess": {
+    "mu_proche": 4495,
+    "mu_lointain": 3965,
+    "delta_drapeaux": 4736,
+    "log_tau": 3447,
+    "cassure_db": 3240
+   },
+   "ppc": {
+    "couverture_68pct_logratio": 0.762,
+    "ppp_mediane_proche": 0.452
+   },
+   "emcee": {
+    "marcheurs": 320,
+    "iterations_reelles": 120000,
+    "stockes": 1000,
+    "thin_by": 120,
+    "burn_in_reel": 18000,
+    "acceptation": 0.08,
+    "autocorr_mediane_pas": 6764.0,
+    "echantillons": 8000
+   }
+  },
+  "sans_coupure_149": {
+   "n_ancrages": 149,
+   "facteur_proche": {
+    "mediane": 1.191,
+    "ic68": [
+     1.127,
+     1.258
+    ],
+    "ic95": [
+     1.069,
+     1.329
+    ]
+   },
+   "cassure_pc": {
+    "mediane": 108.0,
+    "ic68": [
+     97.3,
+     119.7
+    ],
+    "ic95": [
+     90.2,
+     137.9
+    ]
+   },
+   "r_hat": {
+    "mu_proche": 1.4883,
+    "mu_lointain": 1.6647,
+    "delta_drapeaux": 1.4499,
+    "log_tau": 1.4758,
+    "cassure_db": 2.0207
+   },
+   "ess": {
+    "mu_proche": 3442,
+    "mu_lointain": 3318,
+    "delta_drapeaux": 3525,
+    "log_tau": 2746,
+    "cassure_db": 3120
+   },
+   "ppc": {
+    "couverture_68pct_logratio": 0.792,
+    "ppp_mediane_proche": 0.427
+   }
+  },
+  "controle_croisement_133": {
+   "n_ancrages": 133,
+   "facteur_proche": {
+    "mediane": 1.197,
+    "ic68": [
+     1.128,
+     1.27
+    ],
+    "ic95": [
+     1.067,
+     1.347
+    ]
+   },
+   "cassure_pc": {
+    "mediane": 106.1,
+    "ic68": [
+     94.0,
+     120.3
+    ],
+    "ic95": [
+     87.5,
+     139.6
+    ]
+   }
+  }
+ },
+ "estimateurs_reconcilies_130": {
+  "plein_echantillon_120pc": 1.12,
+  "propres_120pc": 1.12,
+  "lutz_kelker": 1.28,
+  "hierarchique_130": 1.204
+ },
+ "intervalle_publie": [
+  1.12,
+  1.28
+ ],
+ "intervalle_v26": [
+  1.12,
+  1.28
+ ],
+ "intervalle_inchange": true,
+ "binarite": {
+  "exces_observe_mag": 1.6,
+  "decalage_max_egales": 0.753,
+  "fraction_necessaire_egales": 2.13,
+  "mediane_excens_100pct_egales": 0.753,
+  "mediane_exces_100pct_inegales_q03_1": 0.384,
+  "binarite_seule_suffit": false,
+  "conclusion": "La binarité non résolue seule ne peut pas expliquer les 1,6 mag : le décalage maximal d'une binaire égale est 0,752 mag (2× flux), donc même 100 % de binaires égales plafonnent l'excès médian à 0,75 mag (0,38 mag pour des binaires inégales q ~ U[0,3-1]). Il faudrait une fraction effective de 2.13 (213 %) pour atteindre 1,6 mag — impossible (> 100 %). L'excès exige la physique (métallicité/sous-naines) ou les systématiques astrométriques, pas la binarité."
+ },
+ "rendement_Y": {
+  "somme_P_Y_avant": 2.5,
+  "somme_P_Y_apres_central": 2.13,
+  "somme_P_Y_scenarios": {
+   "c_bas_0.85": 2.22,
+   "c_haut_1.15": 2.0
+  },
+  "intervalle_publie": [
+   2.0,
+   2.22
+  ],
+  "concordance_valeurs_publiees": {
+   "avant": 2.5,
+   "apres_neutre": 2.1,
+   "recalcule_avant": 2.5,
+   "recalcule_apres": 2.13
+  },
+  "csv": "download/donnees/byw_spherex_completude_PY_v29.csv"
+ }
+}

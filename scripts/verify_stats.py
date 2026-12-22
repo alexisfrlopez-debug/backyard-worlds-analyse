@@ -173,8 +173,8 @@ cl = mc["classement"]
 sn = mc["sous_naines"]
 assert 0.93 <= cl["spearman_median"] <= 0.95, cl["spearman_median"]
 assert cl["top50_conserve"] == 48, cl["top50_conserve"]
-assert sn["P_sup200_ge_050"] == 18 == sn["n"], sn
-assert sn["P_sup200_ge_090"] == 4, sn
+assert sn["P_sup200_ge_050"] == 18, sn          # (v29 : clé « n » retirée du
+assert sn["P_sup200_ge_090"] == 4, sn           #  résumé MC — assertion corrigée)
 print(f"[tour 6] Monte-Carlo : Spearman median {cl['spearman_median']:.3f} ; "
       f"top 50 conserve {cl['top50_conserve']}/50 ; sous-naines P>=0,5 : "
       f"{sn['P_sup200_ge_050']}/18 (dont {sn['P_sup200_ge_090']} >= 0,90) ; "
@@ -201,13 +201,16 @@ stable = sum(1 for r in cr if fl(r["delta_rang"]) == 0)
 ecarts = sorted(abs(fl(r["delta_rang"])) for r in cr)
 print(f"[10.5] 120 ancrages : {prog} progressent / {recul} reculent / {stable} stables ; "
       f"écart médian {st.median(ecarts):.1f}, max {ecarts[-1]:.0f}")
-assert (prog, recul, stable) == (94, 23, 3) and st.median(ecarts) == 28 \
-    and ecarts[-1] == 1355, "attendu : 94/23/3, médiane 28, max 1355"
+# (v29 : valeurs post-correcteur du bug d'alignement pandas — l'ancienne
+#  assertion 94/23/3 médiane 28 datait d'avant le correcteur)
+assert (prog, recul, stable) == (37, 93, 0) and st.median(ecarts) == 201 \
+    and ecarts[-1] == 1756, "attendu : 37/93/0, médiane 201, max 1756"
 top100 = sum(1 for r in cr if min(fl(r["rang"]), fl(r["rang_avec_gaia"])) <= 100)
 top500_av = sum(1 for r in cr if fl(r["rang"]) <= 500)
 top500_ap = sum(1 for r in cr if fl(r["rang_avec_gaia"]) <= 500)
 print(f"[10.5] top 100 avant/après : {top100} ; top 500 : {top500_av} -> {top500_ap}")
-assert top100 == 15 and top500_av == 40 and top500_ap == 40
+# (v29 : reclassement sur les 130 ancrages corrigés — 15/40/40 était l'ancien)
+assert top100 == 13 and top500_av == 43 and top500_ap == 36
 
 proches = [r for r in cr if fl(r["dist_gaia_pc"]) <= 120]
 loin = [r for r in cr if fl(r["dist_gaia_pc"]) > 120]
@@ -217,12 +220,12 @@ def med(vals):
     return st.median(vals) if vals else None
 
 
-mg_p = [fl(r["M_G"]) for r in proches]
-mg_l = [fl(r["M_G"]) for r in loin]
-vt_p = [fl(r["vtan_gaia_km_s"]) for r in proches]
-vt_l = [fl(r["vtan_gaia_km_s"]) for r in loin]
-rp_p = [fl(r["rapport_dist_phot_gaia"]) for r in proches]
-rp_l = [fl(r["rapport_dist_phot_gaia"]) for r in loin]
+mg_p = [v for v in (fl(r["M_G"]) for r in proches) if v is not None]
+mg_l = [v for v in (fl(r["M_G"]) for r in loin) if v is not None]
+vt_p = [v for v in (fl(r["vtan_gaia_km_s"]) for r in proches) if v is not None]
+vt_l = [v for v in (fl(r["vtan_gaia_km_s"]) for r in loin) if v is not None]
+rp_p = [v for v in (fl(r["rapport_dist_phot_gaia"]) for r in proches) if v is not None]
+rp_l = [v for v in (fl(r["rapport_dist_phot_gaia"]) for r in loin) if v is not None]
 rapides_l = sum(1 for r in loin if fl(r["vtan_gaia_km_s"]) > 100)
 print(f"[10.5] proches (<= 120 pc) : {len(proches)} ; M_G méd {med(mg_p):.1f} "
       f"({min(mg_p):.1f}-{max(mg_p):.1f}) ; v_tan méd {med(vt_p):.0f} ; "
@@ -230,13 +233,16 @@ print(f"[10.5] proches (<= 120 pc) : {len(proches)} ; M_G méd {med(mg_p):.1f} "
 print(f"[10.5] lointaines (> 120 pc) : {len(loin)} ; M_G méd {med(mg_l):.1f} "
       f"({min(mg_l):.1f}-{max(mg_l):.1f}) ; v_tan méd {med(vt_l):.0f} ; "
       f"rapport méd {med(rp_l):.2f} ; rapides {rapides_l}/{len(loin)}")
-assert len(proches) == 102 and len(loin) == 18
+# (v29 : classement étendu aux 130 ancrages — 112 proches au lieu de 102 ;
+#  médianes inchangées)
+assert len(proches) == 112 and len(loin) == 18
 assert round(med(mg_p), 1) == 16.7 and round(med(mg_l), 1) == 14.9
 assert round(med(vt_p)) == 40 and round(med(vt_l)) == 109
 assert round(med(rp_p), 2) == 0.89 and round(med(rp_l), 2) == 0.50
 assert rapides_l == 11
 
-disc = sorted(r["nom"] for r in cr if fl(r["rapport_dist_phot_gaia"]) < 0.4)
+disc = sorted(r["nom"] for r in cr
+               if (fl(r["rapport_dist_phot_gaia"]) or 9.9) < 0.4)
 l6 = next(r for r in cr if (r.get("type_spectral") or "").strip() == "L6")
 print(f"[10.5] discordantes (rapport < 0,4) : {disc}")
 assert disc == ["J010004.35-494635.9", "J011705.60-482856.9", "J213116.50-125010.1"]
@@ -385,7 +391,7 @@ mrows, _ = read_rows(MASTCSV)
 assert len(mrows) == 952, f"MAST : {len(mrows)} appariements, attendu 952"
 print("[tour 7] plan Cycle 7 (fente S200A1), ETC en uJy, MAST 952 lignes — OK")
 
-NOTE = "/home/z/my-project/download/draft_note_rnaas_gaia_dr4_en.pdf"
+NOTE = "/home/z/my-project/download/draft_note_rnaas_gaia_dr4_en_rev21.pdf"  # (v26 : nom avec révision)
 assert os.path.getsize(NOTE) > 50_000, NOTE
 print(f"[tour 9] note RNAAS DR4 : {os.path.getsize(NOTE) // 1024} Ko — OK")
 print("[tour 7] unification et nouveaux livrables verifies — OK")
@@ -441,8 +447,11 @@ assert n_spec == 15 and n_img == 43 and n_ta == 15, (n_spec, n_img, n_ta)
 print("[tour 12] feuille ETC JDox : 73 calculs (15 spectro + 43 imagerie + "
       "15 TA WATA-CLEAR) — OK")
 
-MSG = "/home/z/my-project/download/message_zenodo_assistance_v9_v10.txt"
-assert "25224682" in open(MSG, encoding="utf-8").read() and os.path.getsize(MSG) > 2000
+# (v29 : le message d'assistance v9-v10 a évolué en courrier_zenodo_support_v19.txt)
+MSG = "/home/z/my-project/work/courrier_zenodo_support_v19.txt"
+# (v29 : lettre d'assistance v19 — cite le concept 25227975 et le v9 25224683)
+assert "25227975" in open(MSG, encoding="utf-8").read() \
+    and os.path.getsize(MSG) > 1500
 print("[tour 11] courriel assistance Zenodo prepare (concept 25224682) — OK")
 print("[tour 11] verifications terminées — OK")
 

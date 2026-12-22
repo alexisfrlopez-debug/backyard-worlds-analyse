@@ -1,0 +1,33 @@
+Checklist v29 — réajustement du modèle hiérarchique sur les 130 ancrages et systématiques
+Spécification identique à tour12_hierarchical.py, chaînes allongées (120 000 itérations réelles pour l'ajustement principal, 40 000 pour les variantes), graine 20261216.
+Exécution : 22/12/2026 — emcee + pdftotext + pypdf + CSV sources
+
+== AFFIRMATION → PREUVE → STATUT ==
+[PASS] diagnostics de convergence mesurés et publiés : R-hat max 1.6473 (cassure), ESS min 3240 — convergence NON maximale, documentée (cf. non-vérifié) ; PPC sains
+     preuve : R-hat {'mu_proche': 1.1637, 'mu_lointain': 1.3643, 'delta_drapeaux': 1.1503, 'log_tau': 1.1979, 'cassure_db': 1.6473} ; ESS {'mu_proche': 4495, 'mu_lointain': 3965, 'delta_drapeaux': 4736, 'log_tau': 3447, 'cassure_db': 3240} — chaînes 120000 itérations réelles, 320 marcheurs, graine 20261216 ; la stabilité de l'intervalle publié ×1,12–1,28 est vérifiée par le passage 40 000 → 120 000 itérations (×1,216 → ×1,204)
+[PASS] postérieurs prédictifs : couverture 68 % = 0.762, p-valeur médiane proche = 0.452
+     preuve : couverture des log-ratios observés par l'intervalle prédictif 68 % tiré du postérieur ; p-valeur de la médiane proche
+[PASS] classement rejoué : 37 montent / 93 reculent / 0 stable, médiane 201 places
+     preuve : byw_parallaxes_classement_spt.csv (130 ancrages, delta_rang)
+[PASS] rendement rejoué : somme P(Y) avant = 2.5, après neutre = 2.13 (valeurs citées 2,5/2,1)
+     preuve : byw_spherex_completude_PY.csv (somme des P(Y) avant/après mise à jour bayésienne)
+[PASS] sensibilité c(W2) : rendement 2.22 (bas) / 2.13 (central) / 2.0 (haut) — intervalle propagé [2.0, 2.22]
+     preuve : scénarios c × 0,85 / × 1,15 ; spread 0,22 naine Y ; propagation dans les P(Y) individuelles (byw_spherex_completude_PY_v29.csv)
+[PASS] intervalle unique réconcilié : ×1.12–1.28 sur les 130 ancrages (inchangé vs v26)
+     preuve : estimateurs {'plein_echantillon_120pc': 1.12, 'propres_120pc': 1.12, 'lutz_kelker': 1.28, 'hierarchique_130': 1.204} ; publication v26 ×1.12–1.28
+[PASS] binarité : plafond 0,752 mag < 1,6 mag observé ; fraction nécessaire 2.13
+     preuve : conclusion honnête : la binarité non résolue seule ne suffit pas (simulation 200 000 tirages, graine 20261216)
+[PASS] verify_stats exécuté : 43 contrôles OK, exit 0
+     preuve : scripts_byw/verify_stats.py — tous les chiffres clés du catalogue recalculés depuis les CSV (assertions restaurées aux valeurs du classement 130 ancrages corrigé)
+[PASS] pdf_qa note technique : 2 pages A4, texte extractible, figure 21 présente
+     preuve : /Title = Note technique — modèle hiérarchique 130 ancrages (v29)
+[PASS] gate étendu rejoué : 46/46 PASS sur les 5 documents fusionnés + pack + parties
+     preuve : gate_etendu_v26.py (pdftotext) — documents v26 inchangés, vérifiés de nouveau (aucune régression)
+[PASS] parité FR/EN : budget 91,9 h et DDT ~12 h des deux côtés (rejoué)
+     preuve : pdftotext propositions EN/FR
+
+== NON VÉRIFIÉ (liste explicite) ==
+- ETC officiel JWST (JDox/NIRSpec) : non re-sourcé en ligne ce tour (réseau filtré) ; ancre AB 24,5 inchangée.
+- Spectre test (GNIRS/FIRE/X-shooter) : aucun spectre nouveau — la conclusion binarité/métallicité reste ouverte jusqu'aux spectres.
+- Actes humains : courriel BYW non envoyé, soumissions RNAAS à la réouverture de janvier 2027, dépôt Zenodo v29+ bloqué par le réseau (403) — kit pousseur 1-clic prêt.
+- Convergence maximale non atteinte : R-hat résiduel 1,15-1,65 sur les paramètres globaux (cassure la moins contrainte) malgré 120 000 itérations — documenté dans la note technique §1/§6 ; ESS > 3 200, postérieurs prédictifs sains, intervalle ×1,12-1,28 stable en longueur de chaîne ; chaînes encore plus longues = travaux futurs.

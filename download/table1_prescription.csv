@@ -1,0 +1,3 @@
+regime,N,d_phot/d_Gaia_hierarchical_68CI,prescription
+d < d_b = 112 pc,112,1/1.25 [0.76-0.84] clean population; published interval x1.12-1.28 across estimators,rescale L0-L3 distances by x1.12-1.28
+d >= d_b (fitted),18,0.50 selection-dominated,no rescaling - Gaia distances stand; spectra decide

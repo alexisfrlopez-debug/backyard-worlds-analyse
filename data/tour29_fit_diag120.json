@@ -1,0 +1,78 @@
+{
+ "fit": "diag120",
+ "n_ancrages": 120,
+ "n_drapeautes": 89,
+ "n_proches_120pc": 102,
+ "graine": 20261216,
+ "emcee": {
+  "marcheurs": 320,
+  "iterations_reelles": 40000,
+  "stockes": 1000,
+  "thin_by": 40,
+  "burn_in_reel": 5000,
+  "acceptation": 0.084,
+  "autocorr_mediane_pas": 3119.9,
+  "echantillons": 6720
+ },
+ "r_hat": {
+  "mu_proche": 1.4058,
+  "mu_lointain": 1.6659,
+  "delta_drapeaux": 1.3639,
+  "log_tau": 1.4181,
+  "cassure_db": 1.9454
+ },
+ "ess": {
+  "mu_proche": 3457,
+  "mu_lointain": 3348,
+  "delta_drapeaux": 3587,
+  "log_tau": 2572,
+  "cassure_db": 2852
+ },
+ "ppc": {
+  "couverture_68pct_logratio": 0.8,
+  "ppp_mediane_proche": 0.491
+ },
+ "facteur_proche_hierarchique": {
+  "mediane": 1.209,
+  "ic68": [
+   1.153,
+   1.268
+  ],
+  "ic95": [
+   1.101,
+   1.329
+  ]
+ },
+ "facteur_lointain_hierarchique": {
+  "mediane": 2.137,
+  "ic68": [
+   1.983,
+   2.346
+  ]
+ },
+ "cassure_db_pc": {
+  "mediane": 97.3,
+  "ic68": [
+   89.6,
+   110.0
+  ],
+  "ic95": [
+   85.3,
+   126.6
+  ]
+ },
+ "decalage_drapeaux": {
+  "rapport_x": 1.164,
+  "ic68": [
+   1.107,
+   1.225
+  ]
+ },
+ "dispersion_tau": {
+  "mediane": 0.209,
+  "ic68": [
+   0.192,
+   0.229
+  ]
+ }
+}

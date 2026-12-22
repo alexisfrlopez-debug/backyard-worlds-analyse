@@ -1,0 +1,44 @@
+Checklist de conformité RNAAS — Note I v27 (noyau astrométrique)
+Format : Research Notes of the AAS — consignes vérifiées sur journals.aas.org (Research Note Preparation Guidelines ; abstract ≤ 150 mots, ≤ 1 500 mots, un seul tableau OU une seule figure, première personne)
+Exécution : 22/12/2026 — pdftotext + pypdf + CSV sources
+
+== CONTRÔLE → PREUVE → STATUT ==
+[PASS] ≤ 1 500 mots tout compris : 1193 (pdftotext, en-têtes/pieds de page récurrents exclus)
+     preuve : pdftotext noteI_rnaas_v27.pdf
+[PASS] résumé ≤ 150 mots : 148
+     preuve : pdftotext, section Abstract
+[PASS] UN seul élément graphique : 1 (['Table 1'], figures [])
+     preuve : regex « Table N »/« Figure N » sur le texte extrait
+[PASS] 130 ancrages = 120 (croisement, π/σ ≥ 3) + 10 (balayage) : 120+10
+     preuve : byw_gaia_dr4_parallaxes.csv + byw_gaia_dr4_balayage_complet.csv
+[PASS] attribution 5,5× ↔ 120 (120/22 = 5,45) et 5,9× ↔ 130 (130/22 = 5,91)
+     preuve : abstract + CSV
+[PASS] intervalle publié ×1.12–1.28 restreint aux L0–L3
+     preuve : §3 + Table 1
+[PASS] cassure ajustée 112 pc [100–124] + variante sans coupure 107 pc
+     preuve : §3 ; valeurs du modèle hiérarchique (tour 12) citées telles quelles
+[PASS] 37/93/0 (montent/reculent/stables) et médiane 201 places : 37/93/0, 201
+     preuve : byw_parallaxes_classement_spt.csv (colonne delta_rang)
+[PASS] aucune référence orpheline au contenu SPHEREx déplacé
+     preuve : jetons cherchés : aucun trouvé (mention explicite « reported separately » conservée)
+[PASS] pdf_qa : 2 pages A4 (595×842 pt), texte extractible
+     preuve : pypdf + pdftotext
+[PASS] pdf_qa : métadonnées (titre du manuscrit)
+     preuve : /Title = Gaia DR4 Parallaxes Anchor the Backyard Worlds Distance Scale (Note I, v27)
+[PASS] pdf_qa : chaînes clés attendues présentes
+     preuve : attendues : 130 anchors, 112 pc, ×1.12–1.28, Malmquist, conditional on a test spectrum, Introduction, References, Kirkpatrick, Burgasser, Honaker
+[PASS] gate de tokens : aucun jeton obsolète / placeholder / identifiant
+     preuve : aucun
+[PASS] première personne du singulier (I queried / I form / I check)
+     preuve : §1, §2
+
+== ANONYMISATION (protocole) ==
+- nom d'auteur absent ; liens Zenodo/GitHub/Drive absents ; numéros de tours internes absents (regex rev./tour/v26) : OK
+- note de transparence IA neutre conservée (footer) : OK
+
+== NON VÉRIFIÉ (liste explicite) ==
+- RNAAS : fenêtre de soumission fermée depuis le 18/12/2026 (pause éditoriale « backlog », réouverture annoncée janvier 2027 — journals.aas.org) : la note est prête, la soumission attend la réouverture.
+- Spectre test (GNIRS/FIRE/X-shooter) : aucun spectre nouveau ; la soumission reste conditionnelle à ce spectre (§4).
+- ETC officiel JWST et actes humains (courriel BYW, dépôt Zenodo v27+) : hors du périmètre de la note.
+- Chiffres du modèle hiérarchique (×1.25, 112 pc) : cités d'après l'ajustement établi ; réajustement sur les 130 ancrages = objet du Prompt 4 (v29), appliqué ensuite.
+- Comptage AASTeX final : à refaire sur le fichier de soumission définitif (.tex) après restauration du bloc auteurs.
